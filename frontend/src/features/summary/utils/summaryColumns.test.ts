@@ -8,7 +8,8 @@ import {
   toSummaryCsv,
 } from "./summaryColumns.ts";
 
-import { buildSummaryRow, type SummaryReference } from "./summaryRow.ts";
+import { buildSummaryRow } from "./summaryRow.ts";
+import type { SummaryReference } from "./summaryRowTypes.ts";
 
 const reference: SummaryReference = {
   rigs: [{ id: "RIG1", name: "P9000_O8" }],

@@ -28,17 +28,12 @@ import {
 import { calculateTheoreticalVolume } from "#features/caliper/utils/caliperCalculations.ts";
 
 import {
-  caliperZoneVolume,
-  casingVolumeBetween,
   diameterToMm,
   outsideDiameterForDn,
 } from "#features/well-diagram/utils/casingVolume.ts";
 
 import {
-  annulusVolumeLitres,
-  gravelVolumeLitres,
   litresPerMetre,
-  weightKg,
   type AnnulusGeometry,
 } from "#features/final-report/utils/completionVolumes.ts";
 
@@ -47,216 +42,19 @@ import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
 import { deriveZoneBoundaries } from "#features/final-report/utils/zoneBoundaries.ts";
 
 import type {
-  CompletionPhase,
-  Diameter,
-  Drillhole,
-  KeyValuePair,
-  Project,
-  TubingSize,
-} from "#shared/types/common.types.ts";
-
-import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
-import type { TubingInstructionModel } from "#features/tubing-instruction/types.ts";
-import type { CompletionInstructionModel } from "#features/completion-instruction/types.ts";
-import type { InputReportModel } from "#features/input-report/types.ts";
-import type { LogCompletionModel } from "#features/log-completion/types.ts";
-import type { CaliperLogModel } from "#features/caliper/types.ts";
+  SummaryReference,
+  SummaryRow,
+  SummarySources,
+} from "./summaryRowTypes.ts";
+import { blankIfZero, nameById } from "./summaryValues.ts";
+import {
+  caliperReadingsWithVolume,
+  caliperVolumeLitres,
+} from "./caliperVolume.ts";
+import { createFillingBuilder, crossoverTopDepth } from "./fillingZones.ts";
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
 const MILLISECONDS_PER_HOUR = 1000 * 60 * 60;
-
-/** The crossover joint's equipment id, as CaliperPage and the Final Report use it. */
-const CROSSOVER_TUBE_TYPE_ID = "2";
-
-/**
- * The head cement's foot, which the masterfile fixes at 5 m rather than
- * reading from a depth. Same constant the Final Report uses.
- */
-const HEAD_CEMENT_BASE_M = 5;
-
-/** The five filling zones, named as the Final Report names them. */
-type ZoneKey = "gravel" | "clay" | "cementPlug" | "gelCement" | "headCement";
-
-/**
- * Bulk densities, in kg per cubic metre, from 99_Reference_Tables
- * F20:F23. Shared with the Final Report's FILLING_ZONES; a second set
- * of numbers here would eventually disagree with that page.
- */
-const DENSITY_KG_PER_M3: Record<ZoneKey, number> = {
-  gravel: 1388.888888888889,
-  clay: 1250,
-  cementPlug: 1176,
-  gelCement: 450,
-  headCement: 1176,
-};
-
-/** Everything the loader gathers for one hole. Any sheet may be absent. */
-export type SummarySources = {
-  project: Project;
-  hole: Drillhole;
-
-  generalInfo: GeneralInfo | null;
-  tubing: TubingInstructionModel | null;
-  completion: CompletionInstructionModel | null;
-  inputReport: InputReportModel | null;
-  logCompletion: LogCompletionModel | null;
-  caliper: CaliperLogModel | null;
-};
-
-/** The reference lists needed to turn stored ids into names and sizes. */
-export type SummaryReference = {
-  rigs: KeyValuePair[];
-  subcontractors: KeyValuePair[];
-  suppliers: KeyValuePair[];
-  screenMaterials: KeyValuePair[];
-  gravelSizes: KeyValuePair[];
-  clayPlugTypes: KeyValuePair[];
-  completionPhases: CompletionPhase[];
-  diameters: Diameter[];
-  tubingSizes: TubingSize[];
-};
-
-/**
- * One filling material's block. The workbook repeats a subset of these
- * columns for each of the five materials - gravel has no curing column,
- * head cement has no time column, and only the cements carry a density
- * - so every field is here and the column list picks what each group
- * actually shows.
- */
-export type SummaryFilling = {
-  /** Product name, where the record names one. */
-  type: string | null;
-  /** What the hole should have taken, at bit gauge. */
-  theoreticalKg: number | null;
-  /** What the hole should have taken, measured by the caliper. */
-  caliperKg: number | null;
-  /** What was actually logged in. */
-  usedKg: number | null;
-  /** As mixed, for the cements. */
-  density: number | null;
-  /**
-   * Zone thickness in metres. For gravel this is the pack's rise above
-   * the top of the screen, which is the workbook's "Above Screens".
-   */
-  thicknessM: number | null;
-  /** Hours spent placing it. */
-  timeH: number | null;
-  /** Hours of the standby that follows - swelling, or cement setting. */
-  curingH: number | null;
-};
-
-export type SummaryRow = {
-  /** Position in the listing, 1 based. The workbook's drilling sequence. */
-  sequence: number;
-
-  projectId: string;
-  wellId: string;
-  type: string | null;
-  purpose: string | null;
-
-  // Drilling -------------------------------------------------------------
-  startDateTime: string | null;
-  endDateTime: string | null;
-  durationDays: number | null;
-  driller: string | null;
-  rig: string | null;
-  projectDepthM: number | null;
-  finalDepthM: number | null;
-  hasCore: boolean | null;
-  /** Fraction, not percent. Nothing records this yet. */
-  coreRecovery: number | null;
-  /** Fraction, not percent. */
-  finalDeviation: number | null;
-
-  theoreticalHoleVolumeL: number | null;
-  caliperHoleVolumeL: number | null;
-  /** Caliper over theoretical, as a fraction. The workbook's "%". */
-  holeVolumeExcess: number | null;
-
-  // Casing and screen ----------------------------------------------------
-  casingDepthM: number | null;
-  casingDn: number | null;
-  casingType: string | null;
-  crossoverTopM: number | null;
-  screenType: string | null;
-  /** The workbook's "Setller (m)", written as "top-bottom". */
-  settler: string | null;
-  annularVolumeM3: number | null;
-  casingTimeH: number | null;
-  injectionRodsTimeH: number | null;
-  loggingPhase2H: number | null;
-
-  // Filling --------------------------------------------------------------
-  gravel: SummaryFilling;
-  clayPlug: SummaryFilling;
-  cementPlug: SummaryFilling;
-  gelCement: SummaryFilling;
-  headCement: SummaryFilling;
-
-  // Circulation ----------------------------------------------------------
-  circulationTimeH: number | null;
-  circulationVolumeM3: number | null;
-  /** Circulated volume as a multiple of the hole's own volume. */
-  circulationWellVolumes: number | null;
-  circulationWaterQuality: string | null;
-
-  // Development ----------------------------------------------------------
-  developmentDate: string | null;
-  pressureBar: number | null;
-  airPipeDepthM: number | null;
-  flowRateM3h: number | null;
-  developmentDurationH: number | null;
-  waterQuality: string | null;
-  ecMsCm: number | null;
-  ph: number | null;
-  decanterM: number | null;
-
-  // Logging phase 4 ------------------------------------------------------
-  // Recorded on the Input Report, which is where the post-completion
-  // logging run belongs alongside the development runs.
-  loggingPhase4Date: string | null;
-  loggingPhase4Spr: number | null;
-  loggingPhase4Dll3: number | null;
-
-  /**
-   * Whether the hole and casing diameters needed for the Theoretical
-   * columns were both available. False means every Theoretical figure
-   * on this row is blank for want of a diameter, not for want of work.
-   */
-  hasAnnulusGeometry: boolean;
-
-  /**
-   * Which sheets were found. The page greys a row that is mostly empty
-   * rather than letting it read as a well with no data recorded.
-   */
-  present: {
-    generalInfo: boolean;
-    tubing: boolean;
-    completion: boolean;
-    inputReport: boolean;
-    logCompletion: boolean;
-    caliper: boolean;
-  };
-};
-
-function nameById(
-  list: KeyValuePair[],
-  id: string | null | undefined,
-): string | null {
-  if (!id) return null;
-
-  return list.find((item) => item.id === id)?.name ?? null;
-}
-
-/** Zero folded to null, so an untouched total reads blank not "0". */
-function blankIfZero(value: number): number | null {
-  return value > 0 ? value : null;
-}
-
-/** As blankIfZero, for a value that may already be null. */
-function blankIfZeroOrNull(value: number | null): number | null {
-  return value !== null && value > 0 ? value : null;
-}
 
 /** Days between two timestamps, or null when either end is missing. */
 export function daysBetween(
@@ -271,104 +69,6 @@ export function daysBetween(
   if (Number.isNaN(start) || Number.isNaN(end)) return null;
 
   return (end - start) / MILLISECONDS_PER_DAY;
-}
-
-/**
- * The caliper log's readings with the cumulative volume each carries.
- *
- * Column D of the masterfile's caliper sheet, counted from the bottom
- * of the hole upwards, so the difference between two depths is the
- * borehole volume between them. The stored model keeps only depth and
- * caliper, so this is recomputed rather than read back.
- */
-export function caliperReadingsWithVolume(
-  caliper: CaliperLogModel | null,
-): { depth: number; cumulativeVolume: number | null }[] {
-  if (!caliper || caliper.readings.length === 0) return [];
-
-  const sorted = [...caliper.readings].sort(
-    (first, second) => first.depth - second.depth,
-  );
-
-  const stepVolumes = sorted.map((reading, index) => {
-    if (index === 0) return 0;
-
-    const previous = sorted[index - 1];
-
-    if (reading.caliper === null || reading.caliper <= 0) return 0;
-
-    return (
-      (reading.depth - previous.depth) *
-      Math.PI *
-      (reading.caliper / 2000) ** 2 *
-      1000
-    );
-  });
-
-  const cumulative = new Array<number>(sorted.length).fill(0);
-
-  let running = 0;
-
-  for (let index = sorted.length - 1; index >= 0; index -= 1) {
-    running += stepVolumes[index];
-    cumulative[index] = running;
-  }
-
-  return sorted.map((reading, index) => ({
-    depth: reading.depth,
-    cumulativeVolume: cumulative[index],
-  }));
-}
-
-/** The hole's measured volume: the cumulative total at the surface. */
-export function caliperVolumeLitres(
-  caliper: CaliperLogModel | null,
-): number | null {
-  const readings = caliperReadingsWithVolume(caliper);
-
-  if (readings.length === 0) return null;
-
-  return blankIfZero(readings[0].cumulativeVolume ?? 0);
-}
-
-/** Total thickness of every zone of one material type, in metres. */
-export function fillingThickness(
-  completion: CompletionInstructionModel | null,
-  materialType: string,
-): number | null {
-  if (!completion) return null;
-
-  const zones = completion.fillingMaterials.filter(
-    (material) =>
-      material.materialType === materialType &&
-      material.fromDepth !== null &&
-      material.toDepth !== null,
-  );
-
-  if (zones.length === 0) return null;
-
-  return zones.reduce(
-    (total, zone) =>
-      total + Math.abs((zone.toDepth ?? 0) - (zone.fromDepth ?? 0)),
-    0,
-  );
-}
-
-/** The depth of the top of the crossover joint, where the string has one. */
-export function crossoverTopDepth(
-  tubing: TubingInstructionModel | null,
-): number | null {
-  const joint = tubing?.intervals.find(
-    (interval) => interval.tubeTypeId === CROSSOVER_TUBE_TYPE_ID,
-  );
-
-  if (!joint || joint.totalLength === null) return null;
-
-  // totalLength is the running depth at the joint's foot, so its head
-  // is one joint length shallower.
-  const top = joint.totalLength - joint.length;
-
-  return top >= 0 ? top : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -492,152 +192,17 @@ export function buildSummaryRow(
 
   const caliperReadings = caliperReadingsWithVolume(caliper);
 
-  /**
-   * The casing standing in one zone, in litres.
-   *
-   * This used to be a single rate for the whole string, taken from the
-   * nominal DN. Both were wrong: a string with a crossover carries two
-   * diameters, and DN is not OD - DN100 is OD113, and the areas go as
-   * the square, so the casing came out about a fifth light and every
-   * caliper-measured annulus correspondingly heavy.
-   *
-   * It now uses the same two-diameter split, against the same outside
-   * diameters, that the theoretical side uses.
-   */
-  function casingVolumeIn(topM: number, bottomM: number): number {
-    if (!annulusGeometry) return 0;
-
-    return casingVolumeBetween({
-      topM,
-      bottomM,
-      upperCasingLitresPerMetre: annulusGeometry.upperCasingLitresPerMetre,
-      lowerCasingLitresPerMetre: annulusGeometry.lowerCasingLitresPerMetre,
-      crossoverDepthM: annulusGeometry.crossoverDepthM,
-      casingBottomDepthM: annulusGeometry.casingBottomDepthM,
-    });
-  }
-
-  /** The depths each zone runs between, shallow end first. */
-  function rangeOf(key: ZoneKey): {
-    top: number | null;
-    bottom: number | null;
-  } {
-    switch (key) {
-      case "headCement":
-        return { top: 0, bottom: HEAD_CEMENT_BASE_M };
-      case "gelCement":
-        return {
-          top: HEAD_CEMENT_BASE_M,
-          bottom: boundaries.cementPlugTop,
-        };
-      case "cementPlug":
-        return { top: boundaries.cementPlugTop, bottom: boundaries.clayTop };
-      case "clay":
-        return { top: boundaries.clayTop, bottom: boundaries.gravelTop };
-      case "gravel":
-        return { top: boundaries.gravelTop, bottom: boundaries.screenBottom };
-    }
-  }
-
-  function theoreticalVolumeOf(key: ZoneKey): number | null {
-    if (!annulusGeometry) return null;
-
-    const { top, bottom } = rangeOf(key);
-    if (top === null || bottom === null) return null;
-
-    /*
-     * The gravel pack is the one zone that runs past the casing shoe,
-     * where there is no casing in the way and the full bore counts.
-     */
-    if (key === "gravel") {
-      const shoe = tubing?.tubingBottomDepth ?? null;
-
-      /*
-       * A reamed hole's bottom is its reaming depth, which is still
-       * recorded on the sheet. Behind it sits the hole's final depth,
-       * which now comes from acQuire's collar MaxDepth rather than from
-       * the retired finalDepthInstruction column.
-       *
-       * `??` throughout, never `||`: a bottom of 0 is a real - if odd
-       * - reading, and falling through it to the next candidate would
-       * silently deepen the hole.
-       */
-      const holeBottom =
-        generalInfo?.reamingDepthInstruction ?? hole.maxDepth ?? null;
-
-      if (shoe !== null && holeBottom !== null) {
-        return gravelVolumeLitres(top, shoe, holeBottom, annulusGeometry);
-      }
-    }
-
-    return annulusVolumeLitres(top, bottom, annulusGeometry);
-  }
-
-  function caliperVolumeOf(key: ZoneKey): number | null {
-    const { top, bottom } = rangeOf(key);
-
-    if (top === null || bottom === null) return null;
-
-    return caliperZoneVolume({
-      readings: caliperReadings,
-      zoneTopM: top,
-      zoneBottomM: bottom,
-      casingVolumeLitres: casingVolumeIn(top, bottom),
-    });
-  }
-
-  function thicknessOf(key: ZoneKey): number | null {
-    const { top, bottom } = rangeOf(key);
-
-    if (top !== null && bottom !== null && bottom > top) return bottom - top;
-
-    // Nothing logged yet, so fall back to what was instructed.
-    const materialType =
-      key === "cementPlug" ? "cement" : key === "headCement" ? null : key;
-
-    return materialType ? fillingThickness(completion, materialType) : null;
-  }
-
-  function buildFilling(
-    key: ZoneKey,
-    spec: {
-      phaseName: string;
-      curingPhaseName?: string;
-      type?: string | null;
-      density?: number | null;
-      /** Gravel reports its rise above the screen, not a zone thickness. */
-      thicknessM?: number | null;
-    },
-  ): SummaryFilling {
-    const density = DENSITY_KG_PER_M3[key];
-
-    return {
-      type: spec.type ?? null,
-      /*
-       * A zone whose top and bottom meet has no volume, and a 0 kg
-       * reading there would be mistaken for a measurement. Folded to
-       * blank, as every other total on this row is.
-       */
-      theoreticalKg: blankIfZeroOrNull(
-        weightKg(theoreticalVolumeOf(key), {
-          kgPerCubicMetre: density,
-          kgPerBag: null,
-        }),
-      ),
-      caliperKg: blankIfZeroOrNull(
-        weightKg(caliperVolumeOf(key), {
-          kgPerCubicMetre: density,
-          kgPerBag: null,
-        }),
-      ),
-      usedKg: phaseWeight(spec.phaseName),
-      density: spec.density ?? null,
-      thicknessM:
-        spec.thicknessM !== undefined ? spec.thicknessM : thicknessOf(key),
-      timeH: phaseHours(spec.phaseName),
-      curingH: spec.curingPhaseName ? phaseHours(spec.curingPhaseName) : null,
-    };
-  }
+  const buildFilling = createFillingBuilder({
+    annulusGeometry,
+    boundaries,
+    hole,
+    generalInfo,
+    tubing,
+    completion,
+    caliperReadings,
+    phaseHours,
+    phaseWeight,
+  });
 
   /* ---------------- Casing and screen ---------------- */
 

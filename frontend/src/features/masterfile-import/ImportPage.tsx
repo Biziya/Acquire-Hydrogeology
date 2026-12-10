@@ -36,7 +36,7 @@ import {
 } from "#shared/utils/pagination.ts";
 
 import type { MasterfileReference } from "./utils/resolveMasterfile";
-import type { SummaryReference } from "#features/summary/utils/summaryRow.ts";
+import type { SummaryReference } from "#features/summary/utils/summaryRowTypes.ts";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 

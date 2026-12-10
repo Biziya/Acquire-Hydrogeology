@@ -1,6 +1,6 @@
 import { EMPTY } from "#shared/utils/format.ts";
 import type { SummaryColumn } from "./summaryColumns.ts";
-import type { SummaryRow } from "./summaryRow.ts";
+import type { SummaryRow } from "./summaryRowTypes.ts";
 
 /** Indexed by existing SUMMARY_COLUMNS keys; blank criteria are ignored. */
 export type SummaryColumnFilters = Record<string, string>;

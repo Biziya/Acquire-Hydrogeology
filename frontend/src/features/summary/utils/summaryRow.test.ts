@@ -1,14 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
-  buildSummaryRow,
-  caliperVolumeLitres,
-  daysBetween,
-  fillingThickness,
-  type SummaryReference,
-  type SummarySources,
-} from "./summaryRow.ts";
+import { buildSummaryRow, daysBetween } from "./summaryRow.ts";
+import { caliperVolumeLitres } from "./caliperVolume.ts";
+import { fillingThickness } from "./fillingZones.ts";
+import type { SummaryReference, SummarySources } from "./summaryRowTypes.ts";
 
 /* ------------------------------------------------------------------ */
 /* Fixtures                                                            */

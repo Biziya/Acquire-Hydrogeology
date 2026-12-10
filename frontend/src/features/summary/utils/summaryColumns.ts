@@ -33,7 +33,7 @@ import {
   formatText,
 } from "#shared/utils/format.ts";
 
-import type { SummaryFilling, SummaryRow } from "./summaryRow.ts";
+import type { SummaryFilling, SummaryRow } from "./summaryRowTypes.ts";
 
 export type SummaryColumn = {
   key: string;

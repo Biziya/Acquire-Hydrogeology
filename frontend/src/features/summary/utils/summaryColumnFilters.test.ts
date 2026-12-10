@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildSummaryRow, type SummaryReference } from "./summaryRow.ts";
+import { buildSummaryRow } from "./summaryRow.ts";
+import type { SummaryReference } from "./summaryRowTypes.ts";
 import { SUMMARY_COLUMNS } from "./summaryColumns.ts";
 import {
   filterSummaryColumns,

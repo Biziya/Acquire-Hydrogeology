@@ -4,7 +4,7 @@ import { fetchSummaryRows } from "../api";
 import { mapWithConcurrency } from "#shared/utils/mapWithConcurrency.ts";
 import { buildSummaryRow } from "../utils/summaryRow";
 
-import type { SummaryReference, SummaryRow, SummarySources } from "../utils/summaryRow";
+import type { SummaryReference, SummaryRow, SummarySources } from "../utils/summaryRowTypes";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 
 /**

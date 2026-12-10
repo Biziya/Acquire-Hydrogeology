@@ -1,5 +1,5 @@
 import { get } from "#shared/api/base.ts";
-import type { SummarySources } from "./utils/summaryRow";
+import type { SummarySources } from "./utils/summaryRowTypes";
 
 /** One of the backend's per-hole bundles, without Project/Hole collar data. */
 export type SummarySourceBundle = Pick<

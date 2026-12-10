@@ -32,7 +32,7 @@ import {
   pageOf,
 } from "#shared/utils/pagination.ts";
 
-import type { SummaryReference } from "./utils/summaryRow";
+import type { SummaryReference } from "./utils/summaryRowTypes";
 import { Link, useNavigate } from "react-router-dom";
 import { overviewProgressCounts } from "./utils/overviewMetrics.ts";
 import { WellDataPresenceTable } from "./components/WellDataPresenceTable";
