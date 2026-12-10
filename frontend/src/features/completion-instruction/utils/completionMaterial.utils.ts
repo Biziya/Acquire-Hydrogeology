@@ -4,6 +4,7 @@ import type {
   FillingMaterialType,
 } from "../types";
 import type { FillingMaterialSpecMap } from "./fillingMaterialSpecs";
+import { createId } from "#shared/utils/createId.ts";
 
 export type NormalizedFillingMaterial = FillingMaterial & {
   fromDepth: number;
@@ -157,4 +158,43 @@ export function createDepthScale(maxDepth: number) {
 
   return (depth: number) =>
     DIAGRAM_TOP_Y + (depth / safeMaxDepth) * DIAGRAM_HEIGHT;
+}
+
+/**
+ * A blank material, carrying on from where the previous one stopped.
+ *
+ * The hole is filled from the bottom upwards, one zone resting on the
+ * one below it, so a new zone begins at the top of the previous zone.
+ * That is the "Bottom depth" box on the card.
+ *
+ * Mind the label-to-column mapping, which is deliberately crossed over
+ * (see the inputs in CompletionMaterialCard): "Bottom depth" is the DEEPER end
+ * and is stored in `toDepth`, while "Top depth" is the shallower end and
+ * is stored in `fromDepth`. So the new card's From takes the previous
+ * card's To, which in stored terms is `toDepth = previous.fromDepth`.
+ *
+ * `previousMaterial` is the one at the head of the list, because new
+ * materials are prepended. A previous zone with no top depth entered
+ * yet leaves the new From blank rather than seeding a guess.
+ */
+export function createDefaultMaterial(
+  previousMaterial: FillingMaterial | undefined,
+  materialType: FillingMaterialType,
+  spec: NonNullable<FillingMaterialSpecMap[FillingMaterialType]>,
+  firstMaterialBottomDepthM: number | null,
+): FillingMaterial {
+  return {
+    id: createId(),
+    materialType,
+    nameMn: spec.nameMn,
+    nameEn: spec.nameEn,
+    fromDepth: null,
+    toDepth: previousMaterial
+      ? (previousMaterial.fromDepth ?? null)
+      : firstMaterialBottomDepthM,
+  };
+}
+
+export function formatDepth(value: number | null): string {
+  return value === null ? "?" : value.toString();
 }
