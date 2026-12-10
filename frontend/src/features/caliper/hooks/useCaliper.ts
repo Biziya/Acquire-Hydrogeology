@@ -11,22 +11,21 @@ import {
   toCaliperLogModel,
 } from "../utils/mapCaliperLog";
 
+import { calculateSummary } from "../utils/caliperCalculations";
+import { readCaliperLas } from "../utils/caliperImport";
 import {
-  buildCaliperRows,
-  calculateSummary,
-  createCaliperRowId,
-  recalculateRows,
-} from "../utils/caliperCalculations";
-
-import { findWellValue, parseLas } from "../utils/lasParser";
+  assertSaveableDepths,
+  withEditedCell,
+  withInsertedRow,
+  withoutRow,
+} from "../utils/caliperRowEdits";
+import type { EditableCaliperField } from "../utils/caliperRowEdits";
 
 import type {
   CaliperImportMeta,
   CaliperParameters,
   CaliperRow,
 } from "../types";
-
-export type EditableCaliperField = "depth" | "caliper";
 
 const EMPTY_PARAMETERS: CaliperParameters = {
   bitDiameterMm: null,
@@ -162,57 +161,18 @@ export function useCaliper(
       setError(null);
 
       const text = await file.text();
-      const las = parseLas(text);
-
-      if (las.rows.length === 0) {
-        throw new Error(
-          "No data section found in the LAS file. Check that the file contains a ~A section.",
-        );
-      }
-
-      const { rows: parsedRows, caliperCurveName, filledCount } =
-        buildCaliperRows(las);
-
-      if (parsedRows.length === 0) {
-        throw new Error(
-          "No caliper curve found in the LAS file. A curve named CAL is required.",
-        );
-      }
-
-      const defaults = holeDefaultsRef.current;
-
-      const lasBitSize = Number(findWellValue(las, "BS"));
-
-      const deepestDepth = parsedRows.reduce(
-        (maximum, row) => Math.max(maximum, row.depth ?? 0),
-        0,
-      );
+      const {
+        rows: parsedRows,
+        parameters: importedParameters,
+        meta: importedMeta,
+      } = readCaliperLas(text, file.name, holeDefaultsRef.current);
 
       setRows(parsedRows);
       setImportedRows(structuredClone(parsedRows));
 
-      setParameters({
-        bitDiameterMm:
-          defaults.bitDiameterMm ??
-          (Number.isFinite(lasBitSize) && lasBitSize > 0 ? lasBitSize : null),
-        finalDepthM: defaults.finalDepthM ?? (deepestDepth > 0 ? deepestDepth : null),
-        casingVolumeL: defaults.casingVolumeL ?? null,
-      });
+      setParameters(importedParameters);
 
-      setMeta({
-        fileName: file.name,
-        wellName: findWellValue(las, "WELL"),
-        company: findWellValue(las, "COMP"),
-        field: findWellValue(las, "FLD"),
-        date: findWellValue(las, "DATE"),
-        startDepth: findWellValue(las, "STRT"),
-        stopDepth: findWellValue(las, "STOP"),
-        step: findWellValue(las, "STEP"),
-        bitSize: findWellValue(las, "BS"),
-        caliperCurve: caliperCurveName,
-        rowCount: parsedRows.length,
-        filledCount,
-      });
+      setMeta(importedMeta);
     } catch (caughtError) {
       setRows([]);
       setImportedRows([]);
@@ -230,54 +190,17 @@ export function useCaliper(
 
   const updateCell = useCallback(
     (rowId: string, field: EditableCaliperField, value: number | null) => {
-      setRows((current) =>
-        recalculateRows(
-          current.map((row) =>
-            row.id === rowId
-              ? {
-                  ...row,
-                  [field]: value,
-                  isFilled: field === "caliper" ? false : row.isFilled,
-                  isEdited: true,
-                }
-              : row,
-          ),
-        ),
-      );
+      setRows((current) => withEditedCell(current, rowId, field, value));
     },
     [],
   );
 
   const addRow = useCallback((afterRowId?: string) => {
-    setRows((current) => {
-      const index = afterRowId
-        ? current.findIndex((row) => row.id === afterRowId)
-        : current.length - 1;
-
-      const previousRow = current[index];
-
-      const newRow: CaliperRow = {
-        id: createCaliperRowId(),
-        depth: previousRow?.depth ?? null,
-        caliper: previousRow?.caliper ?? null,
-        stepVolume: null,
-        cumulativeVolume: null,
-        isFilled: false,
-        isSeed: false,
-        isEdited: true,
-      };
-
-      const next = [...current];
-      next.splice(index + 1, 0, newRow);
-
-      return recalculateRows(next);
-    });
+    setRows((current) => withInsertedRow(current, afterRowId));
   }, []);
 
   const removeRow = useCallback((rowId: string) => {
-    setRows((current) =>
-      recalculateRows(current.filter((row) => row.id !== rowId)),
-    );
+    setRows((current) => withoutRow(current, rowId));
   }, []);
 
   const resetRows = useCallback(() => {
@@ -321,18 +244,7 @@ export function useCaliper(
 
       // Match the database's nonnegative-depth and unique-depth rules before
       // making a request. This also covers rows manually added or edited.
-      const seenDepths = new Set<number>();
-      for (const row of rows) {
-        if (row.depth === null) continue;
-        if (!Number.isFinite(row.depth) || row.depth < 0) {
-          throw new Error(`Invalid caliper depth: ${row.depth}. Depth must be non-negative.`);
-        }
-        const depthKey = Math.round((row.depth + Number.EPSILON) * 1000);
-        if (seenDepths.has(depthKey)) {
-          throw new Error(`Duplicate caliper depth: ${row.depth} m. Each reading depth must be unique to 0.001 m.`);
-        }
-        seenDepths.add(depthKey);
-      }
+      assertSaveableDepths(rows);
 
       const payload = toCaliperLogModel({
         drillHoleId,

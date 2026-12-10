@@ -6,7 +6,7 @@ import { CaliperNumberCell } from "./CaliperNumberCell";
 import { formatNumber } from "../utils/caliperCalculations";
 
 import type { CaliperRow } from "../types";
-import type { EditableCaliperField } from "../hooks/useCaliper";
+import type { EditableCaliperField } from "../utils/caliperRowEdits";
 
 const ROW_HEIGHT = 34;
 const VIEWPORT_HEIGHT = 560;
