@@ -7,7 +7,7 @@ import {
   fetchReferenceDefinitions,
   fetchReferenceRows,
   saveReferenceRow,
-} from "../api/referenceTable.api";
+} from "./api";
 
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
@@ -20,7 +20,7 @@ import {
   buildLookupOptions,
   coerceLookupValue,
   lookupFor,
-} from "../utils/referenceLookup.ts";
+} from "./referenceLookup.ts";
 import {
   codedOptionsFor,
   codedOptionsWithCurrent,
@@ -30,13 +30,13 @@ import {
   optionsWithCurrent,
   parseMultiValue,
   toggleMultiValue,
-} from "../utils/referenceColumnOptions.ts";
+} from "./referenceColumnOptions.ts";
 
 import type {
   ReferenceColumn,
   ReferenceRow,
   ReferenceTableDefinition,
-} from "../types/referenceTable.types";
+} from "./types";
 
 /**
  * The masterfile's 99_Reference_Tables sheet, editable.

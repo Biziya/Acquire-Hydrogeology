@@ -1,5 +1,5 @@
 import type { FillingMaterialType } from "../types/completionInstruction.types";
-import type { ReferenceRow } from "../types/referenceTable.types";
+import type { ReferenceRow } from "#features/reference-tables/types.ts";
 
 /** Stable business mapping agreed for the existing four filling materials. */
 export const FILLING_MATERIAL_REFERENCE_IDS = {

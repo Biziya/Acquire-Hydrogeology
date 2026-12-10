@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mapFillingMaterialSpecs } from "./fillingMaterialSpecs.ts";
 import { buildMaterialMeasurement } from "../components/completion-instruction/completionMaterial.utils.ts";
-import type { ReferenceRow } from "../types/referenceTable.types.ts";
+import type { ReferenceRow } from "#features/reference-tables/types.ts";
 
 const rows: ReferenceRow[] = [
   { Id: "BENTONITE", NameEn: "Wetronit", NameMn: "Бентонит", LitresPerBag: 20, KgPerBag: 25, LitresPerBucket: 20, KgPerCubicMetre: 1250, PlacementMassKgPerL: 1.25, SortOrder: 30 },

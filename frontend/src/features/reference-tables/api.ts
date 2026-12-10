@@ -4,7 +4,7 @@ import { ENDPOINTS } from "#shared/api/endpoints.ts";
 import type {
   ReferenceRow,
   ReferenceTableDefinition,
-} from "../types/referenceTable.types";
+} from "./types";
 
 /** Every editable table and its columns. The page builds itself from this. */
 export async function fetchReferenceDefinitions(): Promise<

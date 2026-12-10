@@ -16,7 +16,7 @@ import type {
   ReferenceLookup,
   ReferenceRow,
   ReferenceTableDefinition,
-} from "../types/referenceTable.types.ts";
+} from "./types.ts";
 
 export type { ReferenceLookup };
 

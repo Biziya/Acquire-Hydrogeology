@@ -9,7 +9,7 @@ import {
   type ReferenceLookup,
 } from "./referenceLookup.ts";
 
-import type { ReferenceTableDefinition } from "../types/referenceTable.types.ts";
+import type { ReferenceTableDefinition } from "./types.ts";
 
 const DEPARTMENTS: ReferenceLookup = {
   table: "Department",

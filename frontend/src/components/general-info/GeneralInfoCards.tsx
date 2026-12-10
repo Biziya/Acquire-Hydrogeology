@@ -19,7 +19,7 @@ import { CasingCard } from "./cards/CasingCard";
 import { GeneralInfoEditingContext } from "./GeneralInfoEditingContext";
 import { MaterialsCard } from "./cards/MaterialsCard";
 import { SuppliersCard } from "./cards/SuppliersCard";
-import { containsValue } from "../../utils/referenceColumnOptions.ts";
+import { containsValue } from "#features/reference-tables/referenceColumnOptions.ts";
 import { casingDiameterOptions } from "../../utils/casingDiameterOptions.ts";
 import { drillingDiameterOptions } from "../../utils/drillingDiameterOptions.ts";
 

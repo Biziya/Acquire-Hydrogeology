@@ -1,4 +1,4 @@
-import { fetchReferenceRows } from "../api/referenceTable.api";
+import { fetchReferenceRows } from "#features/reference-tables/api.ts";
 import { mapFillingMaterialSpecs, SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "../utils/fillingMaterialSpecs";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
