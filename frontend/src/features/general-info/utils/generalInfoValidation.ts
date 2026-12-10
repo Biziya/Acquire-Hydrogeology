@@ -10,7 +10,7 @@
 
 import { contradictsPurpose, expectedReducer } from "#shared/utils/casingPurpose.ts";
 
-import type { GeneralInfo } from "../types";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 
 export type FieldIssue = {
   field: keyof GeneralInfo;

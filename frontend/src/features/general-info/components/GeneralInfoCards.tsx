@@ -1,4 +1,4 @@
-import type { GeneralInfo } from "../types";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 import type {
   Client,
   Employee,

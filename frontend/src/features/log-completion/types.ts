@@ -2,13 +2,10 @@
  * Completion log for a drill hole, ported from the Log_Completion sheet.
  */
 
-/** How the report pages aggregate a phase. Mirrors the backend Category. */
-export type CompletionPhaseCategory =
-  | "Filling"
-  | "Curing"
-  | "Standby"
-  | "Geophysic"
-  | "Operation";
+import type { CompletionPhaseCategory } from "#shared/types/common.types.ts";
+
+// Defined in shared/types so shared code never imports a feature.
+export type { CompletionPhaseCategory };
 
 /**
  * One injection rod. The running total down the column is derived from the

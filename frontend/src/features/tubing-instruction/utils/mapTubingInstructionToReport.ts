@@ -11,7 +11,7 @@ import type {
   ThreadType,
 } from "#shared/types/common.types.ts";
 
-import type { GeneralInfo } from "#features/general-info/types.ts";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 
 import type {
   TubingInstructionModel,

@@ -1,4 +1,4 @@
-import type { GeneralInfo } from "#features/general-info/types.ts";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 import type { ReamingInstructionModel } from "./types";
 
 import type {

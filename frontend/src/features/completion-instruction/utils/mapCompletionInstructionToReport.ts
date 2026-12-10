@@ -20,7 +20,7 @@ import type {
   TubingInterval,
 } from "#features/tubing-instruction/types.ts";
 
-import type { GeneralInfo } from "#features/general-info/types.ts";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 // Explicit extension: this module is imported by a .ts test.
 import { formatCoordinate } from "#shared/utils/format.ts";
 import {

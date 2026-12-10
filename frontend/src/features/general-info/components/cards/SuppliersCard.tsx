@@ -7,7 +7,7 @@ import type {
   CasingCategory,
   FillingMaterialCategory,
 } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../types";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 
 type SupplierCategory = CasingCategory | FillingMaterialCategory;
 

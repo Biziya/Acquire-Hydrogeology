@@ -10,7 +10,7 @@ import type {
   ScreenMaterial,
   ScreenSlot,
 } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../types";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 import { NumericInput } from "#shared/form/NumericInput.tsx";
 
 type CasingCardProps = {

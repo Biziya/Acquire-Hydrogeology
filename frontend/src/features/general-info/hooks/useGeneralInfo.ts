@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { fetchGeneralInfo, saveGeneralInfo } from "../api";
 
-import type { GeneralInfo } from "../types";
+import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";
 import { withBlanksAsNull } from "../utils/savePayload";
 
 /**

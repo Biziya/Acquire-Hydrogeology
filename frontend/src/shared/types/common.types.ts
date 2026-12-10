@@ -1,8 +1,10 @@
-import type { CompletionPhaseCategory } from "#features/log-completion/types.ts";
-
-// Re-exported so callers can take the phase and its category from the
-// same module as the rest of the reference data.
-export type { CompletionPhaseCategory };
+/** How the report pages aggregate a phase. Mirrors the backend Category. */
+export type CompletionPhaseCategory =
+  | "Filling"
+  | "Curing"
+  | "Standby"
+  | "Geophysic"
+  | "Operation";
 
 export type Id = string;
 
