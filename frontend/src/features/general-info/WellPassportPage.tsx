@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { fetchGeneralInfo } from "./api";
 import { DrillholeSelector } from "./components/DrillholeSelector";
-import { WellDataPresenceForPassport } from "../../components/summary/WellDataPresenceTable";
+import { WellDataPresenceForPassport } from "#features/summary/components/WellDataPresenceTable.tsx";
 import { ButtonLink } from "#shared/ui/Button.tsx";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";

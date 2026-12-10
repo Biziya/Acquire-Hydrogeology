@@ -2,12 +2,12 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useEffect, useMemo, useState } from "react";
 
 import { useReference } from "#shared/hooks/useReference.ts";
-import { useSummary, type SummaryTarget } from "../hooks/useSummary";
+import { useSummary, type SummaryTarget } from "./hooks/useSummary";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
-import { SummaryWellPicker } from "../components/summary/SummaryWellPicker";
+import { SummaryWellPicker } from "./components/SummaryWellPicker";
 
 import {
   buildHoleOptions,
@@ -21,7 +21,7 @@ import {
   SUMMARY_COLUMNS,
   SUMMARY_GROUPS,
   toSummaryCsv,
-} from "../utils/summaryColumns";
+} from "./utils/summaryColumns";
 
 import { EMPTY } from "#shared/utils/format.ts";
 
@@ -32,18 +32,18 @@ import {
   pageOf,
 } from "#shared/utils/pagination.ts";
 
-import type { SummaryReference } from "../utils/summaryRow";
+import type { SummaryReference } from "./utils/summaryRow";
 import { Link, useNavigate } from "react-router-dom";
-import { overviewProgressCounts } from "../utils/overviewMetrics.ts";
-import { WellDataPresenceTable } from "../components/summary/WellDataPresenceTable";
+import { overviewProgressCounts } from "./utils/overviewMetrics.ts";
+import { WellDataPresenceTable } from "./components/WellDataPresenceTable";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import { filterByDepthBounds, parseDepthBounds } from "../utils/summaryDepthFilter.ts";
+import { filterByDepthBounds, parseDepthBounds } from "./utils/summaryDepthFilter.ts";
 import { fetchGeneralInfo } from "#features/general-info/api.ts";
 import {
   ANY_PROGRESS,
   filterByHoleId,
   filterByProgress,
-} from "../utils/holeProgress.ts";
+} from "./utils/holeProgress.ts";
 
 /**
  * The campaign-wide tracker, the workbook's "following" sheet.

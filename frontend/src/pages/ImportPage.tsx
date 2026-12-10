@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useReference } from "#shared/hooks/useReference.ts";
-import { useSummary } from "../hooks/useSummary";
+import { useSummary } from "#features/summary/hooks/useSummary.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import {
   useMasterfileImport,
@@ -36,7 +36,7 @@ import {
 } from "#shared/utils/pagination.ts";
 
 import type { MasterfileReference } from "../utils/masterfile/resolveMasterfile";
-import type { SummaryReference } from "../utils/summaryRow";
+import type { SummaryReference } from "#features/summary/utils/summaryRow.ts";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 

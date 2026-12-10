@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { fetchSummaryRows } from "../api/summary.api";
+import { fetchSummaryRows } from "../api";
 import { mapWithConcurrency } from "#shared/utils/mapWithConcurrency.ts";
 import { buildSummaryRow } from "../utils/summaryRow";
 

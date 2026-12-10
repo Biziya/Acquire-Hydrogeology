@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { useWellDataPresence } from "../../hooks/useWellDataPresence";
-import type { RecordCheck } from "../../hooks/useWellDataPresence";
+import { useWellDataPresence } from "../hooks/useWellDataPresence";
+import type { RecordCheck } from "../hooks/useWellDataPresence";
 
 function PresenceLabel({ value }: { value: RecordCheck }) {
   const labels: Record<RecordCheck["state"], string> = {

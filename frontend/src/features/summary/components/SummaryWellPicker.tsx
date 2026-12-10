@@ -2,7 +2,7 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo, useState } from "react";
 
-import type { SummaryTarget } from "../../hooks/useSummary";
+import type { SummaryTarget } from "../hooks/useSummary";
 
 /**
  * Which wells the Summary reports on.
