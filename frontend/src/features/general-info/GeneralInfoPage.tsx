@@ -7,8 +7,9 @@ import { DrillholeSelector } from "./components/DrillholeSelector";
 import { ProjectInfoCard } from "./components/cards/ProjectInfoCard";
 import { GeneralInfoPrintView } from "./components/GeneralInfoPrintView";
 import { GeneralInfoCards } from "./components/GeneralInfoCards";
+import { GeneralInfoCommandBar } from "./components/GeneralInfoCommandBar";
+import { InstructionSheetTabs } from "./components/InstructionSheetTabs";
 
-import { Button, ButtonLink } from "#shared/ui/Button.tsx";
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 
 import { useReference } from "#shared/hooks/useReference.ts";
@@ -19,32 +20,11 @@ import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import {
   validateGeneralInfo,
   blocksSave,
-  summariseIssues,
 } from "./utils/generalInfoValidation";
-
-import { visibleInstructionSheets } from "#shared/utils/reamingVisibility.ts";
 
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { holePurposeText, holeStartDateText } from "./utils/holeHeading.ts";
-
-/** The four sheets this record feeds, in the order the work happens. */
-const INSTRUCTION_SHEETS = [
-  { slug: "drilling-instruction", label: "Drilling" },
-  { slug: "reaming-instruction", label: "Reaming" },
-  { slug: "tubing-instruction", label: "Tubing" },
-  { slug: "completion-instruction", label: "Completion" },
-] as const;
-
-const INSTRUCTION_TAB_COLORS: Record<
-  (typeof INSTRUCTION_SHEETS)[number]["slug"],
-  string
-> = {
-  "drilling-instruction": "!bg-blue-600 !text-white hover:!bg-blue-700",
-  "reaming-instruction": "!bg-green-600 !text-white hover:!bg-green-700",
-  "tubing-instruction": "!bg-cyan-600 !text-white hover:!bg-cyan-700",
-  "completion-instruction": "!bg-slate-600 !text-white hover:!bg-slate-700",
-};
 
 export function GeneralInfoPage() {
   const { t } = useTranslation();
@@ -129,22 +109,6 @@ export function GeneralInfoPage() {
   const subPurpose = appliedHole?.hole.subPurpose ?? null;
 
   /*
-   * An unreamed hole has no reaming sheet, so it gets no button to one.
-   * The sheet itself now refuses to draw for such a hole; dropping the
-   * button as well means the dead end is never offered in the first
-   * place.
-   *
-   * Read from the stored record rather than from the in-progress edit:
-   * the page behind the button reads the store too, so filtering on an
-   * unsaved tick would offer a sheet that then says there is no
-   * reaming - and hide one that is still there.
-   */
-  const instructionSheets = visibleInstructionSheets(
-    INSTRUCTION_SHEETS,
-    storedGeneralInfo?.isReaming,
-  );
-
-  /*
    * Validation runs on every keystroke in edit mode so the Save button
    * can say up front that it is blocked, rather than letting the click
    * fail silently against the database (TC-GEN-308, TC-GEN-309).
@@ -218,76 +182,18 @@ export function GeneralInfoPage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-page)]">
-      {/*
-        A sticky command bar rather than a block of coloured buttons.
-        While editing it carries an amber rail, which is the only place
-        the page changes colour — that is what tells you the record is
-        open for changes.
-      */}
-      <header
-        className={`
-          sticky top-0 z-10 border-b bg-[var(--color-sheet)]/95 backdrop-blur
-          print:hidden
-          ${
-            isEditing
-              ? "border-[var(--color-amber)] shadow-[inset_0_3px_0_0_var(--color-amber)]"
-              : "border-[var(--color-rule)]"
-          }
-        `}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-          <div className="min-w-0">
-            <h1 className="text-[15px] font-semibold leading-none text-[var(--color-ink)]">
-              <LocalizedText messageKey="ui.drillholeRecord" />
-            </h1>
-
-            <p className="mt-1.5 text-[12px] leading-none text-[var(--color-ink-muted)]">
-              {isEditing
-                ? "Editing. Changes are not saved until you save them."
-                : "The master specification every instruction sheet reads from."}
-            </p>
-          </div>
-
-          {hasSelectedHole && (
-            <div className="flex flex-wrap items-center gap-2">
-              {isEditing ? (
-                <>
-                  <Button
-                    variant="primary"
-                    onClick={handleSave}
-                    disabled={isSaving || isBlocked}
-                    title={isBlocked ? summariseIssues(issues) : undefined}
-                  >
-                    {isSaving ? "Saving…" : "Save changes"}
-                  </Button>
-
-                  <Button
-                    variant="quiet"
-                    onClick={handleCancel}
-                    disabled={isSaving}
-                  >
-                    <LocalizedText messageKey="action.cancel" />
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button
-                    variant="secondary"
-                    onClick={startEditing}
-                    disabled={isLoading}
-                  >
-                    <LocalizedText messageKey="action.edit" />
-                  </Button>
-
-                  <Button variant="quiet" onClick={handlePrint}>
-                    <LocalizedText messageKey="action.print" />
-                  </Button>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </header>
+      <GeneralInfoCommandBar
+        isEditing={isEditing}
+        hasSelectedHole={hasSelectedHole}
+        isSaving={isSaving}
+        isBlocked={isBlocked}
+        isLoading={isLoading}
+        issues={issues}
+        handleSave={handleSave}
+        handleCancel={handleCancel}
+        startEditing={startEditing}
+        handlePrint={handlePrint}
+      />
 
       <div className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6">
         {isLoading && (
@@ -347,26 +253,10 @@ export function GeneralInfoPage() {
         {hasSelectedHole ? (
           <div className="space-y-3">
             {/* Navigation follows the hole selector so users choose a hole first. */}
-            <nav
-              aria-label={t("ui.instructionSheets")}
-              className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--color-rule)] bg-[var(--color-sheet)] px-4 py-3 print:hidden"
-            >
-              <span className="mr-1 text-xs font-medium text-[var(--color-ink-muted)]">
-                <LocalizedText messageKey="ui.instructionSheets" />
-              </span>
-
-              {instructionSheets.map((sheet) => (
-                <ButtonLink
-                  key={sheet.slug}
-                  size="md"
-                  variant="quiet"
-                  className={`!text-base !font-bold ${INSTRUCTION_TAB_COLORS[sheet.slug]}`}
-                  to={`/${sheet.slug}/${appliedHole.hole.holeId}`}
-                >
-                  {sheet.label}
-                </ButtonLink>
-              ))}
-            </nav>
+            <InstructionSheetTabs
+              isReaming={storedGeneralInfo?.isReaming}
+              holeId={appliedHole.hole.holeId}
+            />
 
             <ProjectInfoCard
               projectId={appliedHole.project.projectId ?? ""}
