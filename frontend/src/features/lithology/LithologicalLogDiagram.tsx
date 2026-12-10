@@ -6,56 +6,17 @@ import type {
   LithologyType,
 } from "./types";
 
+import {
+  doLayersOverlap,
+  lithologyDepthMarks,
+  validLithologyLayers,
+  wrapSvgText,
+} from "./lithologyDiagramText.ts";
+import { LithologyLegend, LithologyPatternDefs } from "./LithologyDiagramPatterns.tsx";
+
 interface Props {
   layers?: LithologyLayer[];
   maxDepth: number;
-}
-
-function doLayersOverlap(layersToCheck: LithologyLayer[]): boolean {
-  for (let index = 1; index < layersToCheck.length; index += 1) {
-    const previousLayer = layersToCheck[index - 1];
-    const currentLayer = layersToCheck[index];
-
-    const previousTo = previousLayer.toDepth ?? 0;
-    const currentFrom = currentLayer.fromDepth ?? 0;
-
-    if (currentFrom < previousTo) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-function wrapSvgText(text: string, maxCharsPerLine: number): string[] {
-  if (!text) return [""];
-
-  const words = text.split(" ");
-  const lines: string[] = [];
-
-  let currentLine = "";
-
-  words.forEach((word) => {
-    const testLine = currentLine ? `${currentLine} ${word}` : word;
-
-    if (testLine.length > maxCharsPerLine) {
-      if (currentLine) {
-        lines.push(currentLine);
-        currentLine = word;
-      } else {
-        lines.push(word);
-        currentLine = "";
-      }
-    } else {
-      currentLine = testLine;
-    }
-  });
-
-  if (currentLine) {
-    lines.push(currentLine);
-  }
-
-  return lines;
 }
 
 export function LithologicalLogDiagram({ layers = [], maxDepth }: Props) {
@@ -107,19 +68,7 @@ export function LithologicalLogDiagram({ layers = [], maxDepth }: Props) {
     return `url(#${sandPatternId})`;
   }
 
-  // A layer with either depth still blank is mid-edit, not drawable. The
-  // null checks are explicit because Number(null) is 0, which would have
-  // silently drawn an unfinished layer from the surface.
-  const validLayers = layers
-    .filter(
-      (layer): layer is LithologyLayer & { fromDepth: number; toDepth: number } =>
-        layer.fromDepth !== null &&
-        layer.toDepth !== null &&
-        Number.isFinite(layer.fromDepth) &&
-        Number.isFinite(layer.toDepth) &&
-        layer.toDepth > layer.fromDepth,
-    )
-    .sort((first, second) => first.fromDepth - second.fromDepth);
+  const validLayers = validLithologyLayers(layers);
 
   const hasOverlap = doLayersOverlap(validLayers);
 
@@ -140,15 +89,7 @@ export function LithologicalLogDiagram({ layers = [], maxDepth }: Props) {
    */
   const drawableLayers = hasUsableScale ? validLayers : [];
 
-  const depthMarks = hasUsableScale
-    ? Array.from(
-        new Set<number>([
-          0,
-          maxDepth,
-          ...drawableLayers.flatMap((layer) => [layer.fromDepth, layer.toDepth]),
-        ]),
-      ).sort((first, second) => first - second)
-    : [];
+  const depthMarks = lithologyDepthMarks(hasUsableScale, maxDepth, drawableLayers);
 
   return (
     <div className="h-[820px] w-[320px]">
@@ -159,38 +100,11 @@ export function LithologicalLogDiagram({ layers = [], maxDepth }: Props) {
         aria-label={t("ui.lithologicalLogDiagram")}
       >
         <defs>
-          <pattern
-            id={sandPatternId}
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="6" height="6" fill="#ffd72a" />
-            <circle cx="1.5" cy="1.5" r="0.7" fill="#000" />
-            <circle cx="4.5" cy="4.5" r="0.7" fill="#000" />
-          </pattern>
-
-          <pattern
-            id={clayPatternId}
-            width="6"
-            height="4"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="6" height="4" fill="#b9b9b9" />
-            <line x1="0" y1="1" x2="6" y2="1" stroke="#000" strokeWidth="0.6" />
-            <line x1="0" y1="3" x2="6" y2="3" stroke="#000" strokeWidth="0.6" />
-          </pattern>
-
-          <pattern
-            id={redPatternId}
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="6" height="6" fill="#ff1f1f" />
-            <circle cx="1.5" cy="1.5" r="0.7" fill="#000" />
-            <circle cx="4.5" cy="4.5" r="0.7" fill="#000" />
-          </pattern>
+          <LithologyPatternDefs
+            sandPatternId={sandPatternId}
+            clayPatternId={clayPatternId}
+            redPatternId={redPatternId}
+          />
         </defs>
 
         <g transform={`translate(${startX} ${startY})`}>
@@ -379,44 +293,11 @@ export function LithologicalLogDiagram({ layers = [], maxDepth }: Props) {
             );
           })}
           {/* Legend */}
-          <rect
-            x="10"
-            y="720"
-            width="16"
-            height="16"
-            fill={`url(#${sandPatternId})`}
-            stroke="#000"
-            strokeWidth="1"
+          <LithologyLegend
+            sandPatternId={sandPatternId}
+            clayPatternId={clayPatternId}
+            redPatternId={redPatternId}
           />
-
-          <text x="30" y="732" fontSize="10" fontStyle="italic" fill="#000">
-            <LocalizedText messageKey="sheet.sand" /></text>
-
-          <rect
-            x="75"
-            y="720"
-            width="16"
-            height="16"
-            fill={`url(#${clayPatternId})`}
-            stroke="#000"
-            strokeWidth="1"
-          />
-
-          <text x="95" y="732" fontSize="10" fontStyle="italic" fill="#000">
-            <LocalizedText messageKey="sheet.clay" /></text>
-
-          <rect
-            x="138"
-            y="720"
-            width="16"
-            height="16"
-            fill={`url(#${redPatternId})`}
-            stroke="#000"
-            strokeWidth="1"
-          />
-
-          <text x="158" y="732" fontSize="10" fontStyle="italic" fill="#000">
-            <LocalizedText messageKey="ui.mineral" /></text>
         </g>
       </svg>
     </div>
