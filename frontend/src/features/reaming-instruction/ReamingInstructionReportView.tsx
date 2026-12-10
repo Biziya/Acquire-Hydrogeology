@@ -1,7 +1,7 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import type { RefObject } from "react";
 import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
-import type { ReamingInstructionModel } from "../../types/reamingInstruction.types";
+import type { ReamingInstructionModel } from "./types";
 
 import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { DrillingInstructionTopInfo } from "#features/drilling-instruction/components/DrillingInstructionTopInfo.tsx";

@@ -1,5 +1,5 @@
-import type { GeneralInfo } from "../types/generalInfo.types";
-import type { ReamingInstructionModel } from "../types/reamingInstruction.types";
+import type { GeneralInfo } from "../../types/generalInfo.types";
+import type { ReamingInstructionModel } from "./types";
 
 import type {
   Diameter,

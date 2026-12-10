@@ -22,7 +22,7 @@ import {
  */
 const GeneralInfoPage = lazy(() => import("../pages/GeneralInfoPage").then((m) => ({ default: m.GeneralInfoPage })));
 const DrillingInstructionPage = lazy(() => import("#features/drilling-instruction/DrillingInstructionPage.tsx").then((m) => ({ default: m.DrillingInstructionPage })));
-const ReamingInstructionPage = lazy(() => import("../pages/ReamingInstructionPage").then((m) => ({ default: m.ReamingInstructionPage })));
+const ReamingInstructionPage = lazy(() => import("#features/reaming-instruction/ReamingInstructionPage.tsx").then((m) => ({ default: m.ReamingInstructionPage })));
 const TubingInstructionPage = lazy(() => import("#features/tubing-instruction/TubingInstructionPage.tsx").then((m) => ({ default: m.TubingInstructionPage })));
 const CompletionInstructionPage = lazy(() => import("#features/completion-instruction/CompletionInstructionPage.tsx").then((m) => ({ default: m.CompletionInstructionPage })));
 const CaliperPage = lazy(() => import("#features/caliper/CaliperPage.tsx").then((m) => ({ default: m.CaliperPage })));
