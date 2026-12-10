@@ -3,9 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   fetchLithologyLayers,
   updateLithologyLayers,
-} from "../api/lithologyLayer.api";
+} from "./api";
 
-import type { LithologyLayer } from "../types/lithology.types";
+import type { LithologyLayer } from "./types";
 
 /**
  * The lithological log for one hole.

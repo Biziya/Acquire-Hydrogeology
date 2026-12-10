@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type {
   LithologyLayer,
   LithologyType,
-} from "../../types/lithology.types";
+} from "./types";
 import { createId } from "#shared/utils/createId.ts";
 import { NumericInput } from "#shared/form/NumericInput.tsx";
 import { Button } from "#shared/ui/Button.tsx";

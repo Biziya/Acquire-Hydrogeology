@@ -4,7 +4,7 @@ import { useId } from "react";
 import type {
   LithologyLayer,
   LithologyType,
-} from "../../types/lithology.types";
+} from "./types";
 
 interface Props {
   layers?: LithologyLayer[];

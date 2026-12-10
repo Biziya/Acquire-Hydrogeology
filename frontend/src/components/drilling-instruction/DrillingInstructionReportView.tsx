@@ -1,12 +1,12 @@
 import type { RefObject } from "react";
 import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";
 import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
-import type { LithologyLayer } from "../../types/lithology.types";
+import type { LithologyLayer } from "#features/lithology/types.ts";
 
 import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { DrillingInstructionTopInfo } from "./DrillingInstructionTopInfo";
 import { BoreholeInstructionDiagram } from "./BoreholeInstructionDiagram";
-import { LithologicalLogDiagram } from "../helper/LithologicalLogDiagram";
+import { LithologicalLogDiagram } from "#features/lithology/LithologicalLogDiagram.tsx";
 import { DrillingInstructionFooter } from "./DrillingInstructionFooter";
 
 interface Props {

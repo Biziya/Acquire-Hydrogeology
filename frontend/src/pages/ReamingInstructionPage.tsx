@@ -6,13 +6,13 @@ import { useReactToPrint } from "react-to-print";
 import { Link } from "react-router-dom";
 
 import { ReamingInstructionReportView } from "../components/reaming-instruction/ReamingInstructionReportView";
-import { LithologyLayerEditor } from "../components/helper/LithologyLayerEditor";
+import { LithologyLayerEditor } from "#features/lithology/LithologyLayerEditor.tsx";
 
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { mapGeneralInfoToReamingInstruction } from "../mappers/mapGeneralInfoReamingInstruction";
-import { useLithologyLayers } from "../hooks/useLithologyLayers";
+import { useLithologyLayers } from "#features/lithology/useLithologyLayers.ts";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import { Button, ButtonLink } from "#shared/ui/Button.tsx";

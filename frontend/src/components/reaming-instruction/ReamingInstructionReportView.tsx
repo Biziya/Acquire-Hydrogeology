@@ -7,8 +7,8 @@ import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { DrillingInstructionTopInfo } from "../drilling-instruction/DrillingInstructionTopInfo";
 import { BoreholeInstructionDiagram } from "../drilling-instruction/BoreholeInstructionDiagram";
 import { DrillingInstructionFooter } from "../drilling-instruction/DrillingInstructionFooter";
-import { LithologicalLogDiagram } from "../helper/LithologicalLogDiagram";
-import type { LithologyLayer } from "../../types/lithology.types";
+import { LithologicalLogDiagram } from "#features/lithology/LithologicalLogDiagram.tsx";
+import type { LithologyLayer } from "#features/lithology/types.ts";
 
 type ReamingInstructionReportViewProps = {
   data: ReamingInstructionModel;

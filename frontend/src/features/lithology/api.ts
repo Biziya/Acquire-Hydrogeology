@@ -1,7 +1,7 @@
 import { get, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { LithologyLayer } from "../types/lithology.types";
+import type { LithologyLayer } from "./types";
 
 export async function fetchLithologyLayers(
   drillHoleId: string,
