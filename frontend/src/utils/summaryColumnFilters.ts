@@ -1,4 +1,4 @@
-import { EMPTY } from "./format.ts";
+import { EMPTY } from "#shared/utils/format.ts";
 import type { SummaryColumn } from "./summaryColumns.ts";
 import type { SummaryRow } from "./summaryRow.ts";
 

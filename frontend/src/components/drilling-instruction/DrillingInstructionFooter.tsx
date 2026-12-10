@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 // src/components/drilling-instruction/DrillingInstructionFooter.tsx
 
 import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";

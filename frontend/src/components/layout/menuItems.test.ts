@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { menuItems } from "./menuItems.ts";
-import { en } from "../../i18n/messages/en.ts";
+import { en } from "#shared/i18n/messages/en.ts";
 
 const byKey = (key: string) => menuItems.find((item) => item.labelKey === key);
 

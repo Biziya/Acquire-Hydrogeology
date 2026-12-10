@@ -1,8 +1,8 @@
 import type { InputReportDevelopment } from "../../types/inputReport.types";
-import { formatDate, formatTime } from "../../utils/format";
+import { formatDate, formatTime } from "#shared/utils/format.ts";
 import { formatNumber } from "../../utils/completionCalculations";
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 
 type Props = {
   rows: readonly Omit<InputReportDevelopment, "id" | "inputReportId">[];

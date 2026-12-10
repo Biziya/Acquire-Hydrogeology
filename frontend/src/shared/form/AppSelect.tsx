@@ -1,4 +1,4 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 type AppSelectOption = {
   id: string;
   label: string;

@@ -9,7 +9,7 @@ import type {
   Rig,
   SubContractor,
   ThreadType,
-} from "../types/common.types";
+} from "#shared/types/common.types.ts";
 
 import type { GeneralInfo } from "../types/generalInfo.types";
 
@@ -17,11 +17,11 @@ import type {
   TubingInstructionModel,
   TubingInstructionReportModel,
 } from "../types/tubingInstruction.types";
-import { formatCoordinate } from "../utils/format";
+import { formatCoordinate } from "#shared/utils/format.ts";
 import { outsideDiameterForDn } from "../utils/casingVolume";
-import type { TubingSize } from "../types/common.types";
-import { employeeName } from "../utils/employeeName.ts";
-import { requestedDrillingDepth } from "../utils/instructionDepth.ts";
+import type { TubingSize } from "#shared/types/common.types.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
+import { requestedDrillingDepth } from "#shared/utils/instructionDepth.ts";
 
 type MapTubingInstructionToReportParams = {
   tubingInstruction: TubingInstructionModel;
@@ -42,7 +42,7 @@ type MapTubingInstructionToReportParams = {
   tubingSizes: TubingSize[];
 };
 
-import { formatInstructionFooterDate } from "../utils/instructionFooterDate.ts";
+import { formatInstructionFooterDate } from "#shared/utils/instructionFooterDate.ts";
 
 export function mapTubingInstructionToReport({
   tubingInstruction,

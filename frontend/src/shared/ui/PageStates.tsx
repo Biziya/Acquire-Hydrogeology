@@ -1,6 +1,6 @@
-import { useTranslation } from "../../i18n/useTranslation";
-import type { MessageKey } from "../../i18n/messages/en.ts";
-import { LocalizedText } from "../../i18n/LocalizedText";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import type { MessageKey } from "#shared/i18n/messages/en.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 type Props = {
   hasHole: boolean;
   isLoading: boolean;

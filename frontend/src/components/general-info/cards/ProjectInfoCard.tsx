@@ -1,10 +1,10 @@
-import { useTranslation } from "../../../i18n/useTranslation";
-import { tubingFeedbackLabels } from "../../../i18n/tubingFeedbackLabels.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
 import {
   formatCoordinate,
   formatMeasurement,
   formatText,
-} from "../../../utils/format";
+} from "#shared/utils/format.ts";
 
 /**
  * The record header: which hole this sheet describes, and where it is.

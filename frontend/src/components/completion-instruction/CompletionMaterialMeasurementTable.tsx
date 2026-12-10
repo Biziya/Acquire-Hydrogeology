@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type {
   FillingMaterial,
   FillingMaterialMeasurement,

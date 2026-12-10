@@ -1,5 +1,5 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 // DrillholeSelector.tsx
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -16,9 +16,9 @@ import {
   searchTextOf,
   usableFilter,
   type HoleOption,
-} from "../../utils/holeOptions";
+} from "#shared/utils/holeOptions.ts";
 
-import type { Project, Drillhole } from "../../types/common.types";
+import type { Project, Drillhole } from "#shared/types/common.types.ts";
 
 type Props = {
   projects: Project[];

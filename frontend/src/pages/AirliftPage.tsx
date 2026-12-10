@@ -1,5 +1,5 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
 
@@ -20,10 +20,10 @@ import type {
   AirliftHeader,
   AirliftReportSummary,
 } from "../types/airlift.types";
-import { useReference } from "../hooks/useReference";
-import { employeeName } from "../utils/employeeName";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
 export function AirliftPage() {
   const { locale } = useTranslation();

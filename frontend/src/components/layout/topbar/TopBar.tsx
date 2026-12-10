@@ -1,7 +1,7 @@
 import { Menu } from "lucide-react";
 
 import { useLayoutStore } from "../../../store/useLayoutStore";
-import { useTranslation } from "../../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { LanguageMenu } from "./LanguageMenu.tsx";
 import { UserMenu } from "./UserMenu.tsx";
 import { topBarButton } from "./styles.ts";

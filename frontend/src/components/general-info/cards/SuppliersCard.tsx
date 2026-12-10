@@ -1,4 +1,4 @@
-import { AppSelect } from "../../form/AppSelect";
+import { AppSelect } from "#shared/form/AppSelect.tsx";
 import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
@@ -6,7 +6,7 @@ import type {
   Supplier,
   CasingCategory,
   FillingMaterialCategory,
-} from "../../../types/common.types";
+} from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../../types/generalInfo.types";
 
 type SupplierCategory = CasingCategory | FillingMaterialCategory;

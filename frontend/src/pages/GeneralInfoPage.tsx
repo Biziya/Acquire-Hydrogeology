@@ -1,5 +1,5 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useRef, useState, useEffect, useMemo } from "react";
 import { useReactToPrint } from "react-to-print";
 
@@ -8,13 +8,13 @@ import { ProjectInfoCard } from "../components/general-info/cards/ProjectInfoCar
 import { GeneralInfoPrintView } from "../components/general-info/GeneralInfoPrintView";
 import { GeneralInfoCards } from "../components/general-info/GeneralInfoCards";
 
-import { Button, ButtonLink } from "../components/ui/Button";
-import { StatusBanner, EmptyState } from "../components/ui/StatusBanner";
+import { Button, ButtonLink } from "#shared/ui/Button.tsx";
+import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 
-import { useReference } from "../hooks/useReference";
+import { useReference } from "#shared/hooks/useReference.ts";
 import { useGeneralInfo } from "../hooks/useGeneralInfo";
-import { useSaveStatus } from "../hooks/useSaveStatus";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
+import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
 import {
   validateGeneralInfo,
@@ -22,10 +22,10 @@ import {
   summariseIssues,
 } from "../utils/generalInfoValidation";
 
-import { visibleInstructionSheets } from "../utils/reamingVisibility.ts";
+import { visibleInstructionSheets } from "#shared/utils/reamingVisibility.ts";
 
-import type { Drillhole, Project } from "../types/common.types";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { holePurposeText, holeStartDateText } from "../utils/holeHeading.ts";
 
 /** The four sheets this record feeds, in the order the work happens. */

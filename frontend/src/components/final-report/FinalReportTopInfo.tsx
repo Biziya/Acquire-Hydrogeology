@@ -1,6 +1,6 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { finalReportText } from "./finalReportText.ts";
-import { formatNumber } from "../../utils/format";
+import { formatNumber } from "#shared/utils/format.ts";
 
 /**
  * The second header band of the Final Report sheet.

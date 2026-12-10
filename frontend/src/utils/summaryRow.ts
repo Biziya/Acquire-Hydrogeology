@@ -42,7 +42,7 @@ import {
   type AnnulusGeometry,
 } from "./completionVolumes.ts";
 
-import { convertInchToMm } from "./diameterConverter.ts";
+import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
 
 import { deriveZoneBoundaries } from "./zoneBoundaries.ts";
 
@@ -53,7 +53,7 @@ import type {
   KeyValuePair,
   Project,
   TubingSize,
-} from "../types/common.types.ts";
+} from "#shared/types/common.types.ts";
 
 import type { GeneralInfo } from "../types/generalInfo.types.ts";
 import type { TubingInstructionModel } from "../types/tubingInstruction.types.ts";

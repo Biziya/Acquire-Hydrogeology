@@ -8,7 +8,7 @@ import {
   topReducerIndexOf,
 } from "./tubingDiameters.ts";
 
-import type { CasingEquipment } from "../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types";
 
 const EQUIPMENT = [

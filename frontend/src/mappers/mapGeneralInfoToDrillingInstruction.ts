@@ -10,7 +10,7 @@ import type {
   Project,
   Rig,
   SubContractor,
-} from "../types/common.types";
+} from "#shared/types/common.types.ts";
 
 import {
   formatCoordinate,
@@ -18,10 +18,10 @@ import {
   formatInchFraction,
   formatName,
   inchToMm,
-} from "../utils/format";
-import { employeeName } from "../utils/employeeName.ts";
-import { requestedDrillingDepth } from "../utils/instructionDepth.ts";
-import { formatInstructionFooterDate } from "../utils/instructionFooterDate.ts";
+} from "#shared/utils/format.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
+import { requestedDrillingDepth } from "#shared/utils/instructionDepth.ts";
+import { formatInstructionFooterDate } from "#shared/utils/instructionFooterDate.ts";
 
 export function mapGeneralInfoToDrillingInstruction(
   generalInfo: GeneralInfo,

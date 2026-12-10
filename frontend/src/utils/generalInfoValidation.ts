@@ -8,7 +8,7 @@
 // database has the foreign key, so the request failed server-side and
 // the page swallowed the rejection.
 
-import { contradictsPurpose, expectedReducer } from "./casingPurpose.ts";
+import { contradictsPurpose, expectedReducer } from "#shared/utils/casingPurpose.ts";
 
 import type { GeneralInfo } from "../types/generalInfo.types";
 

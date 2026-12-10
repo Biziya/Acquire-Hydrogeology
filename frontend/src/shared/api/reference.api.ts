@@ -1,7 +1,7 @@
 import { get } from "./base";
 import { ENDPOINTS } from "./endpoints";
 
-import type { ReferenceData } from "../types/common.types";
+import type { ReferenceData } from "#shared/types/common.types.ts";
 
 /**
  * Fetches every lookup list in one round trip.

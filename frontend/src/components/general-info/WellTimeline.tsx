@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { buildWellTimeline } from "../../utils/wellTimeline.ts";
 
 /** Read-only project chronology, outside the fixed-size A4 print sheet. */

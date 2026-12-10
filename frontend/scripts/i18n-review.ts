@@ -5,9 +5,9 @@
  *
  * Run: node --experimental-strip-types src/i18n/reviewTranslations.ts
  */
-import { en } from "./messages/en.ts";
-import { mn } from "./messages/mn.ts";
-import { fr } from "./messages/fr.ts";
+import { en } from "../src/shared/i18n/messages/en.ts";
+import { mn } from "../src/shared/i18n/messages/mn.ts";
+import { fr } from "../src/shared/i18n/messages/fr.ts";
 
 for (const [language, messages] of [["mn", mn], ["fr", fr]] as const) {
   const candidates = Object.entries(en).filter(([key, text]) => {

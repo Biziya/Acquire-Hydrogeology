@@ -1,11 +1,11 @@
-import { AppCheckbox } from "../../form/AppCheckbox";
-import { AppSelect } from "../../form/AppSelect";
+import { AppCheckbox } from "#shared/form/AppCheckbox.tsx";
+import { AppSelect } from "#shared/form/AppSelect.tsx";
 import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
-import type { Diameter, Rig } from "../../../types/common.types";
+import type { Diameter, Rig } from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../../types/generalInfo.types";
-import { NumericInput } from "../../form/NumericInput";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
 
 type DrillingCoringCardProps = {
   isEditing: boolean;

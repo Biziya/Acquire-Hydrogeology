@@ -1,10 +1,10 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { FieldLabel, NumberField, TextField } from "./AirliftFields";
-import { WaterQualitySelect } from "../form/WaterQualitySelect";
+import { WaterQualitySelect } from "#shared/form/WaterQualitySelect.tsx";
 
-import { employeeName } from "../../utils/employeeName";
-import type { Employee } from "../../types/common.types";
+import { employeeName } from "#shared/utils/employeeName.ts";
+import type { Employee } from "#shared/types/common.types.ts";
 
 import type { AirliftReception } from "../../types/airlift.types";
 

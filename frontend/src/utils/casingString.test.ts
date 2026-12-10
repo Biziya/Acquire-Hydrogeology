@@ -9,7 +9,7 @@ import {
   MIN_TUBE_WIDTH,
 } from "./casingString.ts";
 
-import type { CasingEquipment } from "../types/common.types.ts";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types.ts";
 
 /* ------------------------------------------------------------------ */

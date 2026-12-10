@@ -1,12 +1,12 @@
-import { LocalizedText } from "../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useEffect, useMemo, useState } from "react";
 
-import { useReference } from "../hooks/useReference";
+import { useReference } from "#shared/hooks/useReference.ts";
 import { useSummary, type SummaryTarget } from "../hooks/useSummary";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
-import { Button } from "../components/ui/Button";
-import { StatusBanner, EmptyState } from "../components/ui/StatusBanner";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 import { SummaryWellPicker } from "../components/summary/SummaryWellPicker";
 
 import {
@@ -15,7 +15,7 @@ import {
   filterHoleOptions,
   holeTypeNames,
   usableFilter,
-} from "../utils/holeOptions";
+} from "#shared/utils/holeOptions.ts";
 
 import {
   SUMMARY_COLUMNS,
@@ -23,20 +23,20 @@ import {
   toSummaryCsv,
 } from "../utils/summaryColumns";
 
-import { EMPTY } from "../utils/format";
+import { EMPTY } from "#shared/utils/format.ts";
 
-import { Pagination } from "../components/ui/Pagination";
+import { Pagination } from "#shared/ui/Pagination.tsx";
 import {
   clampPage,
   DEFAULT_PAGE_SIZE,
   pageOf,
-} from "../utils/pagination";
+} from "#shared/utils/pagination.ts";
 
 import type { SummaryReference } from "../utils/summaryRow";
 import { Link, useNavigate } from "react-router-dom";
 import { overviewProgressCounts } from "../utils/overviewMetrics.ts";
 import { WellDataPresenceTable } from "../components/summary/WellDataPresenceTable";
-import { useTranslation } from "../i18n/useTranslation";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { filterByDepthBounds, parseDepthBounds } from "../utils/summaryDepthFilter.ts";
 import { fetchGeneralInfo } from "../api/generalInfo.api";
 import {

@@ -4,7 +4,7 @@ import { fetchInputReport, updateInputReport } from "../api/inputReport.api";
 import { fetchSavedWellcadFields } from "../api/wellcadImport.api";
 import { mergeSavedWellcadIntoDraft } from "../utils/wellcad/mergeSavedWellcad";
 
-import { createId } from "../components/helper/createId";
+import { createId } from "#shared/utils/createId.ts";
 
 import type {
   InputReportAdditionalWork,

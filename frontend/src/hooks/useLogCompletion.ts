@@ -5,7 +5,7 @@ import {
   updateLogCompletion,
 } from "../api/logCompletion.api";
 
-import { createId } from "../components/helper/createId";
+import { createId } from "#shared/utils/createId.ts";
 import { deriveEntries, deriveRods } from "../utils/completionCalculations";
 import { logCompletionBounds } from "../utils/logCompletionBounds";
 

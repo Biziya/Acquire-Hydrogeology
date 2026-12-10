@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import type { Drillhole, Project } from "../types/common.types";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types";
+import type { GeneralInfo } from "../../types/generalInfo.types";
 
 type SelectedHoleState = {
   project: Project | null;

@@ -13,7 +13,7 @@
 // Kept to one small module so the two rules live beside each other -
 // they are the same kind of decision about the same record.
 
-import { formatDate } from "./format.ts";
+import { formatDate } from "#shared/utils/format.ts";
 
 const SEPARATOR = " — ";
 

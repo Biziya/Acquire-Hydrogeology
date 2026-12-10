@@ -3,7 +3,7 @@ import { User } from "lucide-react";
 
 import { useCurrentUser } from "../../../hooks/useCurrentUser.ts";
 import { useCurrentUserStore } from "../../../store/useCurrentUserStore.ts";
-import { useTranslation } from "../../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { CurrentUser } from "../../../types/currentUser.ts";
 import { MOCK_ACCESS_LEVEL } from "../../../utils/accessLevel.ts";
 import {

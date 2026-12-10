@@ -15,7 +15,7 @@
 import type {
   CompletionPhase,
   CompletionPhaseCategory,
-} from "../types/common.types";
+} from "#shared/types/common.types.ts";
 
 import type {
   DerivedLogCompletionEntry,

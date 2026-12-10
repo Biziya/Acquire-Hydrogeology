@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useRef } from "react";
 import { useLogCompletion } from "../hooks/useLogCompletion";
-import { useReference } from "../hooks/useReference";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
   expectedWeightKg,
@@ -12,17 +12,17 @@ import {
   toDateTimeLocalValue,
 } from "../utils/completionCalculations";
 
-import { PageActions } from "../components/helper/PageActions";
-import { PageStates } from "../components/helper/PageStates";
-import { formatBags } from "../utils/format";
-import { NumericInput } from "../components/form/NumericInput";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
+import { PageActions } from "#shared/ui/PageActions.tsx";
+import { PageStates } from "#shared/ui/PageStates.tsx";
+import { formatBags } from "#shared/utils/format.ts";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import { validateLogEntries } from "../utils/logCompletionValidation";
-import { SearchableSelect } from "../components/form/SearchableSelect";
-import { StatusBanner } from "../components/ui/StatusBanner";
-import { employeeNameById } from "../utils/employeeName.ts";
+import { SearchableSelect } from "#shared/form/SearchableSelect.tsx";
+import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
+import { employeeNameById } from "#shared/utils/employeeName.ts";
 import { useReactToPrint } from "react-to-print";
-import { Button } from "../components/ui/Button";
+import { Button } from "#shared/ui/Button.tsx";
 import { LogCompletionBlankForm } from "../components/log-completion/LogCompletionBlankForm";
 
 function parseNumber(value: string): number | null {

@@ -27,7 +27,7 @@ import {
   volumeLitres,
   weightByPhase,
 } from "./completionCalculations.ts";
-import type { CompletionPhase } from "../types/common.types.ts";
+import type { CompletionPhase } from "#shared/types/common.types.ts";
 import type {
   LogCompletionEntry,
   LogCompletionRod,

@@ -1,5 +1,5 @@
-import { del, get, put } from "./base";
-import { ENDPOINTS } from "./endpoints";
+import { del, get, put } from "#shared/api/base.ts";
+import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
 import type {
   ReferenceRow,

@@ -1,6 +1,6 @@
-import { useTranslation } from "../../../i18n/useTranslation.ts";
-import { tubingFeedbackLabels } from "../../../i18n/tubingFeedbackLabels.ts";
-import { formatDepth } from "../../../utils/format";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
+import { formatDepth } from "#shared/utils/format.ts";
 import { isAboveGroundOutsideRange } from "../../../utils/tubingWarnings.ts";
 
 interface Props {

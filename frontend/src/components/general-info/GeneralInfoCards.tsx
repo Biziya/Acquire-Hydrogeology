@@ -11,7 +11,7 @@ import type {
   Supplier,
   DrillingDiameter,
   Rig,
-} from "../../types/common.types";
+} from "#shared/types/common.types.ts";
 import { StakeHolderCard } from "./cards/StakeHolderCard";
 import { DrillingCoringCard } from "./cards/DrillingCoringCard";
 import { ReamingCard } from "./cards/ReamingCard";

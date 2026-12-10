@@ -1,11 +1,11 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useReference } from "../hooks/useReference";
+import { useReference } from "#shared/hooks/useReference.ts";
 import { useSummary } from "../hooks/useSummary";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import {
   useMasterfileImport,
   TARGET_LABEL,
@@ -15,8 +15,8 @@ import {
 import { fetchGeneralInfo } from "../api/generalInfo.api";
 import { createEmptyGeneralInfo } from "../hooks/useGeneralInfo";
 
-import { Button } from "../components/ui/Button";
-import { StatusBanner, EmptyState } from "../components/ui/StatusBanner";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 
 import {
   buildHoleOptions,
@@ -26,19 +26,19 @@ import {
   holeTypeNames,
   projectsWithHoles,
   usableFilter,
-} from "../utils/holeOptions";
+} from "#shared/utils/holeOptions.ts";
 
-import { Pagination } from "../components/ui/Pagination";
+import { Pagination } from "#shared/ui/Pagination.tsx";
 import {
   clampPage,
   DEFAULT_PAGE_SIZE,
   pageOf,
-} from "../utils/pagination";
+} from "#shared/utils/pagination.ts";
 
 import type { MasterfileReference } from "../utils/masterfile/resolveMasterfile";
 import type { SummaryReference } from "../utils/summaryRow";
-import type { Drillhole, Project } from "../types/common.types";
-import { employeeName } from "../utils/employeeName.ts";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
 
 /**
  * The import landing page.

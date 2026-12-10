@@ -1,5 +1,5 @@
-import { getOrNull, put } from "./base";
-import { ENDPOINTS } from "./endpoints";
+import { getOrNull, put } from "#shared/api/base.ts";
+import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
 import type { InputReportModel } from "../types/inputReport.types";
 

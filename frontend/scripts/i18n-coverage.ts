@@ -11,9 +11,9 @@
 // language is the expected state for months, and failing a build over
 // it would only teach everyone to ignore the output.
 
-import { en, type MessageKey } from "./messages/en.ts";
-import { LOCALES, FALLBACK_LOCALE } from "./locales.ts";
-import { CATALOGUES, missingKeys, placeholdersIn } from "./translate.ts";
+import { en, type MessageKey } from "../src/shared/i18n/messages/en.ts";
+import { LOCALES, FALLBACK_LOCALE } from "../src/shared/i18n/locales.ts";
+import { CATALOGUES, missingKeys, placeholdersIn } from "../src/shared/i18n/translate.ts";
 
 const total = Object.keys(en).length;
 

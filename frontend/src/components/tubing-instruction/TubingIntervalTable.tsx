@@ -1,8 +1,8 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 // src/components/tubing-instruction/TubingIntervalTable.tsx
 
 import type { TubingInterval } from "../../types/tubingInstruction.types";
-import type { CasingEquipment } from "../../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import { resolveTubeShape, type TubeShape } from "../../utils/casingEquipment";
 
 interface Props {

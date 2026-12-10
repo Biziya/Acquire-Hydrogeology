@@ -1,16 +1,16 @@
 import { SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useState } from "react";
 
 import type {
   FillingMaterial,
   FillingMaterialType,
 } from "../../types/completionInstruction.types";
-import { createId } from "../helper/createId";
-import { NumericInput } from "../form/NumericInput";
+import { createId } from "#shared/utils/createId.ts";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
 import { MATERIAL_COLOUR } from "./completionMaterial.utils";
-import type { IntervalIssue } from "../../utils/intervalValidation";
+import type { IntervalIssue } from "#shared/utils/intervalValidation.ts";
 
 type CompletionMaterialEditorProps = {
   materials: FillingMaterial[];

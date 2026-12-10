@@ -1,6 +1,6 @@
 import { ChevronsLeft, ChevronsRight, X } from "lucide-react";
 
-import { useTranslation } from "../../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 
 /**
  * The top of the rail, as ONE button: app name and arrow together.

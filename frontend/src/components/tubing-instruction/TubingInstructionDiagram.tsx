@@ -1,10 +1,10 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useId } from "react";
 import type {
   TubingDiagramState,
   TubingInterval,
 } from "../../types/tubingInstruction.types";
-import type { CasingEquipment } from "../../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import { isScreenShape, resolveTubeShape } from "../../utils/casingEquipment";
 import {
   buildCasingSegments,

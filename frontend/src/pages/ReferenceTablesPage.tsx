@@ -1,5 +1,5 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -9,13 +9,13 @@ import {
   saveReferenceRow,
 } from "../api/referenceTable.api";
 
-import { Button } from "../components/ui/Button";
-import { StatusBanner, EmptyState } from "../components/ui/StatusBanner";
-import { NumericInput } from "../components/form/NumericInput";
-import { useSaveStatus } from "../hooks/useSaveStatus";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
+import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
-import { createId } from "../components/helper/createId";
+import { createId } from "#shared/utils/createId.ts";
 import {
   buildLookupOptions,
   coerceLookupValue,

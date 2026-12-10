@@ -1,9 +1,9 @@
-import { useTranslation } from "../../i18n/useTranslation";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import {
   PAGE_SIZES,
   pageCount,
   pageRangeLabel,
-} from "../../utils/pagination";
+} from "#shared/utils/pagination.ts";
 
 /**
  * Page controls for the hole tables.

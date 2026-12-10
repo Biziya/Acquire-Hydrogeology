@@ -1,5 +1,5 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo, useState } from "react";
 
 import type { SummaryTarget } from "../../hooks/useSummary";

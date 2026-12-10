@@ -1,6 +1,6 @@
-import { LocalizedText } from "../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useInputReport } from "../hooks/useInputReport";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
   formatHours,
@@ -13,15 +13,15 @@ import {
   formatDateTime,
   formatStoredDepth,
   toDateInputValue,
-} from "../utils/format";
-import { NumericInput } from "../components/form/NumericInput";
-import { WaterQualitySelect } from "../components/form/WaterQualitySelect";
+} from "#shared/utils/format.ts";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
+import { WaterQualitySelect } from "#shared/form/WaterQualitySelect.tsx";
 
-import { PageActions } from "../components/helper/PageActions";
-import { PageStates } from "../components/helper/PageStates";
+import { PageActions } from "#shared/ui/PageActions.tsx";
+import { PageStates } from "#shared/ui/PageStates.tsx";
 
 import type { InputReportModel } from "../types/inputReport.types";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
 /**
  * The depths read off the logging run, which the reports compare

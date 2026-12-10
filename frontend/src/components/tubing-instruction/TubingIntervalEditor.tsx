@@ -1,9 +1,9 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { tubingFeedbackLabels } from "../../i18n/tubingFeedbackLabels.ts";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useState } from "react";
 
-import type { CasingEquipment } from "../../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 
@@ -11,8 +11,8 @@ import {
   PVC_CASING_LENGTH_OPTIONS,
   SCREEN_LENGTH_OPTIONS,
   BOTTOM_CAP_LENGTH_OPTIONS,
-} from "../../types/common.types";
-import { createId } from "../helper/createId";
+} from "#shared/types/common.types.ts";
+import { createId } from "#shared/utils/createId.ts";
 import {
   getEquipmentLabel,
   isScreenShape,

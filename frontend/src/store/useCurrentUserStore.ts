@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { ApiError } from "../api/base";
+import { ApiError } from "#shared/api/base.ts";
 import { fetchCurrentUser } from "../api/user.api";
 import type { CurrentUser } from "../types/currentUser";
 import { isRejected } from "../utils/currentUser";

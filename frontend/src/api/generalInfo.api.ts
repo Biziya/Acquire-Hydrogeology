@@ -1,5 +1,5 @@
-import { getOrNull, post } from "./base";
-import { ENDPOINTS } from "./endpoints";
+import { getOrNull, post } from "#shared/api/base.ts";
+import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
 import type { GeneralInfo } from "../types/generalInfo.types";
 

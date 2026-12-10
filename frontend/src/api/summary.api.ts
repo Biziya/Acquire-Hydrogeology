@@ -1,4 +1,4 @@
-import { get } from "./base";
+import { get } from "#shared/api/base.ts";
 import type { SummarySources } from "../utils/summaryRow";
 
 /** One of the backend's per-hole bundles, without Project/Hole collar data. */

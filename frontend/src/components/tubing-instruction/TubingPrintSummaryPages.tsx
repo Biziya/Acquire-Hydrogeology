@@ -1,10 +1,10 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
-import { tubingFeedbackLabels } from "../../i18n/tubingFeedbackLabels.ts";
-import type { CasingEquipment, ScreenMaterial, Supplier } from "../../types/common.types.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
+import type { CasingEquipment, ScreenMaterial, Supplier } from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../types/generalInfo.types.ts";
 import type { TubingInstructionReportModel } from "../../types/tubingInstruction.types.ts";
 import { tubingComponentSummary } from "../../utils/tubingComponentSummary.ts";
-import { InstructionHeader } from "../layout/InstructionHeader";
+import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { TubingInstructionFooter } from "./TubingInstructionFooter";
 import { TubingSectionTotals } from "./TubingSectionTotals";
 

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { useReferenceDataStore } from "../store/useReferenceDataStore";
+import { useReferenceDataStore } from "#shared/store/useReferenceDataStore.ts";
 
 /**
  * Loads every lookup list plus the project tree, and exposes them to a page.

@@ -1,13 +1,13 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
 import { useInputReport } from "../hooks/useInputReport";
 import { useLogCompletion } from "../hooks/useLogCompletion";
-import { useReference } from "../hooks/useReference";
+import { useReference } from "#shared/hooks/useReference.ts";
 import { useTubingInstruction } from "../hooks/useTubingInstruction";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
   bagsByPhase,
@@ -21,16 +21,16 @@ import {
   weightByPhase,
 } from "../utils/completionCalculations";
 
-import { PageStates } from "../components/helper/PageStates";
+import { PageStates } from "#shared/ui/PageStates.tsx";
 import { useRef } from "react";
 import { useReactToPrint } from "react-to-print";
 import {
   CompletionReportSheet,
   type CompletionReportSheetData,
 } from "../components/completion-report/CompletionReportSheet";
-import { Button, ButtonLink } from "../components/ui/Button";
-import { formatCoordinate } from "../utils/format";
-import { employeeNameById } from "../utils/employeeName.ts";
+import { Button, ButtonLink } from "#shared/ui/Button.tsx";
+import { formatCoordinate } from "#shared/utils/format.ts";
+import { employeeNameById } from "#shared/utils/employeeName.ts";
 
 /**
  * The four filling phases the report breaks out, in sheet order, each with

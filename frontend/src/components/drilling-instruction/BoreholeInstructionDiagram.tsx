@@ -1,5 +1,5 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useId } from "react";
 import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";
 

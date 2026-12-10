@@ -4,7 +4,7 @@
 //
 // Kept free of imports beyond types so it can be unit tested directly.
 
-import type { Drillhole, Project } from "../types/common.types.ts";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
 
 export type HoleOption = {
   /** project::hole, which is what the page stores and compares on. */

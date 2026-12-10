@@ -1,9 +1,9 @@
-import { useTranslation } from "../../../i18n/useTranslation";
-import { AppSelect } from "../../form/AppSelect";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { AppSelect } from "#shared/form/AppSelect.tsx";
 import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
-import type { ClayPlugType, GravelSize } from "../../../types/common.types";
+import type { ClayPlugType, GravelSize } from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../../types/generalInfo.types";
 
 type MaterialsCardProps = {

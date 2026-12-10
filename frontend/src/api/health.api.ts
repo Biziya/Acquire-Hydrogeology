@@ -1,5 +1,5 @@
-import { get } from "./base";
-import { ENDPOINTS } from "./endpoints";
+import { get } from "#shared/api/base.ts";
+import { ENDPOINTS } from "#shared/api/endpoints.ts";
 import type { Health } from "../types/health";
 
 /** Asks the API whether it is up. Never cached: each call is a fresh check. */

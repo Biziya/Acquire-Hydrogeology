@@ -1,7 +1,7 @@
-import { useTranslation } from "../../../i18n/useTranslation";
-import { concreteApronLabel } from "../../../utils/concreteApron";
-import { AppSelect } from "../../form/AppSelect";
-import { expectedReducer, reducerReason } from "../../../utils/casingPurpose";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { concreteApronLabel } from "#shared/utils/concreteApron.ts";
+import { AppSelect } from "#shared/form/AppSelect.tsx";
+import { expectedReducer, reducerReason } from "#shared/utils/casingPurpose.ts";
 import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
@@ -9,9 +9,9 @@ import type {
   ThreadType,
   ScreenMaterial,
   ScreenSlot,
-} from "../../../types/common.types";
+} from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../../types/generalInfo.types";
-import { NumericInput } from "../../form/NumericInput";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
 
 type CasingCardProps = {
   isEditing: boolean;

@@ -1,5 +1,5 @@
-import { useTranslation } from "../../../i18n/useTranslation";
-import { AppSelect } from "../../form/AppSelect";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { AppSelect } from "#shared/form/AppSelect.tsx";
 import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
@@ -7,9 +7,9 @@ import type {
   Client,
   Employee,
   SubContractor,
-} from "../../../types/common.types";
+} from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../../types/generalInfo.types";
-import { employeeName } from "../../../utils/employeeName.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
 
 type StakeHolderCardProps = {
   isEditing: boolean;

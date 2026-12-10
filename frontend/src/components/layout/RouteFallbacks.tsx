@@ -1,7 +1,7 @@
 import { Link, useRouteError } from "react-router-dom";
 
-import { useTranslation } from "../../i18n/useTranslation";
-import { EmptyState } from "../ui/StatusBanner";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { EmptyState } from "#shared/ui/StatusBanner.tsx";
 
 const LINK_CLASS =
   "rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700";

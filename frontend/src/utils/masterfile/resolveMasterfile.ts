@@ -20,7 +20,7 @@ import type {
   Drillhole,
   KeyValuePair,
   Project,
-} from "../../types/common.types.ts";
+} from "#shared/types/common.types.ts";
 
 import type { GeneralInfo } from "../../types/generalInfo.types.ts";
 import type { TubingInstructionModel } from "../../types/tubingInstruction.types.ts";

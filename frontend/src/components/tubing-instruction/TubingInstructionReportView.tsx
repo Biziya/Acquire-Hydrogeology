@@ -1,14 +1,14 @@
 import { topReducerIndexOf } from "../../utils/tubingDiameters.ts";
-import { LocalizedText } from "../../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import type { RefObject } from "react";
 
 import type {
   CasingEquipment,
   InstructionHeaderModel,
-} from "../../types/common.types";
+} from "#shared/types/common.types.ts";
 import type { TubingInstructionReportModel } from "../../types/tubingInstruction.types";
 
-import { InstructionHeader } from "../layout/InstructionHeader";
+import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { TubingInstructionTopInfo } from "./TubingInstructionTopInfo";
 import { TubingInstructionDiagram } from "./TubingInstructionDiagram";
 import { TubingIntervalTable } from "./TubingIntervalTable";

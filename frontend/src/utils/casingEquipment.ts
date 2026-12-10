@@ -1,4 +1,4 @@
-import type { CasingCaseType, CasingEquipment } from "../types/common.types";
+import type { CasingCaseType, CasingEquipment } from "#shared/types/common.types.ts";
 
 /**
  * How a tubing interval should be drawn.

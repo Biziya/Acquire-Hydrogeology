@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n/locales";
+import type { Locale } from "#shared/i18n/locales.ts";
 
 /** Self-contained text for the session picker; avoids overwriting existing i18n catalogs. */
 export const AIRLIFT_SESSION_TEXT: Record<Locale, {

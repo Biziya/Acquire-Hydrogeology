@@ -1,11 +1,11 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import {
   maxTubingDepth,
   showsTopReducerDepth,
   tubingSectionTotals,
 } from "../../utils/tubingSections.ts";
 
-import type { CasingEquipment } from "../../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 
 /*

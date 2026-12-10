@@ -9,7 +9,7 @@ import type {
   CompletionInstructionModel,
   FillingMaterial,
 } from "../types/completionInstruction.types";
-import { createId } from "../components/helper/createId";
+import { createId } from "#shared/utils/createId.ts";
 
 export function useCompletionInstruction(
   drillHoleId: string | null | undefined,

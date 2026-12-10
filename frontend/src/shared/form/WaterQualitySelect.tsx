@@ -1,4 +1,4 @@
-import { isLegacyWaterQuality, WATER_QUALITY_OPTIONS } from "../../utils/waterQuality";
+import { isLegacyWaterQuality, WATER_QUALITY_OPTIONS } from "#shared/utils/waterQuality.ts";
 
 type Props = {
   value: string;

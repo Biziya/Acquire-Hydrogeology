@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { fetchSummaryRows } from "../api/summary.api";
-import { mapWithConcurrency } from "../utils/mapWithConcurrency";
+import { mapWithConcurrency } from "#shared/utils/mapWithConcurrency.ts";
 import { buildSummaryRow } from "../utils/summaryRow";
 
 import type { SummaryReference, SummaryRow, SummarySources } from "../utils/summaryRow";
-import type { Drillhole, Project } from "../types/common.types";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
 
 /**
  * The backend batches existing repository reads, rather than launching six

@@ -1,5 +1,5 @@
-import { useTranslation } from "../i18n/useTranslation";
-import { LocalizedText } from "../i18n/LocalizedText";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useMemo } from "react";
 
 import { CaliperImportCard } from "../components/caliper/CaliperImportCard";
@@ -7,17 +7,17 @@ import { CaliperSummaryCard } from "../components/caliper/CaliperSummaryCard";
 import { CaliperTable } from "../components/caliper/CaliperTable";
 
 import { useCaliper } from "../hooks/useCaliper";
-import { useReference } from "../hooks/useReference";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
-import { convertInchToMm } from "../utils/diameterConverter";
+import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
 import { toCsv } from "../utils/caliperCalculations";
 
-import type { Diameter } from "../types/common.types";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
-import { useSaveStatus } from "../hooks/useSaveStatus";
-import { Button } from "../components/ui/Button";
-import { StatusBanner } from "../components/ui/StatusBanner";
+import type { Diameter } from "#shared/types/common.types.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
+import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import {
   calculateCasingVolume,
   crossoverDepthFromIntervals,

@@ -1,4 +1,4 @@
-import { LocalizedText } from "../../../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 interface Props {
   totalScreenLength: number;
 }

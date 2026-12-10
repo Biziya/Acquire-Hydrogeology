@@ -1,19 +1,19 @@
 import type { ReactNode, RefObject } from "react";
 
-import { InstructionHeader } from "../layout/InstructionHeader";
+import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { FinalReportTopInfo } from "./FinalReportTopInfo";
 import { FinalReportZoneTable } from "./FinalReportZoneTable";
 import type {
   CasingEquipment,
   InstructionHeaderModel,
-} from "../../types/common.types";
+} from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 import type { CompletionInstructionDiagramState } from "../../types/completionInstruction.types";
 
 import { CompletionInstructionDiagram } from "../completion-instruction/CompletionInstructionDiagram";
 
-import { formatNumber, formatText, formatDate } from "../../utils/format";
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { formatNumber, formatText, formatDate } from "#shared/utils/format.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { finalReportText } from "./finalReportText.ts";
 
 /**

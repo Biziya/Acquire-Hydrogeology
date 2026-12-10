@@ -1,14 +1,14 @@
 import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
-import { LocalizedText } from "../../i18n/LocalizedText";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import type { RefObject } from "react";
 
-import type { CasingEquipment } from "../../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 
 import type { CompletionInstructionReportModel } from "../../types/completionInstruction.types";
 
-import type { InstructionHeaderModel } from "../../types/common.types";
+import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 
-import { InstructionHeader } from "../layout/InstructionHeader";
+import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { CompletionInstructionTopInfo } from "./CompletionInstructionTopInfo";
 import { CompletionInstructionDiagram } from "./CompletionInstructionDiagram";
 import { CompletionMaterial } from "./CompletionMaterial";

@@ -1,15 +1,15 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useState } from "react";
 
 import type {
   LithologyLayer,
   LithologyType,
 } from "../../types/lithology.types";
-import { createId } from "./createId";
-import { NumericInput } from "../form/NumericInput";
-import { Button } from "../ui/Button";
-import { validateIntervals } from "../../utils/intervalValidation";
+import { createId } from "#shared/utils/createId.ts";
+import { NumericInput } from "#shared/form/NumericInput.tsx";
+import { Button } from "#shared/ui/Button.tsx";
+import { validateIntervals } from "#shared/utils/intervalValidation.ts";
 
 interface Props {
   layers: LithologyLayer[];

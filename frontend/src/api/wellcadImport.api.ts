@@ -1,4 +1,4 @@
-import { getOrNull, post } from "./base";
+import { getOrNull, post } from "#shared/api/base.ts";
 import type { WellcadFieldKey } from "../utils/wellcad/parseWellcadWcl";
 
 export interface SavedWellcadFields {

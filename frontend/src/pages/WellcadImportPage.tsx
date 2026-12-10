@@ -1,7 +1,7 @@
 import { WellcadImportPanel } from "../components/import/WellcadImportPanel";
-import { useReference } from "../hooks/useReference";
-import { StatusBanner } from "../components/ui/StatusBanner";
-import { Button } from "../components/ui/Button";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
+import { Button } from "#shared/ui/Button.tsx";
 
 /** Import WellCAD readings before or after creating an Input Report. */
 export function WellcadImportPage() {

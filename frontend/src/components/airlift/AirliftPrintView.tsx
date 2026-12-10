@@ -1,5 +1,5 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { AIRLIFT_FLOW_LABELS } from "../../utils/airliftFlowLabels";
 import type { RefObject } from "react";
 

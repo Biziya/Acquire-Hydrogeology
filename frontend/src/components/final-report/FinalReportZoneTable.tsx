@@ -1,6 +1,6 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { finalReportText, finalZoneName } from "./finalReportText.ts";
-import { formatNumber, formatText } from "../../utils/format";
+import { formatNumber, formatText } from "#shared/utils/format.ts";
 
 /**
  * One zone's measurements, built like the Completion Instruction's

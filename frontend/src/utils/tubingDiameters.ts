@@ -26,7 +26,7 @@
 
 import { resolveTubeShape } from "./casingEquipment.ts";
 
-import type { CasingEquipment } from "../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types";
 
 /** The two nominal sizes a hole's casing string steps between. */

@@ -1,5 +1,5 @@
-import type { Locale } from "../../i18n/locales.ts";
-import type { InstructionHeaderModel } from "../../types/common.types";
+import type { Locale } from "#shared/i18n/locales.ts";
+import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 import beLogo from "../../assets/BE-logo_color_black.svg";
 
 interface Props {

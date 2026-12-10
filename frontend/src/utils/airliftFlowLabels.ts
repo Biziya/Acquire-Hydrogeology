@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n/locales";
+import type { Locale } from "#shared/i18n/locales.ts";
 
 /** Explicitly distinct air and water flow labels (no catalog replacement). */
 export const AIRLIFT_FLOW_LABELS: Record<Locale, { air: string; water: string }> = {

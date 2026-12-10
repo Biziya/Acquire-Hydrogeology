@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { fetchReferenceData } from "../api/reference.api";
+import { fetchReferenceData } from "#shared/api/reference.api.ts";
 
 import type {
   CasingEquipment,
@@ -24,9 +24,9 @@ import type {
   SubContractor,
   Supplier,
   ThreadType,
-} from "../types/common.types";
+} from "#shared/types/common.types.ts";
 
-import { fetchProjects } from "../api/project.api";
+import { fetchProjects } from "#shared/api/project.api.ts";
 
 const EMPTY_REFERENCE_DATA: ReferenceData = {
   tubingSizes: [],

@@ -1,12 +1,12 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
 import { useInputReport } from "../hooks/useInputReport";
 import { useLogCompletion } from "../hooks/useLogCompletion";
-import { useReference } from "../hooks/useReference";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
   bulkDensity,
@@ -16,7 +16,7 @@ import {
   weightByPhase,
 } from "../utils/completionCalculations";
 
-import { PageStates } from "../components/helper/PageStates";
+import { PageStates } from "#shared/ui/PageStates.tsx";
 import {
   caliperZoneVolume,
   casingVolumeBetween,
@@ -33,7 +33,7 @@ import {
   gravelVolumeLitres,
   weightKg,
 } from "../utils/completionVolumes";
-import { convertInchToMm } from "../utils/diameterConverter";
+import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
 import { useTubingInstruction } from "../hooks/useTubingInstruction";
 
 /** HG_REF_CasingEquipment row 2 is the crossover / reducer. */
@@ -45,10 +45,10 @@ import {
   FinalReportSheet,
   type FinalReportSheetData,
 } from "../components/final-report/FinalReportSheet";
-import { Button, ButtonLink } from "../components/ui/Button";
-import { formatCoordinate } from "../utils/format";
+import { Button, ButtonLink } from "#shared/ui/Button.tsx";
+import { formatCoordinate } from "#shared/utils/format.ts";
 import { createDepthScale } from "../components/completion-instruction/completionMaterial.utils";
-import { employeeNameById } from "../utils/employeeName.ts";
+import { employeeNameById } from "#shared/utils/employeeName.ts";
 
 /**
  * The five filling zones, listed top of hole downwards, matching the sheet's

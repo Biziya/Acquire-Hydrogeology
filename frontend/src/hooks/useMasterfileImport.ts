@@ -28,7 +28,7 @@ import type {
 
 import type { ParsedMasterfile } from "../utils/masterfile/parseMasterfile";
 
-import type { Project } from "../types/common.types";
+import type { Project } from "#shared/types/common.types.ts";
 
 /** The sheets an import can write, in the order it writes them. */
 export const IMPORT_TARGETS = [

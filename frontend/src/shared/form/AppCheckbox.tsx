@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 /**
  * A yes/no field on the General Info sheet.
  *

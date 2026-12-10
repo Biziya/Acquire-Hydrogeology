@@ -21,7 +21,7 @@
 
 import { resolveTubeShape, type TubeShape } from "./casingEquipment.ts";
 
-import type { CasingEquipment } from "../types/common.types";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types";
 
 /** One drawn segment of the string, in SVG user units. */

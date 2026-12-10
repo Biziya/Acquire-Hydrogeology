@@ -1,29 +1,29 @@
 import { fetchReferenceRows } from "../api/referenceTable.api";
 import { mapFillingMaterialSpecs, SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "../utils/fillingMaterialSpecs";
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
 import { useTubingInstruction } from "../hooks/useTubingInstruction";
-import { useReference } from "../hooks/useReference";
+import { useReference } from "#shared/hooks/useReference.ts";
 
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
-import { useHoleIdInUrl } from "../hooks/useHoleIdInUrl";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
+import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 
 import { mapCompletionInstructionToReport } from "../mappers/mapCompletionInstructionToReport";
 
 import { CompletionInstructionReportView } from "../components/completion-instruction/CompletionInstructionReportView";
 import { CompletionMaterialEditor } from "../components/completion-instruction/CompletionMaterialEditor";
-import { Button } from "../components/ui/Button";
-import { StatusBanner } from "../components/ui/StatusBanner";
-import { useSaveStatus } from "../hooks/useSaveStatus";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
-import { validateIntervals } from "../utils/intervalValidation";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
+import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
+import { validateIntervals } from "#shared/utils/intervalValidation.ts";
 import { useCaliper } from "../hooks/useCaliper";
-import { isReamingApplicable } from "../utils/reamingVisibility.ts";
+import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
 
 export function CompletionInstructionPage() {
   const { t } = useTranslation();

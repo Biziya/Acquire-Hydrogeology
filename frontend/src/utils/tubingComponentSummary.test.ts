@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { tubingComponentSummary } from "./tubingComponentSummary.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types.ts";
-import type { CasingEquipment } from "../types/common.types.ts";
+import type { CasingEquipment } from "#shared/types/common.types.ts";
 
 const EQUIPMENT = [
   { id: "up", caseType: "UpperCasing" },

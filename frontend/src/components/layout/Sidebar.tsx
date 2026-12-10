@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import { useLayoutStore } from "../../store/useLayoutStore";
-import { useSelectedHoleStore } from "../../store/useSelectedDrillholeStore";
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { matchesPath, navSections, type NavItem } from "./menuItems.ts";
 import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.ts";
 import { SidebarFooter } from "./sidebar/SidebarFooter.tsx";

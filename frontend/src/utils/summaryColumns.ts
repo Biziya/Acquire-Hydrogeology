@@ -31,7 +31,7 @@ import {
   formatDateTime,
   formatNumber,
   formatText,
-} from "./format.ts";
+} from "#shared/utils/format.ts";
 
 import type { SummaryFilling, SummaryRow } from "./summaryRow.ts";
 

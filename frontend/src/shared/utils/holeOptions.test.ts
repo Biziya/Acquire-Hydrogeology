@@ -13,7 +13,7 @@ import {
   usableFilter,
 } from "./holeOptions.ts";
 
-import type { Project } from "../types/common.types.ts";
+import type { Project } from "#shared/types/common.types.ts";
 
 /**
  * A hole as the acQuire's collar view view reports it: no hole name, and the

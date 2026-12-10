@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { RefObject } from "react";
 import type { GeneralInfo } from "../../types/generalInfo.types";
 import type {
@@ -15,8 +15,8 @@ import type {
   ClayPlugType,
   GravelSize,
   //Supplier,
-} from "../../types/common.types";
-import { employeeNameById } from "../../utils/employeeName.ts";
+} from "#shared/types/common.types.ts";
+import { employeeNameById } from "#shared/utils/employeeName.ts";
 
 type GeneralInfoPrintViewProps = {
   printRef: RefObject<HTMLDivElement | null>;

@@ -9,7 +9,7 @@ import type {
   TubingInstructionModel,
   TubingInterval,
 } from "../types/tubingInstruction.types";
-import { createId } from "../components/helper/createId";
+import { createId } from "#shared/utils/createId.ts";
 
 export function useTubingInstruction(drillHoleId: string | null | undefined) {
   const [tubingInstruction, setTubingInstruction] =

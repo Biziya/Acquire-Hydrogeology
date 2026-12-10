@@ -11,8 +11,8 @@ import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
-import { useTranslation } from "../../../i18n/useTranslation.ts";
-import { visibleInstructionSheets } from "../../../utils/reamingVisibility.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { visibleInstructionSheets } from "#shared/utils/reamingVisibility.ts";
 import { matchesPath, type NavItem } from "../menuItems.ts";
 import { Hint } from "./Hint.tsx";
 import { navDisabled, navSectionTitle, navTooltip } from "./styles.ts";

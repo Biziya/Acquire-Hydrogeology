@@ -8,7 +8,7 @@
 // they point at, which catalogue keys they use - is plain data and
 // can be checked.
 
-import type { MessageKey } from "../../i18n/messages/en.ts";
+import type { MessageKey } from "#shared/i18n/messages/en.ts";
 
 export type NavItem = {
   /*

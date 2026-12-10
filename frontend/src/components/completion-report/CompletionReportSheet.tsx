@@ -1,16 +1,16 @@
-import { LocalizedText } from "../../i18n/LocalizedText";
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { ReactNode, RefObject } from "react";
 
-import { InstructionHeader } from "../layout/InstructionHeader";
+import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { CompletionReportTopInfo } from "./CompletionReportTopInfo";
-import type { InstructionHeaderModel } from "../../types/common.types";
+import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 
 import {
   formatBags,
   formatDateTime,
   formatNumber,
-} from "../../utils/format";
+} from "#shared/utils/format.ts";
 import { Fragment } from "react";
 import { groupRowsByPrefix } from "../../utils/phaseGrouping.ts";
 

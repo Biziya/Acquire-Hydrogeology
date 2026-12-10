@@ -1,5 +1,5 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
-import type { CasingEquipment, ScreenMaterial, Supplier } from "../../types/common.types";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import type { CasingEquipment, ScreenMaterial, Supplier } from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "../../types/generalInfo.types";
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 import { tubingComponentSummary } from "../../utils/tubingComponentSummary.ts";

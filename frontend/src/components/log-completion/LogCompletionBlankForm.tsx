@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { RefObject } from "react";
 import { BLANK_LOG_ENTRY_ROWS, BLANK_LOG_ROD_ROWS } from "../../utils/blankForm.ts";
 

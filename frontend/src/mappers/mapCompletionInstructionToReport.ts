@@ -7,7 +7,7 @@ import type {
   Supplier,
   SubContractor,
   TubingSize,
-} from "../types/common.types";
+} from "#shared/types/common.types.ts";
 
 import type {
   CompletionInstructionModel,
@@ -22,12 +22,12 @@ import type {
 
 import type { GeneralInfo } from "../types/generalInfo.types";
 // Explicit extension: this module is imported by a .ts test.
-import { formatCoordinate } from "../utils/format.ts";
+import { formatCoordinate } from "#shared/utils/format.ts";
 import {
   formatCasingDiameter,
   resolveCasingOdMm,
 } from "../utils/casingDiameter.ts";
-import { employeeName } from "../utils/employeeName.ts";
+import { employeeName } from "#shared/utils/employeeName.ts";
 
 type MapCompletionInstructionToReportParams = {
   completionInstruction: CompletionInstructionModel;

@@ -1,5 +1,5 @@
-import { LocalizedText } from "../i18n/LocalizedText";
-import { useTranslation } from "../i18n/useTranslation";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
 
@@ -8,16 +8,16 @@ import { Link } from "react-router-dom";
 import { ReamingInstructionReportView } from "../components/reaming-instruction/ReamingInstructionReportView";
 import { LithologyLayerEditor } from "../components/helper/LithologyLayerEditor";
 
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
-import { useHoleIdInUrl } from "../hooks/useHoleIdInUrl";
-import { useReference } from "../hooks/useReference";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
+import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
+import { useReference } from "#shared/hooks/useReference.ts";
 import { mapGeneralInfoToReamingInstruction } from "../mappers/mapGeneralInfoReamingInstruction";
 import { useLithologyLayers } from "../hooks/useLithologyLayers";
-import { useSaveStatus } from "../hooks/useSaveStatus";
-import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
-import { Button, ButtonLink } from "../components/ui/Button";
-import { StatusBanner, EmptyState } from "../components/ui/StatusBanner";
-import { isReamingApplicable } from "../utils/reamingVisibility.ts";
+import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
+import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
+import { Button, ButtonLink } from "#shared/ui/Button.tsx";
+import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
+import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
 
 export function ReamingInstructionPage() {
   const { t } = useTranslation();

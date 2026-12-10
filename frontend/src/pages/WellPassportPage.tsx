@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { fetchGeneralInfo } from "../api/generalInfo.api";
 import { DrillholeSelector } from "../components/helper/DrillholeSelector";
 import { WellDataPresenceForPassport } from "../components/summary/WellDataPresenceTable";
-import { ButtonLink } from "../components/ui/Button";
-import { useReference } from "../hooks/useReference";
-import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
-import type { Drillhole, Project } from "../types/common.types";
+import { ButtonLink } from "#shared/ui/Button.tsx";
+import { useReference } from "#shared/hooks/useReference.ts";
+import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
+import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { createEmptyGeneralInfo } from "../hooks/useGeneralInfo";
 
 /**

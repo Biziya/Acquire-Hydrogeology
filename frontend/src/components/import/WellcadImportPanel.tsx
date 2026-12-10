@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Project } from "../../types/common.types";
-import { buildHoleOptions } from "../../utils/holeOptions";
+import type { Project } from "#shared/types/common.types.ts";
+import { buildHoleOptions } from "#shared/utils/holeOptions.ts";
 import { fetchSavedWellcadFields, saveWellcadFields } from "../../api/wellcadImport.api";
 import type { SavedWellcadFields } from "../../api/wellcadImport.api";
 import { wellcadIdsMatch } from "../../utils/wellcad/wellIdMatch";
@@ -10,8 +10,8 @@ import {
   type WellcadFieldKey,
   type WellcadPreview,
 } from "../../utils/wellcad/parseWellcadWcl";
-import { Button } from "../ui/Button";
-import { StatusBanner } from "../ui/StatusBanner";
+import { Button } from "#shared/ui/Button.tsx";
+import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 
 type Props = { projects: Project[] };
 

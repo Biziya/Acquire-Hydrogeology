@@ -1,6 +1,6 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { TubingInstructionTopInfo as TopInfo } from "../../types/tubingInstruction.types";
-import { formatNumber } from "../../utils/format";
+import { formatNumber } from "#shared/utils/format.ts";
 
 interface Props {
   topInfo: TopInfo;

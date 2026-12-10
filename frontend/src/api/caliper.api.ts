@@ -1,5 +1,5 @@
-import { del, getOrNull, put } from "./base";
-import { ENDPOINTS } from "./endpoints";
+import { del, getOrNull, put } from "#shared/api/base.ts";
+import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
 import type { CaliperLogModel } from "../types/caliper.types";
 

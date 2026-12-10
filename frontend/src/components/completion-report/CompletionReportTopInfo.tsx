@@ -1,5 +1,5 @@
-import { useTranslation } from "../../i18n/useTranslation.ts";
-import { formatDateTime, formatNumber, formatText } from "../../utils/format";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { formatDateTime, formatNumber, formatText } from "#shared/utils/format.ts";
 
 /**
  * The second header band of the Completion Report sheet.

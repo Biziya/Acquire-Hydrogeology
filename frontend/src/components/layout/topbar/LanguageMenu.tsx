@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 
-import { LOCALES, LOCALE_LABELS } from "../../../i18n/locales.ts";
-import { useTranslation } from "../../../i18n/useTranslation.ts";
+import { LOCALES, LOCALE_LABELS } from "#shared/i18n/locales.ts";
+import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useDropdown } from "./useDropdown.ts";
 import { topBarButton } from "./styles.ts";
 
