@@ -1,4 +1,4 @@
-import { useConnectionStatus } from "../../session/useConnectionStatus.ts";
+import { useConnectionStore } from "../../session/useConnectionStore.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { MessageKey } from "#shared/i18n/messages/en.ts";
 import type { ConnectionState } from "../../session/connection.ts";
@@ -18,13 +18,14 @@ const STATE: Record<ConnectionState, { labelKey: MessageKey; dot: string }> = {
  */
 export function SidebarFooter({ collapsed }: { collapsed: boolean }) {
   const { t } = useTranslation();
-  const connection = useConnectionStatus();
+  const state = useConnectionStore((store) => store.state);
+  const browserOffline = useConnectionStore((store) => store.browserOffline);
 
-  const meta = STATE[connection.state];
+  const meta = STATE[state];
   const label = t(meta.labelKey);
-  const detail = connection.browserOffline
+  const detail = browserOffline
     ? t("status.noInternet")
-    : t(connection.state === "online" ? "status.reachable" : "status.unreachable");
+    : t(state === "online" ? "status.reachable" : "status.unreachable");
   const version = `v${APP_VERSION}`;
 
   const dot = <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${meta.dot}`} />;

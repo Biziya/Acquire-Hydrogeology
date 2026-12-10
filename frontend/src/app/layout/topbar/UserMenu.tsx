@@ -1,7 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { User } from "lucide-react";
 
-import { useCurrentUser } from "../../session/useCurrentUser.ts";
 import { useCurrentUserStore } from "../../session/useCurrentUserStore.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { CurrentUser } from "../../session/currentUser.types.ts";
@@ -73,7 +72,9 @@ function SkeletonRows() {
  */
 export function UserMenu() {
   const { t } = useTranslation();
-  const { user, error, checking } = useCurrentUser();
+  const user = useCurrentUserStore((state) => state.user);
+  const error = useCurrentUserStore((state) => state.error);
+  const checking = useCurrentUserStore((state) => state.checking);
   const verify = useCurrentUserStore((state) => state.verify);
   const dropdown = useDropdown();
   const menuId = useId();
