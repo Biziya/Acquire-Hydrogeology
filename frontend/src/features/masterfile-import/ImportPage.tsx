@@ -17,7 +17,7 @@ import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { ImportReviewPanel } from "./components/ImportReviewPanel";
 import { ImportCoverageTable } from "./components/ImportCoverageTable";
 
-import type { MasterfileReference } from "./utils/resolveMasterfile";
+import type { MasterfileReference } from "./utils/resolve/types";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 

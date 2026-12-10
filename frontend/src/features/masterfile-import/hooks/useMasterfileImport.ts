@@ -24,7 +24,7 @@ import type {
   ImportOverrides,
   MasterfileReference,
   ResolvedMasterfile,
-} from "../utils/resolveMasterfile";
+} from "../utils/resolve/types";
 
 import type { ParsedMasterfile } from "../utils/parseMasterfile";
 

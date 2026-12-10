@@ -16,13 +16,10 @@ import {
   SHEET,
 } from "./parseMasterfile.ts";
 
-import {
-  compareFinalDepth,
-  matchByName,
-  normaliseName,
-  resolveMasterfile,
-  type MasterfileReference,
-} from "./resolveMasterfile.ts";
+import { resolveMasterfile } from "./resolveMasterfile.ts";
+import { compareFinalDepth } from "./resolve/finalDepth.ts";
+import { matchByName, normaliseName } from "./resolve/matching.ts";
+import type { MasterfileReference } from "./resolve/types.ts";
 
 /* ------------------------------------------------------------------ */
 /* Cell values                                                         */
