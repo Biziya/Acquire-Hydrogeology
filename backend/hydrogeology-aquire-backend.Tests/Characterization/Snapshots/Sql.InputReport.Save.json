@@ -1,0 +1,192 @@
+{
+  "rows": {
+    "dbo.HG_InputReportDevelopment": [
+      {
+        "Id": {
+          "value": "IRD-1",
+          "dbType": "String"
+        },
+        "InputReportId": {
+          "value": "IR-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        },
+        "Date": {
+          "value": "2024-04-05T00:00:00",
+          "dbType": "String"
+        },
+        "StartTime": {
+          "value": "08:00:00",
+          "dbType": "String"
+        },
+        "EndTime": {
+          "value": "10:30:15",
+          "dbType": "String"
+        },
+        "DevelopmentType": {
+          "value": "airlift",
+          "dbType": "String"
+        },
+        "PressureBar": {
+          "value": 7,
+          "dbType": "Decimal"
+        },
+        "ColumnDepthM": {
+          "value": 60,
+          "dbType": "Decimal"
+        },
+        "FlowRateM3h": {
+          "value": 12,
+          "dbType": "Decimal"
+        },
+        "WaterQuality": {
+          "value": "turbid",
+          "dbType": "String"
+        },
+        "EcMsCm": {
+          "value": 0.9,
+          "dbType": "Decimal"
+        },
+        "Ph": {
+          "value": 7.1,
+          "dbType": "Decimal"
+        },
+        "TemperatureC": {
+          "value": 9,
+          "dbType": "Decimal"
+        },
+        "DecenterM": {
+          "value": null,
+          "dbType": "Decimal"
+        }
+      },
+      {
+        "Id": {
+          "value": "IRD-2",
+          "dbType": "String"
+        },
+        "InputReportId": {
+          "value": "IR-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        },
+        "Date": {
+          "value": null,
+          "dbType": "String"
+        },
+        "StartTime": {
+          "value": null,
+          "dbType": "String"
+        },
+        "EndTime": {
+          "value": null,
+          "dbType": "String"
+        },
+        "DevelopmentType": {
+          "value": "",
+          "dbType": "String"
+        },
+        "PressureBar": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "ColumnDepthM": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "FlowRateM3h": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "WaterQuality": {
+          "value": "",
+          "dbType": "String"
+        },
+        "EcMsCm": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "Ph": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "TemperatureC": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "DecenterM": {
+          "value": null,
+          "dbType": "Decimal"
+        }
+      }
+    ],
+    "dbo.HG_InputReportAdditionalWork": [
+      {
+        "Id": {
+          "value": "IRW-1",
+          "dbType": "String"
+        },
+        "InputReportId": {
+          "value": "IR-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        },
+        "Task": {
+          "value": "Pump test",
+          "dbType": "String"
+        },
+        "Date": {
+          "value": "2024-04-06T00:00:00",
+          "dbType": "String"
+        },
+        "StartDateTime": {
+          "value": "2024-03-04T05:06:07",
+          "dbType": "String"
+        },
+        "EndDateTime": {
+          "value": null,
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "IRW-2",
+          "dbType": "String"
+        },
+        "InputReportId": {
+          "value": "IR-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        },
+        "Task": {
+          "value": "",
+          "dbType": "String"
+        },
+        "Date": {
+          "value": null,
+          "dbType": "String"
+        },
+        "StartDateTime": {
+          "value": null,
+          "dbType": "String"
+        },
+        "EndDateTime": {
+          "value": null,
+          "dbType": "String"
+        }
+      }
+    ]
+  }
+}

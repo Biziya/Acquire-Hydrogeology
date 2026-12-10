@@ -60,3 +60,99 @@ Result: 105 tests (8 existing + 97 characterization), all passing.
 | WellcadImport | 400 paths only: GET with blank id; POST null body, missing ids, too long, file name too long, mismatch, no fields, null fields, 7 fields, unsupported field, negative, too deep, inverted screen |
 
 Health and User/Me stay covered by the original `EndpointTests`.
+
+## Step 2 - feature folders
+
+- `Data/*` -> `Infrastructure/Data/`, `Helper/Enums.cs` -> `Infrastructure/Enums.cs`.
+- Everything else -> `Features/<Feature>/` with `git mv` (98 renames detected);
+  namespaces follow folders (`hydrogeology_aquire_backend.Features.<Feature>`).
+- Lookup models (19) -> `Features/ReferenceData/Models/`; the `ReferenceData`
+  aggregate stays at the feature root.
+- `DrillHole` and `TubingInterval` (used by several features) -> `Features/Shared/`.
+  The six per-hole sheet models stay in their own features even though
+  Summary reads them: Summary consumes those features, it does not share
+  ownership.
+- Namespace/type clash: a feature folder named like its model (`DrillHole`,
+  `GeneralInfo`, ...) makes `Features.X` a namespace that hides type `X` from
+  sibling features (CS0118). The few files that reference such a type from
+  another feature import it with a `using` inside the namespace block, with
+  a comment saying why.
+- The eight unused models were parked flat in GeneralInfo/TubingInstruction
+  for one commit and deleted in step 4b.
+
+## Step 3 - splits
+
+| File | Before | After |
+|---|---|---|
+| AirliftRepository | 500 | AirliftRepository 194, AirliftReportMapper 220, AirliftSql 147 |
+| ReferenceTableController | 373 | controller 183, ReferenceValueCoercer 96, ReferenceRowValidator 82, ReferenceTableSchemaAdjuster 48 |
+| ReferenceTableRegistry | 371 | registry 328 (pure data), ReferenceColumns 52 |
+| ReferenceTableRepository | 268 | 266 + Infrastructure/Data/DatabaseSchemaReader 52 |
+| WellcadImportController | 214 | controller 132, WellcadImportRepository 113, IWellcadImportRepository 48 |
+
+- WellcadImport: the collar project count, insert/update, Input Report update
+  and transaction moved verbatim into one repository method, so they still
+  share one connection in the same order. Known pre-existing quirk kept: if the
+  final re-read fails after `Commit()`, the `catch` calls `Rollback()` on a
+  completed transaction, which throws and masks the original error.
+- InputReportRepository: parameter mapping not extracted. The file is under
+  300 lines and the mapping is a flat projection; moving it would add a file
+  without making anything clearer.
+- Added `DependencyInjectionTests` (builds every controller from the real
+  registrations), because the characterization fakes would hide a broken
+  registration. Added full WellcadImport characterization (7 more snapshots)
+  with `FakeWellcadImportRepository`.
+
+## Step 4 - dead code
+
+- (a) Removed 11 pass-through services (Airlift, Caliper, CompletionInstruction,
+  DrillHole, GeneralInfo, InputReport, LithologyLayer, LogCompletion, Project,
+  ReferenceData, TubingInstruction) and their DI lines; controllers take
+  `I*Repository`. `AccessControlService` stays.
+- (b) Removed the second `AddExceptionHandler<SqlProblemDetailsHandler>()`
+  (the handler is registered with `AddSingleton`, not `TryAdd`, so there were
+  two instances; the first handles every SqlException, so the second never
+  ran) and 8 unreferenced models: CasingInformation, CasingMaterial,
+  CasingSupplier, DrillingInstruction, ReamingInstruction,
+  TubingInstructionResponseDto, TubingInstructionTopInfo, TubingDiagramState
+  (grep: no C# references; the frontend has its own unrelated TS types with
+  two of these names).
+
+## Step 5 - performance
+
+### How it is measured
+
+`hydrogeology-aquire-backend.Tests/Sql/`:
+
+- `ScriptedDatabase` is an `ISqlConnectionFactory` whose connections are a
+  fake `DbConnection`/`DbCommand`/`DbTransaction`. The real repositories run
+  against it through Dapper unchanged; every executed command is recorded
+  (one record = one round trip to SQL Server) along with its parameters,
+  and readers return scripted `DataTable`s.
+- `RoundTripTests` count commands and connections per operation with
+  N = 500 child rows. These numbers are measured, not estimated, except where
+  noted (SqlBulkCopy needs a real `SqlConnection`).
+- `RepositoryWriteTests` snapshot the child rows each save inserts
+  (`Snapshots/Sql.*.json`: table, column, value, parameter `DbType`, row
+  order), reconstructed from either one-row or multi-row INSERTs. Batching
+  must leave these unchanged.
+- No database is reachable from this machine, so none of the new SQL has
+  been executed against SQL Server. Each fix below lists its risks.
+
+### Baseline (before any fix, N = 500)
+
+| Operation | Commands | Connections |
+|---|---|---|
+| Caliper save (N readings) | N + 4 = 504 | 2 |
+| Airlift save (N steps, supervisor + hydrogeologist ids) | N + 6 = 506 | 2 |
+| Airlift latest session for a hole | 2 | 2 |
+| TubingInstruction save (N intervals) | N + 3 = 503 | 2 |
+| LithologyLayer replace (N layers) | N + 2 = 502 | 2 |
+| InputReport save (N developments + N additional work) | 2N + 5 = 1005 | 2 |
+| LogCompletion save (N rods + N entries) | 2N + 6 = 1006 | 2 |
+| CompletionInstruction save (N materials) | N + 4 = 504 | 2 |
+| ReferenceTable schema read, twice | 2 | 2 |
+
+Note: the old comment in CaliperRepository said Dapper sends the readings
+"as one batched round trip". It does not: Dapper executes the command once
+per element, which the harness confirms (504 commands for 500 readings).

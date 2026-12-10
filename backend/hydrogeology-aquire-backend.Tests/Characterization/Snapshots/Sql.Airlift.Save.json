@@ -1,0 +1,204 @@
+{
+  "rows": {
+    "dbo.HG_AirliftStep": [
+      {
+        "Id": {
+          "value": "AS-1",
+          "dbType": "String"
+        },
+        "AirliftReportId": {
+          "value": "AL-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        },
+        "Kind": {
+          "value": "start",
+          "dbType": "String"
+        },
+        "Label": {
+          "value": "Start 1",
+          "dbType": "String"
+        },
+        "FromTime": {
+          "value": "08:00",
+          "dbType": "String"
+        },
+        "PressureBar": {
+          "value": 7.5,
+          "dbType": "Decimal"
+        },
+        "TimeMinutes": {
+          "value": 30,
+          "dbType": "Int32"
+        },
+        "FlowRateM3h": {
+          "value": 12.5,
+          "dbType": "Decimal"
+        },
+        "AirFlowRateM3h": {
+          "value": 300,
+          "dbType": "Decimal"
+        },
+        "Ph": {
+          "value": 7.2,
+          "dbType": "Decimal"
+        },
+        "EcMsCm": {
+          "value": 0.85,
+          "dbType": "Decimal"
+        },
+        "TemperatureC": {
+          "value": 9.5,
+          "dbType": "Decimal"
+        },
+        "WaterQuality": {
+          "value": "turbid",
+          "dbType": "String"
+        },
+        "SampleNumber": {
+          "value": "S-1",
+          "dbType": "String"
+        },
+        "Observation": {
+          "value": "sand",
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "AS-2",
+          "dbType": "String"
+        },
+        "AirliftReportId": {
+          "value": "AL-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        },
+        "Kind": {
+          "value": "stop",
+          "dbType": "String"
+        },
+        "Label": {
+          "value": "Stop 1",
+          "dbType": "String"
+        },
+        "FromTime": {
+          "value": "08:30",
+          "dbType": "String"
+        },
+        "PressureBar": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "TimeMinutes": {
+          "value": null,
+          "dbType": "Int32"
+        },
+        "FlowRateM3h": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "AirFlowRateM3h": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "Ph": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "EcMsCm": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "TemperatureC": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "WaterQuality": {
+          "value": "",
+          "dbType": "String"
+        },
+        "SampleNumber": {
+          "value": "",
+          "dbType": "String"
+        },
+        "Observation": {
+          "value": "",
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "<guid>",
+          "dbType": "String"
+        },
+        "AirliftReportId": {
+          "value": "AL-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 3,
+          "dbType": "Int32"
+        },
+        "Kind": {
+          "value": "start",
+          "dbType": "String"
+        },
+        "Label": {
+          "value": "",
+          "dbType": "String"
+        },
+        "FromTime": {
+          "value": "",
+          "dbType": "String"
+        },
+        "PressureBar": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "TimeMinutes": {
+          "value": null,
+          "dbType": "Int32"
+        },
+        "FlowRateM3h": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "AirFlowRateM3h": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "Ph": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "EcMsCm": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "TemperatureC": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "WaterQuality": {
+          "value": "",
+          "dbType": "String"
+        },
+        "SampleNumber": {
+          "value": "",
+          "dbType": "String"
+        },
+        "Observation": {
+          "value": "",
+          "dbType": "String"
+        }
+      }
+    ]
+  }
+}

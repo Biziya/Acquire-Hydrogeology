@@ -1,0 +1,120 @@
+{
+  "rows": {
+    "dbo.HG_TubingInterval": [
+      {
+        "Id": {
+          "value": "TV-1",
+          "dbType": "String"
+        },
+        "DrillHoleId": {
+          "value": "DH-001",
+          "dbType": "String"
+        },
+        "Length": {
+          "value": 5.7,
+          "dbType": "Decimal"
+        },
+        "Diameter": {
+          "value": 160,
+          "dbType": "Decimal"
+        },
+        "TotalLength": {
+          "value": 11.4,
+          "dbType": "Decimal"
+        },
+        "TubeType": {
+          "value": "CE-1",
+          "dbType": "String"
+        },
+        "HasCentralizer": {
+          "value": true,
+          "dbType": "Boolean"
+        },
+        "CentralizerPosition": {
+          "value": "middle",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        }
+      },
+      {
+        "Id": {
+          "value": "TV-2",
+          "dbType": "String"
+        },
+        "DrillHoleId": {
+          "value": "DH-001",
+          "dbType": "String"
+        },
+        "Length": {
+          "value": 5.7,
+          "dbType": "Decimal"
+        },
+        "Diameter": {
+          "value": 160,
+          "dbType": "Decimal"
+        },
+        "TotalLength": {
+          "value": 11.4,
+          "dbType": "Decimal"
+        },
+        "TubeType": {
+          "value": "CE-1",
+          "dbType": "String"
+        },
+        "HasCentralizer": {
+          "value": false,
+          "dbType": "Boolean"
+        },
+        "CentralizerPosition": {
+          "value": null,
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        }
+      },
+      {
+        "Id": {
+          "value": "TV-3",
+          "dbType": "String"
+        },
+        "DrillHoleId": {
+          "value": "DH-001",
+          "dbType": "String"
+        },
+        "Length": {
+          "value": 5.7,
+          "dbType": "Decimal"
+        },
+        "Diameter": {
+          "value": 160,
+          "dbType": "Decimal"
+        },
+        "TotalLength": {
+          "value": 11.4,
+          "dbType": "Decimal"
+        },
+        "TubeType": {
+          "value": "CE-1",
+          "dbType": "String"
+        },
+        "HasCentralizer": {
+          "value": null,
+          "dbType": "Boolean"
+        },
+        "CentralizerPosition": {
+          "value": null,
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 3,
+          "dbType": "Int32"
+        }
+      }
+    ]
+  }
+}

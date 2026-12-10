@@ -1,0 +1,66 @@
+{
+  "rows": {
+    "dbo.HG_FillingMaterial": [
+      {
+        "Id": {
+          "value": "FM-1",
+          "dbType": "String"
+        },
+        "CompletionInstructionId": {
+          "value": "CI-001",
+          "dbType": "String"
+        },
+        "MaterialType": {
+          "value": "gravel",
+          "dbType": "String"
+        },
+        "FromDepth": {
+          "value": 75,
+          "dbType": "Decimal"
+        },
+        "ToDepth": {
+          "value": 120,
+          "dbType": "Decimal"
+        },
+        "NameMn": {
+          "value": "Хайрга",
+          "dbType": "String"
+        },
+        "NameEn": {
+          "value": "Gravel",
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "FM-2",
+          "dbType": "String"
+        },
+        "CompletionInstructionId": {
+          "value": "CI-001",
+          "dbType": "String"
+        },
+        "MaterialType": {
+          "value": "clay",
+          "dbType": "String"
+        },
+        "FromDepth": {
+          "value": 0,
+          "dbType": "Decimal"
+        },
+        "ToDepth": {
+          "value": 75,
+          "dbType": "Decimal"
+        },
+        "NameMn": {
+          "value": "Шавар",
+          "dbType": "String"
+        },
+        "NameEn": {
+          "value": "Clay",
+          "dbType": "String"
+        }
+      }
+    ]
+  }
+}

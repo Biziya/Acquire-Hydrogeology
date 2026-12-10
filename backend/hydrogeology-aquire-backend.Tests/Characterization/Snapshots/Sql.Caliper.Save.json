@@ -1,0 +1,108 @@
+{
+  "rows": {
+    "dbo.HG_CaliperReading": [
+      {
+        "Id": {
+          "value": "CR-1",
+          "dbType": "String"
+        },
+        "CaliperLogId": {
+          "value": "CL-001",
+          "dbType": "String"
+        },
+        "Depth": {
+          "value": 1.0,
+          "dbType": "Decimal"
+        },
+        "Caliper": {
+          "value": 320.5,
+          "dbType": "Decimal"
+        },
+        "ImportedCaliper": {
+          "value": 320.5,
+          "dbType": "Decimal"
+        },
+        "IsFilled": {
+          "value": false,
+          "dbType": "Boolean"
+        },
+        "IsEdited": {
+          "value": false,
+          "dbType": "Boolean"
+        },
+        "IsSeed": {
+          "value": true,
+          "dbType": "Boolean"
+        }
+      },
+      {
+        "Id": {
+          "value": "CR-2",
+          "dbType": "String"
+        },
+        "CaliperLogId": {
+          "value": "CL-001",
+          "dbType": "String"
+        },
+        "Depth": {
+          "value": 1.1,
+          "dbType": "Decimal"
+        },
+        "Caliper": {
+          "value": 330,
+          "dbType": "Decimal"
+        },
+        "ImportedCaliper": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "IsFilled": {
+          "value": true,
+          "dbType": "Boolean"
+        },
+        "IsEdited": {
+          "value": true,
+          "dbType": "Boolean"
+        },
+        "IsSeed": {
+          "value": false,
+          "dbType": "Boolean"
+        }
+      },
+      {
+        "Id": {
+          "value": "CR-4",
+          "dbType": "String"
+        },
+        "CaliperLogId": {
+          "value": "CL-001",
+          "dbType": "String"
+        },
+        "Depth": {
+          "value": 1.2345,
+          "dbType": "Decimal"
+        },
+        "Caliper": {
+          "value": 310.0006,
+          "dbType": "Decimal"
+        },
+        "ImportedCaliper": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "IsFilled": {
+          "value": false,
+          "dbType": "Boolean"
+        },
+        "IsEdited": {
+          "value": false,
+          "dbType": "Boolean"
+        },
+        "IsSeed": {
+          "value": false,
+          "dbType": "Boolean"
+        }
+      }
+    ]
+  }
+}

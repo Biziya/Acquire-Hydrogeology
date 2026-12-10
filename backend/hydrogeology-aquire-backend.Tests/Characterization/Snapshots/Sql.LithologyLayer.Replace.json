@@ -1,0 +1,58 @@
+{
+  "rows": {
+    "dbo.HG_LithologyLayer": [
+      {
+        "Id": {
+          "value": "LL-1",
+          "dbType": "String"
+        },
+        "DrillHoleId": {
+          "value": "DH-001",
+          "dbType": "String"
+        },
+        "FromDepth": {
+          "value": 0,
+          "dbType": "Decimal"
+        },
+        "ToDepth": {
+          "value": 12.5,
+          "dbType": "Decimal"
+        },
+        "LithologyType": {
+          "value": "Sand",
+          "dbType": "String"
+        },
+        "Description": {
+          "value": "Fine sand",
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "LL-2",
+          "dbType": "String"
+        },
+        "DrillHoleId": {
+          "value": "DH-001",
+          "dbType": "String"
+        },
+        "FromDepth": {
+          "value": 12.5,
+          "dbType": "Decimal"
+        },
+        "ToDepth": {
+          "value": 40,
+          "dbType": "Decimal"
+        },
+        "LithologyType": {
+          "value": "Clay",
+          "dbType": "String"
+        },
+        "Description": {
+          "value": null,
+          "dbType": "String"
+        }
+      }
+    ]
+  }
+}

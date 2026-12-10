@@ -1,0 +1,128 @@
+{
+  "rows": {
+    "dbo.HG_LogCompletionRod": [
+      {
+        "Id": {
+          "value": "LCR-1",
+          "dbType": "String"
+        },
+        "LogCompletionId": {
+          "value": "LC-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        },
+        "Length": {
+          "value": 3.05,
+          "dbType": "Decimal"
+        }
+      },
+      {
+        "Id": {
+          "value": "LCR-2",
+          "dbType": "String"
+        },
+        "LogCompletionId": {
+          "value": "LC-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        },
+        "Length": {
+          "value": 6.1,
+          "dbType": "Decimal"
+        }
+      }
+    ],
+    "dbo.HG_LogCompletionEntry": [
+      {
+        "Id": {
+          "value": "LCE-1",
+          "dbType": "String"
+        },
+        "LogCompletionId": {
+          "value": "LC-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 1,
+          "dbType": "Int32"
+        },
+        "FromDateTime": {
+          "value": "2024-03-04T05:06:07",
+          "dbType": "String"
+        },
+        "DepthBottom": {
+          "value": 120,
+          "dbType": "Decimal"
+        },
+        "DepthTop": {
+          "value": 75,
+          "dbType": "Decimal"
+        },
+        "PhaseId": {
+          "value": "PHASE_GRAVEL",
+          "dbType": "String"
+        },
+        "Bags": {
+          "value": 40,
+          "dbType": "Decimal"
+        },
+        "WeightKg": {
+          "value": 1000,
+          "dbType": "Decimal"
+        },
+        "Comment": {
+          "value": "gravel pack",
+          "dbType": "String"
+        }
+      },
+      {
+        "Id": {
+          "value": "LCE-2",
+          "dbType": "String"
+        },
+        "LogCompletionId": {
+          "value": "LC-001",
+          "dbType": "String"
+        },
+        "Sequence": {
+          "value": 2,
+          "dbType": "Int32"
+        },
+        "FromDateTime": {
+          "value": "2024-05-06T07:08:09",
+          "dbType": "String"
+        },
+        "DepthBottom": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "DepthTop": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "PhaseId": {
+          "value": null,
+          "dbType": "String"
+        },
+        "Bags": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "WeightKg": {
+          "value": null,
+          "dbType": "Decimal"
+        },
+        "Comment": {
+          "value": "",
+          "dbType": "String"
+        }
+      }
+    ]
+  }
+}
