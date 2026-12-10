@@ -154,7 +154,8 @@ VALUES
      @Ph, @EcMsCm, @TemperatureC,
      @WaterQuality, @SampleNumber, @Observation);";
 
-        public const string EmployeeName = @"SELECT FirstName, LastName
-FROM dbo.HG_REF_Employee WHERE Id = @Id;";
+        /// <summary>Both people on the reception in one query; Dapper expands @Ids.</summary>
+        public const string EmployeeNames = @"SELECT Id, FirstName, LastName
+FROM dbo.HG_REF_Employee WHERE Id IN @Ids;";
     }
 }

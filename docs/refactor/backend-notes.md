@@ -249,3 +249,18 @@ Measured, N = 500 children per set:
   to the same session; no session -> NULL -> no row -> null, as before.
 - Risk: low. A session created between the two old calls could have been
   missed by the old code; the new batch narrows that window.
+
+### B5 - Airlift employee lookups
+
+- Before: supervisor and hydrogeologist ids were each resolved with their own
+  `SELECT ... WHERE Id = @Id` (2 round trips when both are set; measured).
+- After: one `SELECT Id, FirstName, LastName ... WHERE Id IN @Ids` (Dapper
+  expands the list) inside the same transaction; Airlift save with N = 500
+  steps: 506 (baseline) -> 10 (after B2) -> 9.
+- Same behaviour, pinned by `AirliftEmployeeLookupTests`, which were also run
+  against the previous code (they passed there, apart from the query-count
+  assertions): names come from the database; the supervisor is checked first,
+  so with two unknown ids the message still names the supervisor's; the same
+  person in both roles is one lookup; no ids -> no query and the typed names
+  are kept; an unknown id rolls back before the MERGE.
+- Risk: low; it assumes HG_REF_Employee.Id is unique (it is the key).

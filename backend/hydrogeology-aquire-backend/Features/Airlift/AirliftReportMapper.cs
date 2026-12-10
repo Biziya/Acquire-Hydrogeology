@@ -8,6 +8,7 @@ namespace hydrogeology_aquire_backend.Features.Airlift
     {
         public sealed class EmployeeNameRow
         {
+            public int Id { get; set; }
             public string FirstName { get; set; } = string.Empty;
             public string LastName { get; set; } = string.Empty;
         }

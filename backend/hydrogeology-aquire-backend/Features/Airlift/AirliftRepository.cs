@@ -123,23 +123,32 @@ namespace hydrogeology_aquire_backend.Features.Airlift
 
             // Verify Employee IDs against the database; do not trust client-supplied names.
             // Unmatched legacy text stays untouched while its FK remains NULL.
-            async Task<string?> ResolveEmployeeName(int? employeeId)
-            {
-                if (!employeeId.HasValue) return null;
-                var nameParts = await connection.QuerySingleOrDefaultAsync<EmployeeNameRow>(
-                    new CommandDefinition(AirliftSql.EmployeeName, new { Id = employeeId.Value }, transaction,
-                        cancellationToken: cancellationToken));
-                if (nameParts is null)
-                    throw new ArgumentException($"Unknown Employee ID: {employeeId.Value}");
-                return FullName(nameParts);
-            }
-
+            // Both ids are looked up in one query; the supervisor is still
+            // checked first, so an unknown id is reported exactly as before.
             string? selectedSupervisorName;
             string? selectedHydrogeologistName;
             try
             {
-                selectedSupervisorName = await ResolveEmployeeName(reception.SupervisorId);
-                selectedHydrogeologistName = await ResolveEmployeeName(reception.HydrogeologistId);
+                var ids = new[] { reception.SupervisorId, reception.HydrogeologistId }
+                    .Where(id => id.HasValue).Select(id => id!.Value).Distinct().ToList();
+
+                var employees = ids.Count == 0
+                    ? new Dictionary<int, EmployeeNameRow>()
+                    : (await connection.QueryAsync<EmployeeNameRow>(new CommandDefinition(
+                        AirliftSql.EmployeeNames, new { Ids = ids }, transaction,
+                        cancellationToken: cancellationToken)))
+                        .ToDictionary(employee => employee.Id);
+
+                string? ResolveEmployeeName(int? employeeId)
+                {
+                    if (!employeeId.HasValue) return null;
+                    if (!employees.TryGetValue(employeeId.Value, out var nameParts))
+                        throw new ArgumentException($"Unknown Employee ID: {employeeId.Value}");
+                    return FullName(nameParts);
+                }
+
+                selectedSupervisorName = ResolveEmployeeName(reception.SupervisorId);
+                selectedHydrogeologistName = ResolveEmployeeName(reception.HydrogeologistId);
             }
             catch
             {

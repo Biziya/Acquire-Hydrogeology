@@ -54,8 +54,9 @@ public class RoundTripTests
         var report = AirliftReport();
         report.Steps = Enumerable.Range(0, N).Select(i => new AirliftStep { Id = $"S{i}", Sequence = i + 1, Kind = "start" }).ToList();
         await new AirliftRepository(db).SaveAirliftReportAsync(report);
-        // 16 parameters a row -> 125 rows per INSERT -> 4 statements (was N).
-        AssertTrips(db, commands: 6 + 4, connections: 2);
+        // 16 parameters a row -> 125 rows per INSERT -> 4 statements (was N);
+        // one employee query for supervisor and hydrogeologist (was two).
+        AssertTrips(db, commands: 5 + 4, connections: 2);
     }
 
     [Fact]
