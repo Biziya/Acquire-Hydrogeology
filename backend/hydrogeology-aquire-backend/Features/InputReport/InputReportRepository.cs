@@ -220,9 +220,8 @@ VALUES
 
                 if (developmentRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertDevelopmentSql, developmentRows, transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertDevelopmentSql, developmentRows, cancellationToken);
                 }
 
                 await connection.ExecuteAsync(new CommandDefinition(
@@ -246,9 +245,8 @@ VALUES
 
                 if (workRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertWorkSql, workRows, transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertWorkSql, workRows, cancellationToken);
                 }
 
                 transaction.Commit();

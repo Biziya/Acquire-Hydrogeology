@@ -179,3 +179,40 @@ per element, which the harness confirms (504 commands for 500 readings).
   SqlBulkCopy may raise an InvalidOperationException instead (generic 500).
   The controller already rejects negative depths. (3) Bulk copy timeout is
   the default 30 s, like the per-command timeout before.
+
+### B2 - other child rows: `ChildRowWriter` (multi-row INSERT)
+
+`Infrastructure/Data/ChildRowWriter` takes each repository's existing
+single-row INSERT, repeats the VALUES tuple once per row (`@Id` ->
+`@Id_0`, `@Id_1`, ...) and sends up to min(1000, 2000 / parameters-per-row)
+rows per statement (SQL Server: 1000 rows per VALUES list, 2100 parameters
+per command). Applied to Airlift steps, Tubing intervals, Lithology layers,
+InputReport developments and additional work, LogCompletion rods and
+entries, CompletionInstruction filling materials.
+
+Measured, N = 500 children per set:
+
+| Save | Before | After |
+|---|---|---|
+| Airlift (16 params/row -> 125 rows/stmt) | 506 | 10 |
+| TubingInstruction (9 -> 222) | 503 | 6 |
+| LithologyLayer (6 -> 333) | 502 | 4 |
+| InputReport (15 -> 133; 7 -> 285), 2 x N | 1005 | 11 |
+| LogCompletion (4 -> 500; 10 -> 200), 2 x N | 1006 | 10 |
+| CompletionInstruction (7 -> 285) | 504 | 6 |
+
+- Same rows: all `Sql.*.Save.json` snapshots (values, order, parameter
+  DbType including nulls) are unchanged. The harness caught one difference
+  on the way: Dapper leaves DbType unset for DateTime/TimeSpan, so a null
+  one must stay unset too (fixed before commit). A 2,345-row test checks
+  order and the 2,100-parameter limit across statements.
+- Same transaction, same order of statements around it, Sequence values
+  computed exactly as before.
+- Risks: (1) multi-row VALUES types each column as the union of its rows'
+  parameter types before converting to the table column; for decimals the
+  union precision could exceed 38 only with values ~1e20 next to values with
+  ~20 decimals in the same column, which this data never has. (2) A failing
+  row now fails a statement of many rows; the transaction rolls back either
+  way, and the SqlException number (e.g. 2627) is the same. (3) Triggers on
+  these tables (none in Database/*.sql) would fire once per statement instead
+  of once per row.

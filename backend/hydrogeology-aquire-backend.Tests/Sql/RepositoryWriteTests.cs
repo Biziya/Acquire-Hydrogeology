@@ -71,6 +71,25 @@ public class RepositoryWriteTests
     }
 
     [Fact]
+    public async Task Many_rows_split_across_statements_keep_every_row_in_order()
+    {
+        var db = Database();
+        var rods = Enumerable.Range(0, 2345).Select(i => new LogCompletionRod { Id = $"R{i}", Length = i }).ToList();
+        var log = LogCompletion();
+        log.Rods = rods;
+        await new LogCompletionRepository(db).SaveLogCompletionAsync(log);
+
+        var written = InsertedRows.ByTable(db.Commands)["dbo.HG_LogCompletionRod"]!.AsArray();
+        Assert.Equal(rods.Select(r => r.Id), written.Select(row => row!["Id"]!["value"]!.GetValue<string>()));
+        Assert.Equal(Enumerable.Range(1, rods.Count), written.Select(row => row!["Sequence"]!["value"]!.GetValue<int>()));
+
+        var rodInserts = db.Commands.Where(c => c.Text.Contains("INSERT INTO dbo.HG_LogCompletionRod")).ToList();
+        Assert.Equal(5, rodInserts.Count);   // 4 parameters a row: 4 x 500 rows + 345
+        Assert.All(rodInserts, c => Assert.True(c.Parameters.Count <= 2100));
+        Assert.All(rodInserts, c => Assert.True(c.InTransaction));
+    }
+
+    [Fact]
     public async Task InputReport_save_writes_developments_and_additional_work()
     {
         var db = Database();

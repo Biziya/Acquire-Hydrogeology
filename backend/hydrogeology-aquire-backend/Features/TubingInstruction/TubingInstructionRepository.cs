@@ -189,9 +189,8 @@ VALUES
 
                 if (intervalRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertIntervalSql, intervalRows, transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertIntervalSql, intervalRows, cancellationToken);
                 }
 
                 transaction.Commit();

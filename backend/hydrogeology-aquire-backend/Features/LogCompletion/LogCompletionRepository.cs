@@ -136,8 +136,8 @@ VALUES
 
                 if (rodRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertRodSql, rodRows, transaction, cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertRodSql, rodRows, cancellationToken);
                 }
 
                 await connection.ExecuteAsync(new CommandDefinition(
@@ -201,8 +201,8 @@ LEFT JOIN dbo.HG_REF_FillingMaterialSpec v ON v.Id = 'GRAVEL';";
 
                 if (entryRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertEntrySql, entryRows, transaction, cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertEntrySql, entryRows, cancellationToken);
                 }
 
                 transaction.Commit();

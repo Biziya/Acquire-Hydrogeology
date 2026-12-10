@@ -156,9 +156,8 @@ VALUES
 
                 if (materialRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertMaterialSql, materialRows, transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertMaterialSql, materialRows, cancellationToken);
                 }
 
                 transaction.Commit();

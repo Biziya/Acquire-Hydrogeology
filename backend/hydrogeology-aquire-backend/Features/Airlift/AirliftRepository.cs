@@ -175,9 +175,8 @@ namespace hydrogeology_aquire_backend.Features.Airlift
 
                 if (stepRows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        AirliftSql.InsertStep, stepRows, transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, AirliftSql.InsertStep, stepRows, cancellationToken);
                 }
 
                 transaction.Commit();

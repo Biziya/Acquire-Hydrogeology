@@ -78,11 +78,8 @@ VALUES
 
                 if (rows.Count > 0)
                 {
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertSql,
-                        rows,
-                        transaction,
-                        cancellationToken: cancellationToken));
+                    await ChildRowWriter.InsertAsync(
+                        connection, transaction, insertSql, rows, cancellationToken);
                 }
 
                 transaction.Commit();
