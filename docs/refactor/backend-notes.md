@@ -36,7 +36,7 @@ dotnet test backend/hydrogeology-aquire-backend.slnx --artifacts-path <scratch>/
   (copied to the output folder). A missing snapshot is written to the source
   tree and the test fails once. Trace ids and generated GUIDs are scrubbed.
 - Summary calls repositories concurrently, so its call list is sorted.
-- CS0108 in `TestApp` fixed (`new const string Scheme`): 26 -> 25 warnings.
+- CS0108 in `TestApp` fixed (`new const string Scheme`).
 
 Result: 105 tests (8 existing + 97 characterization), all passing.
 
@@ -264,3 +264,116 @@ Measured, N = 500 children per set:
   person in both roles is one lookup; no ids -> no query and the typed names
   are kept; an unknown id rolls back before the MERGE.
 - Risk: low; it assumes HG_REF_Employee.Id is unique (it is the key).
+
+## Final state
+
+### Backend tree (`backend/hydrogeology-aquire-backend`, .cs only)
+
+```
+Program.cs
+Infrastructure/
+  Enums.cs  SqlProblemDetailsHandler.cs
+  Data/  ChildRowWriter.cs  DatabaseSchemaReader.cs  ISqlConnectionFactory.cs  SqlConnectionFactory.cs
+Features/
+  Airlift/                AirliftController  IAirliftRepository  AirliftRepository  AirliftSql  AirliftReportMapper  AirliftReport  AirliftReportSummary
+  Caliper/                CaliperController  ICaliperRepository  CaliperRepository  CaliperReadingBulkCopy  Caliper
+  CompletionInstruction/  CompletionInstructionController  ICompletionInstructionRepository  CompletionInstructionRepository  CompletionInstruction  FillingMaterial
+  DrillHole/              DrillHoleController  IDrillHoleRepository  DrillHoleRepository
+  GeneralInfo/            GeneralInfoController  IGeneralInfoRepository  GeneralInfoRepository  GeneralInfo
+  Health/                 HealthController  HealthDto
+  InputReport/            InputReportController  IInputReportRepository  InputReportRepository  InputReport
+  LithologyLayer/         LithologyLayerController  ILithologyLayerRepository  LithologyLayerRepository  LithologyLayer
+  LogCompletion/          LogCompletionController  ILogCompletionRepository  LogCompletionRepository  LogCompletion
+  Project/                ProjectController  IProjectRepository  ProjectRepository  Project
+  ReferenceData/          ReferenceDataController  IReferenceDataRepository  ReferenceDataRepository  ReferenceData
+    Models/               19 lookup models (Client, Employee, CasingEquipment, TubingSize, ...)
+  ReferenceTables/        ReferenceTableController  IReferenceTableRepository  ReferenceTableRepository  ReferenceTableRegistry
+                          ReferenceColumns  ReferenceRowValidator  ReferenceValueCoercer  ReferenceTableSchemaAdjuster  ReferenceTableDefinition
+  Shared/                 DrillHole  TubingInterval
+  Summary/                SummaryController  SummarySourceRow
+  TubingInstruction/      TubingInstructionController  ITubingInstructionRepository  TubingInstructionRepository  TubingInstruction
+  User/                   UserController  AccessControlService  AccessControlOptions  CurrentUserDto
+  WellcadImport/          WellcadImportController  IWellcadImportRepository  WellcadImportRepository
+Database/*.sql            (untouched)
+```
+
+Tests: `EndpointTests`, `DependencyInjectionTests`, `Characterization/`
+(app variant, fakes, 104 endpoint snapshots), `Sql/` (scripted database,
+round-trip and inserted-row tests, 7 row snapshots). 137 tests, all passing.
+
+### Files over 250 lines
+
+| File | Before | After |
+|---|---|---|
+| AirliftRepository | 500 | 203 (+ AirliftReportMapper 221, AirliftSql 161) |
+| ReferenceTableController | 373 | 183 |
+| ReferenceTableRegistry | 371 | 328 (only remaining file > 300; pure table data) |
+| InputReportRepository | 268 | 264 |
+| ReferenceTableRepository | 268 | 242 |
+
+### Line counts (`wc -l`, tracked .cs files)
+
+| | Before | After |
+|---|---|---|
+| App project | 104 files, 6,556 lines | 96 files, 6,505 lines |
+| Tests | 3 files, 287 lines | 22 files, 2,157 lines |
+| Total | 107 files, 6,843 lines | 118 files, 8,662 lines |
+
+The app shrank slightly despite the new helpers (ChildRowWriter,
+CaliperReadingBulkCopy, DatabaseSchemaReader, Wellcad repository); the
+growth is all tests.
+
+### Removed code
+
+- 11 pass-through services: AirliftService, CaliperService,
+  CompletionInstructionService, DrillHoleService, GeneralInfoService,
+  InputReportService, LithologyLayerService, LogCompletionService,
+  ProjectService, ReferenceDataService, TubingInstructionService (+ 11 DI lines).
+- Duplicate `AddExceptionHandler<SqlProblemDetailsHandler>()`.
+- 8 unused models: CasingInformation, CasingMaterial, CasingSupplier,
+  DrillingInstruction, ReamingInstruction, TubingInstructionResponseDto,
+  TubingInstructionTopInfo, TubingDiagramState.
+- Empty folders Controllers/, Services/, Repositories/, IRepositories/,
+  Models/, Data/, Helper/.
+- Warnings: 26 -> 24 by the same `--no-incremental` count (CS0108 in
+  TestApp and CS1574 in AirliftRepository gone;
+  the 12 remaining CS1573 are pre-existing missing `<param>` docs; the rest
+  are the NuGet advisories NU1902/NU1903, unchanged).
+
+### Performance summary (N = 500 children per set)
+
+| Operation | Before | After | How |
+|---|---|---|---|
+| Caliper save | 504 | ~6 | B1, 3 measured + bulk load (analytic) + re-read |
+| Airlift save | 506 | 9 | B2 + B5, measured |
+| Airlift latest session | 2 (2 connections) | 1 (1 connection) | B4, measured |
+| TubingInstruction save | 503 | 6 | B2, measured |
+| LithologyLayer replace | 502 | 4 | B2, measured |
+| InputReport save (2 x N) | 1005 | 11 | B2, measured |
+| LogCompletion save (2 x N) | 1006 | 10 | B2, measured |
+| CompletionInstruction save | 504 | 6 | B2, measured |
+| ReferenceTable schema, per request | 1 | 0 after the first | B3, measured |
+
+None of this has run against SQL Server; see the risks under each fix.
+Worth a smoke test on a dev database before release: save a caliper log
+from a real LAS (bulk copy), and an Airlift report with both employees set.
+
+### Not done / follow-ups
+
+- Summary N+1: `GetRows` still runs 6 repository reads per hole (2 holes at
+  a time). Batch by hole list.
+- Index review (e.g. DrillHoleId on child tables, DataExplorer_Collar HoleID).
+- `ArgumentException` -> 400: only Airlift maps it; other repositories'
+  ArgumentExceptions (e.g. CentralizerPosition, LogCompletion missing rate)
+  still surface as 500.
+- `MERGE` without `HOLDLOCK` on the upserts can race under concurrency.
+- Anonymous endpoints: everything except /api/User/Me is open.
+- WellcadImport `CAST([HoleID] AS NVARCHAR(64)) = @DrillHoleId` is not
+  sargable.
+- WellcadImport's `catch { Rollback(); }` after a successful `Commit()` (if
+  the final re-read fails) throws and hides the original error; kept as is.
+- InputReportRepository parameter mapping left in place (see step 3).
+- Many model files are under 30 lines (one small DTO each, as before); not
+  merged, to keep one type per file.
+- ReferenceTableRegistry is 328 lines of table data; it could be split by
+  group (partial class) if it grows.
