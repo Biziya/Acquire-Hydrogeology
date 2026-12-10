@@ -55,8 +55,13 @@ export function caliperReadingsWithVolume(
 export function caliperVolumeLitres(
   caliper: CaliperLogModel | null,
 ): number | null {
-  const readings = caliperReadingsWithVolume(caliper);
+  return volumeAtSurface(caliperReadingsWithVolume(caliper));
+}
 
+/** The measured volume from readings already worked out. */
+export function volumeAtSurface(
+  readings: { depth: number; cumulativeVolume: number | null }[],
+): number | null {
   if (readings.length === 0) return null;
 
   return blankIfZero(readings[0].cumulativeVolume ?? 0);

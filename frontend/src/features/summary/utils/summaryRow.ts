@@ -49,7 +49,7 @@ import type {
 import { blankIfZero, nameById } from "./summaryValues.ts";
 import {
   caliperReadingsWithVolume,
-  caliperVolumeLitres,
+  volumeAtSurface,
 } from "./caliperVolume.ts";
 import { createFillingBuilder, crossoverTopDepth } from "./fillingZones.ts";
 
@@ -125,7 +125,9 @@ export function buildSummaryRow(
     caliper?.finalDepthM ?? finalDepthM,
   );
 
-  const caliperHoleVolumeL = caliperVolumeLitres(caliper);
+  // Sorted and summed once; the filling zones below read the same readings.
+  const caliperReadings = caliperReadingsWithVolume(caliper);
+  const caliperHoleVolumeL = volumeAtSurface(caliperReadings);
 
   const holeVolumeExcess =
     theoreticalHoleVolumeL && caliperHoleVolumeL
@@ -189,8 +191,6 @@ export function buildSummaryRow(
             : 1000,
         }
       : null;
-
-  const caliperReadings = caliperReadingsWithVolume(caliper);
 
   const buildFilling = createFillingBuilder({
     annulusGeometry,
