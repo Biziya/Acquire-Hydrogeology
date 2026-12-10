@@ -1,7 +1,7 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useId } from "react";
-import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";
+import type { DrillingInstructionModel } from "../types";
 
 interface Props {
   data: DrillingInstructionModel;

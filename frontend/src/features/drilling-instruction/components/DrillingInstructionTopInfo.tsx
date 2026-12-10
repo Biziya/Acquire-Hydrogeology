@@ -1,7 +1,7 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 // src/components/drilling-instruction/DrillingInstructionTopInfo.tsx
 
-import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";
+import type { DrillingInstructionModel } from "../types";
 
 interface Props {
   data: DrillingInstructionModel;

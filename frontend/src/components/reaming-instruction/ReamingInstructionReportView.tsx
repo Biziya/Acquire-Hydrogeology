@@ -4,9 +4,9 @@ import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 import type { ReamingInstructionModel } from "../../types/reamingInstruction.types";
 
 import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
-import { DrillingInstructionTopInfo } from "../drilling-instruction/DrillingInstructionTopInfo";
-import { BoreholeInstructionDiagram } from "../drilling-instruction/BoreholeInstructionDiagram";
-import { DrillingInstructionFooter } from "../drilling-instruction/DrillingInstructionFooter";
+import { DrillingInstructionTopInfo } from "#features/drilling-instruction/components/DrillingInstructionTopInfo.tsx";
+import { BoreholeInstructionDiagram } from "#features/drilling-instruction/components/BoreholeInstructionDiagram.tsx";
+import { DrillingInstructionFooter } from "#features/drilling-instruction/components/DrillingInstructionFooter.tsx";
 import { LithologicalLogDiagram } from "#features/lithology/LithologicalLogDiagram.tsx";
 import type { LithologyLayer } from "#features/lithology/types.ts";
 

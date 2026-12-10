@@ -21,7 +21,7 @@ import {
  * chunk arrives. The pages use named exports, hence the .then().
  */
 const GeneralInfoPage = lazy(() => import("../pages/GeneralInfoPage").then((m) => ({ default: m.GeneralInfoPage })));
-const DrillingInstructionPage = lazy(() => import("../pages/DrillingInstructionPage").then((m) => ({ default: m.DrillingInstructionPage })));
+const DrillingInstructionPage = lazy(() => import("#features/drilling-instruction/DrillingInstructionPage.tsx").then((m) => ({ default: m.DrillingInstructionPage })));
 const ReamingInstructionPage = lazy(() => import("../pages/ReamingInstructionPage").then((m) => ({ default: m.ReamingInstructionPage })));
 const TubingInstructionPage = lazy(() => import("#features/tubing-instruction/TubingInstructionPage.tsx").then((m) => ({ default: m.TubingInstructionPage })));
 const CompletionInstructionPage = lazy(() => import("#features/completion-instruction/CompletionInstructionPage.tsx").then((m) => ({ default: m.CompletionInstructionPage })));

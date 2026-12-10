@@ -1,7 +1,7 @@
 // src/mappers/mapGeneralInfoToDrillingInstruction.ts
 
-import type { GeneralInfo } from "../types/generalInfo.types";
-import type { DrillingInstructionModel } from "../types/drillingInstruction.types";
+import type { GeneralInfo } from "../../types/generalInfo.types";
+import type { DrillingInstructionModel } from "./types";
 
 import type {
   Diameter,

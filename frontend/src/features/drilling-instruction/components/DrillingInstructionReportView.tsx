@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import type { DrillingInstructionModel } from "../../types/drillingInstruction.types";
+import type { DrillingInstructionModel } from "../types";
 import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 import type { LithologyLayer } from "#features/lithology/types.ts";
 

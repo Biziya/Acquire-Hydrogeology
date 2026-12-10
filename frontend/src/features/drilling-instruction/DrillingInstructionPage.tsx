@@ -5,10 +5,10 @@ import { useReactToPrint } from "react-to-print";
 
 import { Link } from "react-router-dom";
 
-import { DrillingInstructionReportView } from "../components/drilling-instruction/DrillingInstructionReportView";
+import { DrillingInstructionReportView } from "./components/DrillingInstructionReportView";
 import { LithologyLayerEditor } from "#features/lithology/LithologyLayerEditor.tsx";
 
-import { mapGeneralInfoToDrillingInstruction } from "../mappers/mapGeneralInfoToDrillingInstruction";
+import { mapGeneralInfoToDrillingInstruction } from "./mapGeneralInfoToDrillingInstruction";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
