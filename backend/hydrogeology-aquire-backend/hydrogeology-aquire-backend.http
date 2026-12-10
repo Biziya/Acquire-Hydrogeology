@@ -1,0 +1,56 @@
+@host = http://localhost:5158
+@holeId = IZO_459_065_49_001
+@projectId = IZO_459_065_49
+
+### OpenAPI document (Swagger UI is at {{host}}/swagger)
+GET {{host}}/openapi/v1.json
+Accept: application/json
+
+### Every lookup list the UI needs, in one call
+GET {{host}}/api/ReferenceData/GetAll
+Accept: application/json
+
+### Projects, each with its drill holes
+GET {{host}}/api/Project/GetProjects
+Accept: application/json
+
+### Drill holes in a project
+GET {{host}}/api/DrillHole/GetDrillHolesByProject/{{projectId}}
+Accept: application/json
+
+### General info for a hole
+GET {{host}}/api/GeneralInfo/GetGeneralInfo/{{holeId}}
+Accept: application/json
+
+### Lithology log for a hole
+GET {{host}}/api/LithologyLayer/GetLithologyLayersByDrillholeId/{{holeId}}
+Accept: application/json
+
+### Replace the lithology log for a hole
+PUT {{host}}/api/LithologyLayer/UpdateByDrillHoleId/{{holeId}}
+Content-Type: application/json
+
+[
+  {
+    "id": "",
+    "drillHoleId": "{{holeId}}",
+    "fromDepth": 0,
+    "toDepth": 12.5,
+    "lithologyType": "sand",
+    "description": "Fine sand"
+  }
+]
+
+### Tubing instruction for a hole
+GET {{host}}/api/TubingInstruction/GetTubingInstructionsByDrillholeId/{{holeId}}
+Accept: application/json
+
+### Completion instruction for a hole
+GET {{host}}/api/CompletionInstruction/GetCompletionInstructions/{{holeId}}
+Accept: application/json
+
+### Airlift development sheet for a hole
+GET {{host}}/api/Airlift/GetAirliftReportByDrillholeId/{{holeId}}
+Accept: application/json
+
+###

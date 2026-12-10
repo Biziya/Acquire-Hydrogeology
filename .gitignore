@@ -1,0 +1,23 @@
+﻿# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# .NET build output
+bin/
+obj/
+
+# Publish profiles (contain local machine paths)
+*.pubxml
+*.pubxml.user
+
+# Environment files - commit only the .example templates
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

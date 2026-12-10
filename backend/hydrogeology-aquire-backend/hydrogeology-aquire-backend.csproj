@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>hydrogeology_aquire_backend</RootNamespace>
+    <UserSecretsId>cdd1ca9c-111e-4e07-b0b3-9871ef7abf7b</UserSecretsId>
+
+    <!-- Feeds the <summary> comments on controllers and models into the
+         OpenAPI document so they show up as descriptions in Swagger UI. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- 1591: "missing XML comment for publicly visible type". Documenting
+         every DTO property would be noise; the endpoints are what matter. -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Database scripts: not compiled, but visible in Solution Explorer. -->
+    <None Include="Database\**\*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.79" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <!-- Renders the document produced by AddOpenApi() as an interactive page.
+         Only the UI package is needed: .NET 10 generates the OpenAPI JSON
+         natively, so the full Swashbuckle generator would duplicate it. -->
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.6" />
+  </ItemGroup>
+
+</Project>

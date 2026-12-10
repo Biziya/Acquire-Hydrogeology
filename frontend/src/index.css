@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+/*
+ * The app is a drilling record: specification sheets a hydrogeologist
+ * reads, checks and signs. The old palette gave each panel its own
+ * saturated header - orange, green, yellow, slate - so colour encoded
+ * nothing except which panel you were looking at, and the page read as
+ * a toy rather than an instrument.
+ *
+ * Here colour carries state only: the accent marks what is interactive,
+ * amber marks the sheet being edited, red marks something wrong. Every
+ * panel is the same quiet surface, and the hierarchy comes from type,
+ * weight and rules instead.
+ */
+
+@theme {
+  --color-ink: #17212b;
+  --color-ink-muted: #5a6a78;
+  --color-ink-faint: #8795a1;
+
+  --color-sheet: #ffffff;
+  --color-sheet-sunken: #f4f6f8;
+  --color-page: #eef1f4;
+
+  --color-rule: #d7dee5;
+  --color-rule-strong: #b6c2cd;
+
+  /* Deep teal: water, and distinct from the default UI blue. */
+  --color-accent: #0e5f73;
+  --color-accent-hover: #0b4c5c;
+  --color-accent-soft: #e4f0f3;
+
+  /* Edit mode. */
+  --color-amber: #8a5a00;
+  --color-amber-soft: #fdf4e3;
+
+  --color-danger: #a32a20;
+  --color-danger-soft: #fbeae8;
+
+  --color-ok: #1f6b45;
+  --color-ok-soft: #e7f3ec;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+html {
+  /* Stops a long value in one panel from scrolling the whole page. */
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--color-ink);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Measurements line up column-wise only with tabular figures. This is
+ * the single most useful thing on a sheet of depths and diameters, and
+ * it costs one declaration.
+ */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Keyboard focus was invisible in several places (TC-GEN-702). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/*
+ * Wide content scrolls inside its own panel rather than pushing the
+ * page sideways. The Final Report ran to 1,102 px in an 800 px window
+ * (TC-FR-902).
+ */
+.scroll-x {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print                                                               */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    background: white;
+  }
+
+  input,
+  select,
+  textarea {
+    border: none !important;
+    background: transparent !important;
+    color: #000 !important;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Panels should not be split across a page break mid-row. */
+  .print-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Backgrounds degrade to white rather than dropping the text with
+     them, so a printed sheet stays readable in mono (TC-GEN-602). */
+  .print-plain {
+    background: transparent !important;
+    color: #000 !important;
+  }
+
+  /*
+   * The opposite case. A browser drops background colours when printing
+   * unless told otherwise, which would take the phase colours off the
+   * Completion Report sheet - and those colours are how the workbook
+   * tells gravel from clay from cement. They are information here, not
+   * decoration, so the sheet asks for them to be printed exactly.
+   */
+  .print-exact,
+  .print-exact * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

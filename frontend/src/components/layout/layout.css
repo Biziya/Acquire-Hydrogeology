@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+/* Sidebar */
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: #111827;
+  color: white;
+  transition: width 0.25s ease;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.sidebar-collapsed {
+  width: 72px;
+}
+
+.sidebar-header {
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1f2937;
+}
+
+.sidebar-logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sidebar-toggle {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #374151;
+  color: white;
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  background: #4b5563;
+}
+
+.sidebar-nav {
+  padding: 16px 8px;
+}
+
+.sidebar-nav-item {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  margin-bottom: 6px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #d1d5db;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.sidebar-nav-item:hover {
+  background: #1f2937;
+  color: white;
+}
+
+.sidebar-icon {
+  width: 24px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.sidebar-label {
+  white-space: nowrap;
+}
+
+/* Main content */
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  transition:
+    margin-left 0.25s ease,
+    width 0.25s ease;
+}
+
+.main-content-collapsed {
+  margin-left: 72px;
+  width: calc(100% - 72px);
+}
+
+/* Topbar */
+
+.topbar {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-menu-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.topbar-menu-button:hover {
+  background: #f9fafb;
+}
+
+.topbar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+/* Page */
+
+.page-content {
+  padding: 24px;
+}

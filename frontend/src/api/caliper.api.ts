@@ -1,0 +1,31 @@
+import { del, getOrNull, put } from "./base";
+import { ENDPOINTS } from "./endpoints";
+
+import type { CaliperLogModel } from "../types/caliper.types";
+
+/** Null when the hole has no caliper log imported yet. */
+export async function fetchCaliperLog(
+  drillHoleId: string,
+): Promise<CaliperLogModel | null> {
+  return getOrNull<CaliperLogModel>(
+    ENDPOINTS.caliper.get(encodeURIComponent(drillHoleId)),
+  );
+}
+
+/**
+ * Saves the log. The readings in the payload replace the stored set
+ * wholesale, which is what a re-import of the same hole does.
+ */
+export async function updateCaliperLog(
+  caliperLog: CaliperLogModel,
+): Promise<CaliperLogModel> {
+  return put<CaliperLogModel, CaliperLogModel>(
+    ENDPOINTS.caliper.update,
+    caliperLog,
+  );
+}
+
+/** Clears the stored log, so a different LAS can replace it outright. */
+export async function deleteCaliperLog(drillHoleId: string): Promise<void> {
+  return del(ENDPOINTS.caliper.remove(encodeURIComponent(drillHoleId)));
+}
