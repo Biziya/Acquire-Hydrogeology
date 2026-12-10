@@ -49,10 +49,6 @@ export function isScreenShape(shape: TubeShape): boolean {
   return shape === "screen";
 }
 
-export function isCasingShape(shape: TubeShape): boolean {
-  return shape === "casing" || shape === "wideCasing";
-}
-
 export function getEquipmentLabel(
   casingEquipments: CasingEquipment[],
   tubeTypeId: string | null | undefined,

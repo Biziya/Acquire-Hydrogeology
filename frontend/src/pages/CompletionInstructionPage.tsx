@@ -468,21 +468,6 @@ export function CompletionInstructionPage() {
           >
             <LocalizedText messageKey="ui.tubingInstruction" /></Link>
 
-          {/* <button
-            type="button"
-            onClick={() => void saveEditing()}
-            disabled={isSaving || unsupportedMaterialTypes.length > 0}
-            className="
-              rounded-lg bg-green-600 px-4 py-2
-              text-sm font-semibold text-white shadow-sm
-              hover:bg-green-700
-              disabled:cursor-not-allowed
-              disabled:bg-green-300
-            "
-          >
-            {isSaving ? <LocalizedText messageKey="dynamic.saveProgress" /> : <LocalizedText messageKey="dynamic.save" />}
-          </button> */}
-
           <button
             type="button"
             onClick={handlePrint}

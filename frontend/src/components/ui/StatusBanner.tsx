@@ -1,7 +1,5 @@
-import { useTranslation } from "../../i18n/useTranslation";
 import type { ReactNode } from "react";
 
-import type { SaveStatus } from "../../hooks/useSaveStatus";
 import { Button } from "./Button";
 
 /**
@@ -70,36 +68,6 @@ export function StatusBanner({
       )}
     </div>
   );
-}
-
-/**
- * Renders a `useSaveStatus` result. Returns nothing while idle or
- * saving, because the button itself already says "Saving...".
- */
-export function SaveStatusBanner({
-  status,
-  onRetry,
-}: {
-  status: SaveStatus;
-  onRetry?: () => void;
-}) {
-  const { t } = useTranslation();
-  if (status.kind === "saved") {
-    return <StatusBanner tone="success">{status.message}</StatusBanner>;
-  }
-
-  if (status.kind === "error") {
-    return (
-      <StatusBanner
-        tone="error"
-        action={onRetry ? { label: t("dynamic.referenceTryAgain"), onClick: onRetry } : undefined}
-      >
-        {status.message}
-      </StatusBanner>
-    );
-  }
-
-  return null;
 }
 
 /**

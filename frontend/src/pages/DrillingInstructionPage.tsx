@@ -250,10 +250,6 @@ export function DrillingInstructionPage() {
             "
           >
             <LocalizedText messageKey="action.print" /></button>
-
-          {/* <Button size="sm" variant="quiet" onClick={handlePrint}>
-            Print
-          </Button> */}
         </div>
       </div>
 

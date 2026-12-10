@@ -236,16 +236,6 @@ export function toDateInputValue(value: string | null | undefined): string {
   return parts ? parts.date : "";
 }
 
-/** The value an <input type="datetime-local"> expects. */
-export function toDateTimeInputValue(value: string | null | undefined): string {
-  if (isBlank(value)) return "";
-
-  const parts = splitTimestamp(value as string);
-  if (!parts) return "";
-
-  return parts.time ? `${parts.date}T${parts.time}` : `${parts.date}T00:00`;
-}
-
 /** Today's date in the user's own timezone, not UTC (TC-AIR-202). */
 export function todayLocalDate(now: Date = new Date()): string {
   const year = now.getFullYear();
@@ -253,14 +243,6 @@ export function todayLocalDate(now: Date = new Date()): string {
   const day = String(now.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
-}
-
-/** Local date and time, for prefilling a new sheet (TC-AIR-202). */
-export function nowLocalDateTime(now: Date = new Date()): string {
-  const hours = String(now.getHours()).padStart(2, "0");
-  const minutes = String(now.getMinutes()).padStart(2, "0");
-
-  return `${todayLocalDate(now)}T${hours}:${minutes}`;
 }
 
 /* ------------------------------------------------------------------ */

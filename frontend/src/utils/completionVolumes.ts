@@ -168,13 +168,3 @@ export function bulkDensity(
 
   return realisedVolumeLitres / caliperVolumeLitres;
 }
-
-/** Weight back to a volume, for the realised column. S16 = S17*1000/F21. */
-export function volumeFromWeightLitres(
-  weight: number | null,
-  spec: MaterialSpec,
-): number | null {
-  if (weight === null || !spec.kgPerCubicMetre) return null;
-
-  return (weight * 1000) / spec.kgPerCubicMetre;
-}

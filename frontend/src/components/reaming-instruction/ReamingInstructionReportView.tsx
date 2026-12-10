@@ -1,7 +1,6 @@
 import { LocalizedText } from "../../i18n/LocalizedText";
 import type { RefObject } from "react";
 import type { InstructionHeaderModel } from "../../types/common.types";
-//import type { LithologyLayer } from "../../types/lithology.types";
 import type { ReamingInstructionModel } from "../../types/reamingInstruction.types";
 
 import { InstructionHeader } from "../layout/InstructionHeader";

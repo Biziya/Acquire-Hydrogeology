@@ -3,6 +3,7 @@ import type {
   FillingMaterialMeasurement,
   FillingMaterialType,
 } from "../../types/completionInstruction.types";
+import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
 
 export type NormalizedFillingMaterial = FillingMaterial & {
   fromDepth: number;
@@ -42,141 +43,6 @@ export function normalizeMaterials(
       (material): material is NormalizedFillingMaterial => material !== null,
     );
 }
-
-export type FillingMaterialValidationError = {
-  materialId: string;
-  message: string;
-};
-
-type ValidateFillingMaterialsParams = {
-  materials: FillingMaterial[];
-  minFillDepth: number;
-  maxFillDepth: number;
-};
-
-export function validateFillingMaterials({
-  materials,
-  minFillDepth,
-  maxFillDepth,
-}: ValidateFillingMaterialsParams): FillingMaterialValidationError[] {
-  const errors: FillingMaterialValidationError[] = [];
-
-  /*
-   * Report missing depth values separately because they cannot
-   * be normalized or displayed correctly in the diagram.
-   */
-  for (const material of materials) {
-    if (material.fromDepth === null || material.toDepth === null) {
-      errors.push({
-        materialId: material.id,
-        message: "Both From depth and To depth are required.",
-      });
-    }
-  }
-
-  const normalized = normalizeMaterials(materials).sort(
-    (first, second) => first.topDepth - second.topDepth,
-  );
-
-  for (const material of normalized) {
-    if (material.intervalLength <= 0) {
-      errors.push({
-        materialId: material.id,
-        message: "Material interval must have a depth range.",
-      });
-    }
-
-    if (material.topDepth < minFillDepth) {
-      errors.push({
-        materialId: material.id,
-        message:
-          `Top depth cannot be above minimum fill depth ` + `${minFillDepth}m.`,
-      });
-    }
-
-    if (material.bottomDepth > maxFillDepth) {
-      errors.push({
-        materialId: material.id,
-        message:
-          `Bottom depth cannot be deeper than maximum fill depth ` +
-          `${maxFillDepth}m.`,
-      });
-    }
-  }
-
-  for (let index = 0; index < normalized.length - 1; index += 1) {
-    const current = normalized[index];
-    const next = normalized[index + 1];
-
-    const hasOverlap = current.bottomDepth > next.topDepth;
-
-    if (hasOverlap) {
-      errors.push({
-        materialId: current.id,
-        message: `${current.nameEn} overlaps with ` + `${next.nameEn}.`,
-      });
-
-      errors.push({
-        materialId: next.id,
-        message: `${next.nameEn} overlaps with ` + `${current.nameEn}.`,
-      });
-    }
-  }
-
-  return errors;
-}
-
-export function getMaterialTableTheme(materialName: string) {
-  const name = materialName.toLowerCase();
-
-  if (name.includes("gravel")) {
-    return {
-      wrapper: "border-orange-500",
-      header: "bg-orange-100 text-orange-900",
-      stripe: "bg-orange-500",
-    };
-  }
-
-  if (name.includes("clay")) {
-    return {
-      wrapper: "border-green-500",
-      header: "bg-green-100 text-green-900",
-      stripe: "bg-green-500",
-    };
-  }
-
-  if (name.includes("gel")) {
-    return {
-      wrapper: "border-sky-500",
-      header: "bg-sky-100 text-sky-900",
-      stripe: "bg-sky-500",
-    };
-  }
-
-  if (name.includes("cement")) {
-    return {
-      wrapper: "border-slate-500",
-      header: "bg-slate-200 text-slate-900",
-      stripe: "bg-slate-500",
-    };
-  }
-
-  if (name.includes("sand")) {
-    return {
-      wrapper: "border-amber-500",
-      header: "bg-amber-100 text-amber-900",
-      stripe: "bg-amber-500",
-    };
-  }
-
-  return {
-    wrapper: "border-slate-400",
-    header: "bg-white text-black",
-    stripe: "bg-slate-400",
-  };
-}
-
-import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
 
 export const MATERIAL_COLOUR: Record<
   FillingMaterialType,
