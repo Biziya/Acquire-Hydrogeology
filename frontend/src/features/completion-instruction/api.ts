@@ -1,7 +1,7 @@
 import { getOrNull, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { CompletionInstructionModel } from "../types/completionInstruction.types";
+import type { CompletionInstructionModel } from "./types";
 
 /** Null when the hole has no completion instruction recorded yet. */
 export async function fetchCompletionInstruction(

@@ -13,20 +13,20 @@ import type {
   CompletionInstructionModel,
   CompletionInstructionReportModel,
   FillingMaterial,
-} from "../types/completionInstruction.types";
+} from "../types";
 
 import type {
   TubingInstructionModel,
   TubingInterval,
 } from "#features/tubing-instruction/types.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types";
+import type { GeneralInfo } from "../../../types/generalInfo.types";
 // Explicit extension: this module is imported by a .ts test.
 import { formatCoordinate } from "#shared/utils/format.ts";
 import {
   formatCasingDiameter,
   resolveCasingOdMm,
-} from "../utils/casingDiameter.ts";
+} from "./casingDiameter.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 
 type MapCompletionInstructionToReportParams = {

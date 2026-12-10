@@ -1,7 +1,7 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { concreteApronInstruction } from "#shared/utils/concreteApron.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import type { CompletionInstructionTopInfo as TopInfo } from "../../types/completionInstruction.types";
+import type { CompletionInstructionTopInfo as TopInfo } from "../types";
 
 interface Props {
   topInfo: TopInfo;

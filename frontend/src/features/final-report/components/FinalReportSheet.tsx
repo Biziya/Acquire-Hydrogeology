@@ -8,9 +8,9 @@ import type {
   InstructionHeaderModel,
 } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "#features/tubing-instruction/types.ts";
-import type { CompletionInstructionDiagramState } from "../../../types/completionInstruction.types";
+import type { CompletionInstructionDiagramState } from "#features/completion-instruction/types.ts";
 
-import { CompletionInstructionDiagram } from "../../../components/completion-instruction/CompletionInstructionDiagram";
+import { CompletionInstructionDiagram } from "#features/completion-instruction/components/CompletionInstructionDiagram.tsx";
 
 import { formatNumber, formatText, formatDate } from "#shared/utils/format.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";

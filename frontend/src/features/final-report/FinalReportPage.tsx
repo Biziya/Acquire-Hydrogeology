@@ -2,7 +2,7 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
-import { useCompletionInstruction } from "../../hooks/useCompletionInstruction";
+import { useCompletionInstruction } from "#features/completion-instruction/hooks/useCompletionInstruction.ts";
 import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
@@ -47,7 +47,7 @@ import {
 } from "./components/FinalReportSheet";
 import { Button, ButtonLink } from "#shared/ui/Button.tsx";
 import { formatCoordinate } from "#shared/utils/format.ts";
-import { createDepthScale } from "../../components/completion-instruction/completionMaterial.utils";
+import { createDepthScale } from "#features/completion-instruction/utils/completionMaterial.utils.ts";
 import { employeeNameById } from "#shared/utils/employeeName.ts";
 
 /**

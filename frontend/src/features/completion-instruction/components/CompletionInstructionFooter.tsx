@@ -1,7 +1,7 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { formatText } from "#shared/utils/format.ts";
 
-import type { CompletionInstructionReportModel } from "../../types/completionInstruction.types";
+import type { CompletionInstructionReportModel } from "../types";
 
 interface Props {
   data: CompletionInstructionReportModel;

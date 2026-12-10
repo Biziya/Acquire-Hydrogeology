@@ -2,8 +2,8 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type {
   FillingMaterial,
   FillingMaterialMeasurement,
-} from "../../types/completionInstruction.types";
-import { MATERIAL_COLOUR } from "./completionMaterial.utils";
+} from "../types";
+import { MATERIAL_COLOUR } from "../utils/completionMaterial.utils";
 
 interface Props {
   material: FillingMaterial;

@@ -1,4 +1,4 @@
-import type { FillingMaterial } from "../../../types/completionInstruction.types";
+import type { FillingMaterial } from "#features/completion-instruction/types.ts";
 import type { ZoneBoundaries } from "./zoneBoundaries";
 
 /** Apply logged WellCAD limits to the Final Report drawing without mutating

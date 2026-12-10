@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mapFillingMaterialSpecs } from "./fillingMaterialSpecs.ts";
-import { buildMaterialMeasurement } from "../components/completion-instruction/completionMaterial.utils.ts";
+import { buildMaterialMeasurement } from "./completionMaterial.utils.ts";
 import type { ReferenceRow } from "#features/reference-tables/types.ts";
 
 const rows: ReferenceRow[] = [

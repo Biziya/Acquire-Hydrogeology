@@ -1,10 +1,10 @@
-import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
+import type { FillingMaterialSpecMap } from "../utils/fillingMaterialSpecs";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import type { RefObject } from "react";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 
-import type { CompletionInstructionReportModel } from "../../types/completionInstruction.types";
+import type { CompletionInstructionReportModel } from "../types";
 
 import type { InstructionHeaderModel } from "#shared/types/common.types.ts";
 
@@ -13,11 +13,11 @@ import { CompletionInstructionTopInfo } from "./CompletionInstructionTopInfo";
 import { CompletionInstructionDiagram } from "./CompletionInstructionDiagram";
 import { CompletionMaterial } from "./CompletionMaterial";
 import { CompletionInstructionFooter } from "./CompletionInstructionFooter";
-import { createDepthScale } from "./completionMaterial.utils";
+import { createDepthScale } from "../utils/completionMaterial.utils";
 import {
   diagramMaxDepth,
   zonesForDrawing,
-} from "../../utils/completionFillExtent.ts";
+} from "../utils/completionFillExtent.ts";
 
 type CompletionInstructionReportViewProps = {
   data: CompletionInstructionReportModel | null;

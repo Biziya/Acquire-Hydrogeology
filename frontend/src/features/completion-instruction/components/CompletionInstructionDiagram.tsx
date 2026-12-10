@@ -14,7 +14,7 @@ import type { TubingInterval } from "#features/tubing-instruction/types.ts";
 import type {
   CompletionInstructionDiagramState,
   FillingMaterial,
-} from "../../types/completionInstruction.types";
+} from "../types";
 
 import {
   SandPattern,
@@ -27,7 +27,7 @@ import {
   FilterPattern,
   WellHeadCapPattern,
 } from "#features/well-diagram/components/DiagramPatterns.tsx";
-import { MATERIAL_COLOUR } from "./completionMaterial.utils";
+import { MATERIAL_COLOUR } from "../utils/completionMaterial.utils";
 
 type Props = {
   diagram: CompletionInstructionDiagramState;

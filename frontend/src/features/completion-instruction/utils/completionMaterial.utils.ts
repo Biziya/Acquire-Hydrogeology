@@ -2,8 +2,8 @@ import type {
   FillingMaterial,
   FillingMaterialMeasurement,
   FillingMaterialType,
-} from "../../types/completionInstruction.types";
-import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
+} from "../types";
+import type { FillingMaterialSpecMap } from "./fillingMaterialSpecs";
 
 export type NormalizedFillingMaterial = FillingMaterial & {
   fromDepth: number;

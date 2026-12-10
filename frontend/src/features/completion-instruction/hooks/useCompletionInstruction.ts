@@ -3,12 +3,12 @@ import { useCallback, useEffect, useState } from "react";
 import {
   fetchCompletionInstruction,
   updateCompletionInstruction,
-} from "../api/completionInstruction.api";
+} from "../api";
 
 import type {
   CompletionInstructionModel,
   FillingMaterial,
-} from "../types/completionInstruction.types";
+} from "../types";
 import { createId } from "#shared/utils/createId.ts";
 
 export function useCompletionInstruction(

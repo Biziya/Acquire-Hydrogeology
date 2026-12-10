@@ -2,7 +2,7 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
-import { useCompletionInstruction } from "../../hooks/useCompletionInstruction";
+import { useCompletionInstruction } from "#features/completion-instruction/hooks/useCompletionInstruction.ts";
 import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";

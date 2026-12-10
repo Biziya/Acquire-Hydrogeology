@@ -1,22 +1,22 @@
 import { fetchReferenceRows } from "#features/reference-tables/api.ts";
-import { mapFillingMaterialSpecs, SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "../utils/fillingMaterialSpecs";
+import { mapFillingMaterialSpecs, SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "./utils/fillingMaterialSpecs";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 
-import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
+import { useCompletionInstruction } from "./hooks/useCompletionInstruction";
 import { useTubingInstruction } from "#features/tubing-instruction/hooks/useTubingInstruction.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
 
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 
-import { mapCompletionInstructionToReport } from "../mappers/mapCompletionInstructionToReport";
+import { mapCompletionInstructionToReport } from "./utils/mapCompletionInstructionToReport";
 
-import { CompletionInstructionReportView } from "../components/completion-instruction/CompletionInstructionReportView";
-import { CompletionMaterialEditor } from "../components/completion-instruction/CompletionMaterialEditor";
+import { CompletionInstructionReportView } from "./components/CompletionInstructionReportView";
+import { CompletionMaterialEditor } from "./components/CompletionMaterialEditor";
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";

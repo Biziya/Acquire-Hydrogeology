@@ -1,11 +1,11 @@
-import type { FillingMaterialSpecMap } from "../../utils/fillingMaterialSpecs";
-import type { FillingMaterial, FillingMaterialType } from "../../types/completionInstruction.types";
+import type { FillingMaterialSpecMap } from "../utils/fillingMaterialSpecs";
+import type { FillingMaterial, FillingMaterialType } from "../types";
 
 import { CompletionMaterialMeasurementTable } from "./CompletionMaterialMeasurementTable";
 import {
   buildMaterialMeasurement,
   normalizeMaterials,
-} from "./completionMaterial.utils";
+} from "../utils/completionMaterial.utils";
 import {
   caliperZoneVolume,
   litresPerMetre,
