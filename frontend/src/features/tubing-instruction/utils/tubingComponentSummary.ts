@@ -1,5 +1,5 @@
 import type { CasingCaseType, CasingEquipment, ScreenMaterial, Supplier } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../../types/generalInfo.types.ts";
+import type { GeneralInfo } from "#features/general-info/types.ts";
 import type { TubingInterval } from "../types.ts";
 
 export type ComponentStockRow = {

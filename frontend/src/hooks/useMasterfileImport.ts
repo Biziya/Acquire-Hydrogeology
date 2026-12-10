@@ -1,12 +1,12 @@
 import { useCallback, useState } from "react";
 
-import { saveGeneralInfo } from "../api/generalInfo.api";
+import { saveGeneralInfo } from "#features/general-info/api.ts";
 import { updateTubingInstruction } from "#features/tubing-instruction/api.ts";
 import { updateInputReport } from "#features/input-report/api.ts";
 import { updateLogCompletion } from "#features/log-completion/api.ts";
 import { updateCaliperLog } from "#features/caliper/api.ts";
 
-import { fetchGeneralInfo } from "../api/generalInfo.api";
+import { fetchGeneralInfo } from "#features/general-info/api.ts";
 import { fetchTubingInstruction } from "#features/tubing-instruction/api.ts";
 import { fetchInputReport } from "#features/input-report/api.ts";
 import { fetchLogCompletion } from "#features/log-completion/api.ts";

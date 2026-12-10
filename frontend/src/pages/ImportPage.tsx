@@ -12,8 +12,8 @@ import {
   type ImportTarget,
 } from "../hooks/useMasterfileImport";
 
-import { fetchGeneralInfo } from "../api/generalInfo.api";
-import { createEmptyGeneralInfo } from "../hooks/useGeneralInfo";
+import { fetchGeneralInfo } from "#features/general-info/api.ts";
+import { createEmptyGeneralInfo } from "#features/general-info/hooks/useGeneralInfo.ts";
 
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";

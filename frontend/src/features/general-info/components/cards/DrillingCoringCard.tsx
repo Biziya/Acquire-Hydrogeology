@@ -4,7 +4,7 @@ import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
 import type { Diameter, Rig } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../../types/generalInfo.types";
+import type { GeneralInfo } from "../../types";
 import { NumericInput } from "#shared/form/NumericInput.tsx";
 
 type DrillingCoringCardProps = {

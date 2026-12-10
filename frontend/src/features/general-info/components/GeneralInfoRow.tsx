@@ -1,7 +1,7 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useContext, type ReactNode } from "react";
 
-import { isRequiredLabel } from "../../utils/generalInfoValidation";
+import { isRequiredLabel } from "../utils/generalInfoValidation";
 import { GeneralInfoEditingContext } from "./GeneralInfoEditingContext";
 
 /**

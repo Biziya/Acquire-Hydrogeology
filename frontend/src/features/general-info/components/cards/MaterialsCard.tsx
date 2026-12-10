@@ -4,7 +4,7 @@ import { GeneralInfoCard } from "../GeneralInfoCard";
 import { GeneralInfoRow, ReadValue } from "../GeneralInfoRow";
 
 import type { ClayPlugType, GravelSize } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../../types/generalInfo.types";
+import type { GeneralInfo } from "../../types";
 
 type MaterialsCardProps = {
   isEditing: boolean;

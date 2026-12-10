@@ -8,7 +8,7 @@ import type {
   Employee,
   SubContractor,
 } from "#shared/types/common.types.ts";
-import type { GeneralInfo } from "../../../types/generalInfo.types";
+import type { GeneralInfo } from "../../types";
 import { employeeName } from "#shared/utils/employeeName.ts";
 
 type StakeHolderCardProps = {

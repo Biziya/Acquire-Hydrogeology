@@ -9,7 +9,7 @@ import {
   requiredLabels,
 } from "./generalInfoValidation.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types.ts";
+import type { GeneralInfo } from "../types.ts";
 
 const sheet = (overrides: Partial<GeneralInfo> = {}): GeneralInfo =>
   ({

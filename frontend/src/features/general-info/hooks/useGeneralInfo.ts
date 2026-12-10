@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { fetchGeneralInfo, saveGeneralInfo } from "../api/generalInfo.api";
+import { fetchGeneralInfo, saveGeneralInfo } from "../api";
 
-import type { GeneralInfo } from "../types/generalInfo.types";
+import type { GeneralInfo } from "../types";
 import { withBlanksAsNull } from "../utils/savePayload";
 
 /**

@@ -55,7 +55,7 @@ import type {
   TubingSize,
 } from "#shared/types/common.types.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types.ts";
+import type { GeneralInfo } from "#features/general-info/types.ts";
 import type { TubingInstructionModel } from "#features/tubing-instruction/types.ts";
 import type { CompletionInstructionModel } from "#features/completion-instruction/types.ts";
 import type { InputReportModel } from "#features/input-report/types.ts";

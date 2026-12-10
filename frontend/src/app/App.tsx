@@ -20,7 +20,7 @@ import {
  * views and the rest. AppLayout's <Suspense> shows "Loading..." while a
  * chunk arrives. The pages use named exports, hence the .then().
  */
-const GeneralInfoPage = lazy(() => import("../pages/GeneralInfoPage").then((m) => ({ default: m.GeneralInfoPage })));
+const GeneralInfoPage = lazy(() => import("#features/general-info/GeneralInfoPage.tsx").then((m) => ({ default: m.GeneralInfoPage })));
 const DrillingInstructionPage = lazy(() => import("#features/drilling-instruction/DrillingInstructionPage.tsx").then((m) => ({ default: m.DrillingInstructionPage })));
 const ReamingInstructionPage = lazy(() => import("#features/reaming-instruction/ReamingInstructionPage.tsx").then((m) => ({ default: m.ReamingInstructionPage })));
 const TubingInstructionPage = lazy(() => import("#features/tubing-instruction/TubingInstructionPage.tsx").then((m) => ({ default: m.TubingInstructionPage })));
@@ -35,7 +35,7 @@ const FinalReportPage = lazy(() => import("#features/final-report/FinalReportPag
 const SummaryPage = lazy(() => import("../pages/SummaryPage").then((m) => ({ default: m.SummaryPage })));
 const ImportPage = lazy(() => import("../pages/ImportPage").then((m) => ({ default: m.ImportPage })));
 const WellcadImportPage = lazy(() => import("#features/wellcad-import/WellcadImportPage.tsx").then((m) => ({ default: m.WellcadImportPage })));
-const WellPassportPage = lazy(() => import("../pages/WellPassportPage").then((m) => ({ default: m.WellPassportPage })));
+const WellPassportPage = lazy(() => import("#features/general-info/WellPassportPage.tsx").then((m) => ({ default: m.WellPassportPage })));
 
 /*
  * A data router, created with createBrowserRouter rather than the

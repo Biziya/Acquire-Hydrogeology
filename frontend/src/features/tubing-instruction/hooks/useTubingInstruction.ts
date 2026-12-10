@@ -4,7 +4,7 @@ import {
   fetchTubingInstruction,
   updateTubingInstruction,
 } from "../api";
-import type { GeneralInfo } from "../../../types/generalInfo.types";
+import type { GeneralInfo } from "#features/general-info/types.ts";
 import type {
   TubingInstructionModel,
   TubingInterval,

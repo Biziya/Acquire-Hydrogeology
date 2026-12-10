@@ -1,4 +1,4 @@
-import type { GeneralInfo } from "../../types/generalInfo.types";
+import type { GeneralInfo } from "../types";
 import type {
   Client,
   Employee,
@@ -20,8 +20,8 @@ import { GeneralInfoEditingContext } from "./GeneralInfoEditingContext";
 import { MaterialsCard } from "./cards/MaterialsCard";
 import { SuppliersCard } from "./cards/SuppliersCard";
 import { containsValue } from "#features/reference-tables/referenceColumnOptions.ts";
-import { casingDiameterOptions } from "../../utils/casingDiameterOptions.ts";
-import { drillingDiameterOptions } from "../../utils/drillingDiameterOptions.ts";
+import { casingDiameterOptions } from "../utils/casingDiameterOptions.ts";
+import { drillingDiameterOptions } from "../utils/drillingDiameterOptions.ts";
 
 type GeneralInfoCardsProps = {
   generalInfo: GeneralInfo | null;

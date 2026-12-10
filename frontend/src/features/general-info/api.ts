@@ -1,7 +1,7 @@
 import { getOrNull, post } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types";
+import type { GeneralInfo } from "./types";
 
 /** Null when the hole has no general info sheet recorded yet. */
 export async function fetchGeneralInfo(

@@ -38,7 +38,7 @@ import { overviewProgressCounts } from "../utils/overviewMetrics.ts";
 import { WellDataPresenceTable } from "../components/summary/WellDataPresenceTable";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { filterByDepthBounds, parseDepthBounds } from "../utils/summaryDepthFilter.ts";
-import { fetchGeneralInfo } from "../api/generalInfo.api";
+import { fetchGeneralInfo } from "#features/general-info/api.ts";
 import {
   ANY_PROGRESS,
   filterByHoleId,

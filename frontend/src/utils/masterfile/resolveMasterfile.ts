@@ -22,7 +22,7 @@ import type {
   Project,
 } from "#shared/types/common.types.ts";
 
-import type { GeneralInfo } from "../../types/generalInfo.types.ts";
+import type { GeneralInfo } from "#features/general-info/types.ts";
 import type { TubingInstructionModel } from "#features/tubing-instruction/types.ts";
 import type { InputReportModel } from "#features/input-report/types.ts";
 import type { LogCompletionModel } from "#features/log-completion/types.ts";

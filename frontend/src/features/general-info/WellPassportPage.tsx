@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
-import { fetchGeneralInfo } from "../api/generalInfo.api";
-import { DrillholeSelector } from "../components/helper/DrillholeSelector";
-import { WellDataPresenceForPassport } from "../components/summary/WellDataPresenceTable";
+import { fetchGeneralInfo } from "./api";
+import { DrillholeSelector } from "./components/DrillholeSelector";
+import { WellDataPresenceForPassport } from "../../components/summary/WellDataPresenceTable";
 import { ButtonLink } from "#shared/ui/Button.tsx";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
-import { createEmptyGeneralInfo } from "../hooks/useGeneralInfo";
+import { createEmptyGeneralInfo } from "./hooks/useGeneralInfo";
 
 /**
  * Read-only entry point for the currently applied well.

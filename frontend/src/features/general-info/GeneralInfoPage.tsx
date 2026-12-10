@@ -3,16 +3,16 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useRef, useState, useEffect, useMemo } from "react";
 import { useReactToPrint } from "react-to-print";
 
-import { DrillholeSelector } from "../components/helper/DrillholeSelector";
-import { ProjectInfoCard } from "../components/general-info/cards/ProjectInfoCard";
-import { GeneralInfoPrintView } from "../components/general-info/GeneralInfoPrintView";
-import { GeneralInfoCards } from "../components/general-info/GeneralInfoCards";
+import { DrillholeSelector } from "./components/DrillholeSelector";
+import { ProjectInfoCard } from "./components/cards/ProjectInfoCard";
+import { GeneralInfoPrintView } from "./components/GeneralInfoPrintView";
+import { GeneralInfoCards } from "./components/GeneralInfoCards";
 
 import { Button, ButtonLink } from "#shared/ui/Button.tsx";
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 
 import { useReference } from "#shared/hooks/useReference.ts";
-import { useGeneralInfo } from "../hooks/useGeneralInfo";
+import { useGeneralInfo } from "./hooks/useGeneralInfo";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
@@ -20,13 +20,13 @@ import {
   validateGeneralInfo,
   blocksSave,
   summariseIssues,
-} from "../utils/generalInfoValidation";
+} from "./utils/generalInfoValidation";
 
 import { visibleInstructionSheets } from "#shared/utils/reamingVisibility.ts";
 
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
-import { holePurposeText, holeStartDateText } from "../utils/holeHeading.ts";
+import { holePurposeText, holeStartDateText } from "./utils/holeHeading.ts";
 
 /** The four sheets this record feeds, in the order the work happens. */
 const INSTRUCTION_SHEETS = [

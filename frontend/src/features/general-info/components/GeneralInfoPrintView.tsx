@@ -1,6 +1,6 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { RefObject } from "react";
-import type { GeneralInfo } from "../../types/generalInfo.types";
+import type { GeneralInfo } from "../types";
 import type {
   Project,
   Drillhole,
