@@ -13,6 +13,7 @@ using hydrogeology_aquire_backend.Features.ReferenceData;
 using hydrogeology_aquire_backend.Features.ReferenceTables;
 using hydrogeology_aquire_backend.Features.TubingInstruction;
 using hydrogeology_aquire_backend.Features.User;
+using hydrogeology_aquire_backend.Features.WellcadImport;
 using hydrogeology_aquire_backend.Infrastructure;
 using hydrogeology_aquire_backend.Infrastructure.Data;
 
@@ -105,6 +106,7 @@ builder.Services.AddScoped<ILogCompletionRepository, LogCompletionRepository>();
 builder.Services.AddScoped<IInputReportRepository, InputReportRepository>();
 builder.Services.AddScoped<ICaliperRepository, CaliperRepository>();
 builder.Services.AddScoped<IReferenceTableRepository, ReferenceTableRepository>();
+builder.Services.AddScoped<IWellcadImportRepository, WellcadImportRepository>();
 
 // ---------------------------------------------------------------- Services
 builder.Services.AddScoped<ProjectService>();

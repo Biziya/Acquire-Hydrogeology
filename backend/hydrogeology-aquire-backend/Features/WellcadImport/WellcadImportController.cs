@@ -1,6 +1,4 @@
-using Dapper;
 using Microsoft.AspNetCore.Mvc;
-using hydrogeology_aquire_backend.Infrastructure.Data;
 
 namespace hydrogeology_aquire_backend.Features.WellcadImport;
 
@@ -24,11 +22,11 @@ public sealed class WellcadImportController : ControllerBase
             ["gravelTopM"] = "GravelTopM",
         };
 
-    private readonly ISqlConnectionFactory _connectionFactory;
+    private readonly IWellcadImportRepository _repository;
 
-    public WellcadImportController(ISqlConnectionFactory connectionFactory)
+    public WellcadImportController(IWellcadImportRepository repository)
     {
-        _connectionFactory = connectionFactory;
+        _repository = repository;
     }
 
     public sealed class SaveWellcadFieldsRequest
@@ -49,20 +47,6 @@ public sealed class WellcadImportController : ControllerBase
         public bool InputReportUpdated { get; set; }
     }
 
-    private sealed class SavedRow
-    {
-        public string DrillHoleId { get; set; } = string.Empty;
-        public string SourceWellId { get; set; } = string.Empty;
-        public string SourceFileName { get; set; } = string.Empty;
-        public DateTime ImportedAtUtc { get; set; }
-        public decimal? TopScreenRealisedM { get; set; }
-        public decimal? BottomScreenRealisedM { get; set; }
-        public decimal? FinalDepthM { get; set; }
-        public decimal? CementPlugTopM { get; set; }
-        public decimal? ClayPlugTopM { get; set; }
-        public decimal? GravelTopM { get; set; }
-    }
-
     // Match only the one trailing underscore tolerance approved for WellCAD.
     // Preserve the real HydroWorkspace DrillHoleId in all database operations.
     private static string MatchKey(string id)
@@ -71,7 +55,7 @@ public sealed class WellcadImportController : ControllerBase
         return cleaned.EndsWith('_') ? cleaned[..^1] : cleaned;
     }
 
-    private static SavedWellcadFieldsResponse ToResponse(SavedRow row, bool updated = false)
+    private static SavedWellcadFieldsResponse ToResponse(SavedWellcadRow row, bool updated = false)
     {
         var fields = new Dictionary<string, decimal>();
         if (row.TopScreenRealisedM.HasValue) fields["topScreenRealisedM"] = row.TopScreenRealisedM.Value;
@@ -91,20 +75,12 @@ public sealed class WellcadImportController : ControllerBase
         };
     }
 
-    private const string ReadSql = @"
-SELECT DrillHoleId, SourceWellId, SourceFileName, ImportedAtUtc,
-       TopScreenRealisedM, BottomScreenRealisedM, FinalDepthM,
-       CementPlugTopM, ClayPlugTopM, GravelTopM
-FROM dbo.HG_WellcadImport WHERE DrillHoleId = @DrillHoleId;";
-
     /// <summary>Returns previously saved WellCAD measurements, even without an Input Report.</summary>
     [HttpGet("{drillHoleId}")]
     public async Task<IActionResult> GetSavedWellcadFields(string drillHoleId, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(drillHoleId)) return BadRequest("DrillHoleId is required.");
-        using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
-        var row = await connection.QuerySingleOrDefaultAsync<SavedRow>(
-            new CommandDefinition(ReadSql, new { DrillHoleId = drillHoleId }, cancellationToken: cancellationToken));
+        var row = await _repository.GetAsync(drillHoleId, cancellationToken);
         return row is null ? NotFound() : Ok(ToResponse(row));
     }
 
@@ -133,82 +109,24 @@ FROM dbo.HG_WellcadImport WHERE DrillHoleId = @DrillHoleId;";
             request.Fields.TryGetValue("bottomScreenRealisedM", out var bottom) && top >= bottom)
             return BadRequest("Screen top must be shallower than screen bottom.");
 
-        using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
-        // Drillhole IDs are read from the acQuire collar view, not invented from the WCL.
-        // Require one project for the ID, so a duplicate cannot be targeted accidentally.
-        const string projectCountSql = @"
-SELECT COUNT(*) FROM (
-    SELECT DISTINCT CAST([Project] AS NVARCHAR(64)) AS ProjectId
-    FROM ACQMN01.dbo.DataExplorer_Collar
-    WHERE CAST([HoleID] AS NVARCHAR(64)) = @DrillHoleId
-) AS Matches;";
-        var matchingProjects = await connection.ExecuteScalarAsync<int>(new CommandDefinition(
-            projectCountSql, new { request.DrillHoleId }, cancellationToken: cancellationToken));
-        if (matchingProjects == 0) return NotFound("Drillhole is not present in the HydroWorkspace project list.");
-        if (matchingProjects > 1) return Conflict("Drillhole ID belongs to multiple projects; automatic import is blocked.");
+        var columns = request.Fields
+            .Select(field => new KeyValuePair<string, decimal>(Allowed[field.Key], field.Value))
+            .ToList();
 
-        var parameters = new DynamicParameters();
-        parameters.Add("DrillHoleId", request.DrillHoleId);
-        parameters.Add("SourceWellId", request.SourceWellId.Trim());
-        parameters.Add("SourceFileName", request.SourceFileName ?? string.Empty);
-        var columns = new List<string>();
-        var assignments = new List<string>();
-        var placeholders = new List<string>();
-        var index = 0;
-        foreach (var (field, value) in request.Fields)
+        var result = await _repository.SaveAsync(
+            request.DrillHoleId,
+            request.SourceWellId.Trim(),
+            request.SourceFileName ?? string.Empty,
+            columns,
+            cancellationToken);
+
+        return result.Status switch
         {
-            // Column identifiers are exclusively from the fixed whitelist.
-            var column = $"[{Allowed[field]}]";
-            var parameter = $"Value{index++}";
-            columns.Add(column);
-            assignments.Add($"{column} = @{parameter}");
-            placeholders.Add($"@{parameter}");
-            parameters.Add(parameter, value);
-        }
-
-        using var transaction = connection.BeginTransaction();
-        try
-        {
-            // Do not replace unselected measurements on repeat imports.
-            const string existsSql = @"SELECT COUNT(1) FROM dbo.HG_WellcadImport WITH (UPDLOCK, HOLDLOCK)
-WHERE DrillHoleId = @DrillHoleId;";
-            var exists = await connection.ExecuteScalarAsync<int>(new CommandDefinition(
-                existsSql, parameters, transaction, cancellationToken: cancellationToken)) > 0;
-            if (exists)
-            {
-                var sql = $@"UPDATE dbo.HG_WellcadImport SET
-{string.Join(", ", assignments)}, SourceWellId = @SourceWellId,
-SourceFileName = @SourceFileName, ImportedAtUtc = SYSUTCDATETIME()
-WHERE DrillHoleId = @DrillHoleId;";
-                await connection.ExecuteAsync(new CommandDefinition(sql, parameters, transaction,
-                    cancellationToken: cancellationToken));
-            }
-            else
-            {
-                var sql = $@"INSERT INTO dbo.HG_WellcadImport
-([DrillHoleId], [SourceWellId], [SourceFileName], {string.Join(", ", columns)})
-VALUES (@DrillHoleId, @SourceWellId, @SourceFileName, {string.Join(", ", placeholders)});";
-                await connection.ExecuteAsync(new CommandDefinition(sql, parameters, transaction,
-                    cancellationToken: cancellationToken));
-            }
-
-            // Preserve previous behavior when an Input Report already exists.
-            // No report is created if none exists, and child rows remain untouched.
-            var reportSql = $@"UPDATE dbo.HG_InputReport SET
-{string.Join(", ", assignments)}, [ModifiedDate] = SYSUTCDATETIME()
-WHERE DrillHoleId = @DrillHoleId;";
-            var reportUpdated = await connection.ExecuteAsync(new CommandDefinition(
-                reportSql, parameters, transaction, cancellationToken: cancellationToken)) > 0;
-            transaction.Commit();
-
-            var row = await connection.QuerySingleAsync<SavedRow>(new CommandDefinition(
-                ReadSql, new { request.DrillHoleId }, cancellationToken: cancellationToken));
-            return Ok(ToResponse(row, reportUpdated));
-        }
-        catch
-        {
-            transaction.Rollback();
-            throw;
-        }
+            WellcadSaveStatus.HoleNotFound =>
+                NotFound("Drillhole is not present in the HydroWorkspace project list."),
+            WellcadSaveStatus.HoleInSeveralProjects =>
+                Conflict("Drillhole ID belongs to multiple projects; automatic import is blocked."),
+            _ => Ok(ToResponse(result.Row!, result.InputReportUpdated)),
+        };
     }
 }
