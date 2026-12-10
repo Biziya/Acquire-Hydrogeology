@@ -12,7 +12,7 @@ import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
 import { createId } from "#shared/utils/createId.ts";
 import { lookupFor } from "../referenceLookup.ts";
-import { isNewRow, keyOfRow, NEW_ROW_PREFIX } from "../referenceRows.ts";
+import { isNewRow, keyOfRow, NEW_ROW_PREFIX, rowsDiffer } from "../referenceRows.ts";
 
 import type { ReferenceRow, ReferenceTableDefinition } from "../types";
 
@@ -63,7 +63,7 @@ export function useReferenceTableEditor() {
   const active = definitions.find((definition) => definition.key === activeKey);
 
   const isDirty = useMemo(
-    () => JSON.stringify(rows) !== JSON.stringify(original),
+    () => rowsDiffer(rows, original),
     [rows, original],
   );
 

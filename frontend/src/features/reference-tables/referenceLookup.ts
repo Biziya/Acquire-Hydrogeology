@@ -70,10 +70,58 @@ export function buildLookupOptions(
   lookup: ReferenceLookup,
   currentValue?: string | number | null,
 ): LookupOption[] {
+  const { options: sorted, seen } = sortedLookupOptions(rows ?? [], lookup);
+  const options = [...sorted];
+
+  if (
+    currentValue !== null &&
+    currentValue !== undefined &&
+    currentValue !== ""
+  ) {
+    const current = String(currentValue);
+
+    if (!seen.has(current)) {
+      options.unshift({
+        value: current,
+        label: `${current} (not in ${lookup.table})`,
+        isOrphan: true,
+      });
+    }
+  }
+
+  return options;
+}
+
+type SortedLookup = { options: readonly LookupOption[]; seen: ReadonlySet<string> };
+
+/*
+ * Every cell of a lookup column asks for the same list, and building it
+ * sorts the whole lookup table. It only depends on the rows array (a new
+ * one arrives whenever the lookup is reloaded) and the two columns, so it
+ * is built once per pair; the WeakMap lets old row arrays go.
+ */
+const sortedLookupCache = new WeakMap<readonly ReferenceRow[], Map<string, SortedLookup>>();
+
+function sortedLookupOptions(
+  rows: readonly ReferenceRow[],
+  lookup: ReferenceLookup,
+): SortedLookup {
+  const cacheKey = `${lookup.valueColumn}\u0000${lookup.labelColumn}`;
+  let byColumns = sortedLookupCache.get(rows);
+
+  if (!byColumns) {
+    byColumns = new Map();
+    sortedLookupCache.set(rows, byColumns);
+  }
+
+  const cached = byColumns.get(cacheKey);
+
+  if (cached) return cached;
+
   const seen = new Set<string>();
   const options: LookupOption[] = [];
 
-  for (const row of rows ?? []) {
+  for (const row of rows) {
     const rawValue = row[lookup.valueColumn];
 
     // A row with no key cannot be referenced, so it is not an option.
@@ -103,23 +151,10 @@ export function buildLookupOptions(
 
   options.sort((a, b) => a.label.localeCompare(b.label));
 
-  if (
-    currentValue !== null &&
-    currentValue !== undefined &&
-    currentValue !== ""
-  ) {
-    const current = String(currentValue);
+  const built = { options, seen };
+  byColumns.set(cacheKey, built);
 
-    if (!seen.has(current)) {
-      options.unshift({
-        value: current,
-        label: `${current} (not in ${lookup.table})`,
-        isOrphan: true,
-      });
-    }
-  }
-
-  return options;
+  return built;
 }
 
 /**
