@@ -1,9 +1,6 @@
-import { fetchReferenceRows } from "#features/reference-tables/api.ts";
-import { mapFillingMaterialSpecs, SUPPORTED_FILLING_MATERIALS, type FillingMaterialSpecMap } from "./utils/fillingMaterialSpecs";
-import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import { useFillingMaterials } from "./hooks/useFillingMaterials";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo, useRef } from "react";
 import { useReactToPrint } from "react-to-print";
 
 import { useCompletionInstruction } from "./hooks/useCompletionInstruction";
@@ -16,44 +13,27 @@ import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 import { mapCompletionInstructionToReport } from "./utils/mapCompletionInstructionToReport";
 
 import { CompletionInstructionReportView } from "./components/CompletionInstructionReportView";
-import { CompletionMaterialEditor } from "./components/CompletionMaterialEditor";
-import { Button } from "#shared/ui/Button.tsx";
-import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
+import { CompletionInstructionEditPanel } from "./components/CompletionInstructionEditPanel";
+import { CompletionInstructionHeader } from "./components/CompletionInstructionHeader";
+import {
+  CompletionInstructionLoadError,
+  CompletionInstructionLoading,
+  CompletionInstructionNoHole,
+  CompletionInstructionNoTubing,
+  CompletionInstructionNotFound,
+  CompletionInstructionReportUnavailable,
+} from "./components/CompletionInstructionStates";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import { validateIntervals } from "#shared/utils/intervalValidation.ts";
 import { useCaliper } from "#features/caliper/hooks/useCaliper.ts";
-import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
 
 export function CompletionInstructionPage() {
   const { t } = useTranslation();
   const printRef = useRef<HTMLDivElement>(null);
 
-  const [materialSpecs, setMaterialSpecs] = useState<FillingMaterialSpecMap>({});
-  const [materialSpecError, setMaterialSpecError] = useState<string | null>(null);
-  const [materialSpecLoading, setMaterialSpecLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    setMaterialSpecLoading(true);
-    fetchReferenceRows("filling-materials")
-      .then((rows) => {
-        if (cancelled) return;
-        const specs = mapFillingMaterialSpecs(rows);
-        const missing = SUPPORTED_FILLING_MATERIALS.filter((type) => !specs[type]);
-        if (missing.length) {
-          setMaterialSpecError(`Reference Table has missing/invalid filling material specifications: ${missing.join(", ")}.`);
-          return;
-        }
-        setMaterialSpecs(specs);
-        setMaterialSpecError(null);
-      })
-      .catch(() => {
-        if (!cancelled) setMaterialSpecError("Unable to load filling material properties from Reference Tables.");
-      })
-      .finally(() => { if (!cancelled) setMaterialSpecLoading(false); });
-    return () => { cancelled = true; };
-  }, []);
+  const { materialSpecs, materialSpecError, materialSpecLoading } =
+    useFillingMaterials();
 
 
   /*
@@ -280,70 +260,26 @@ export function CompletionInstructionPage() {
 
   const error = completionError || tubingError || referenceError || materialSpecError;
 
+
   /*
    * No drillhole selected.
    */
   if (!project || !hole || !generalInfo) {
-    return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="mx-auto max-w-2xl rounded-xl border border-amber-200 bg-amber-50 p-6 shadow-sm">
-          <h1 className="text-lg font-semibold text-amber-900">
-            <LocalizedText messageKey="ui.noDrillholeSelected" /></h1>
-
-          <p className="mt-2 text-sm text-amber-700">
-            <LocalizedText messageKey="ui.selectAndApplyADrillholeFromThe" /></p>
-
-          <Link
-            to="/general-info"
-            className="
-              mt-4 inline-flex rounded-lg bg-slate-900
-              px-4 py-2 text-sm font-semibold text-white
-              shadow-sm hover:bg-slate-800
-            "
-          >
-            <LocalizedText messageKey="generalInfo.goToGeneralInfo" /></Link>
-        </div>
-      </div>
-    );
+    return <CompletionInstructionNoHole />;
   }
 
   /*
    * Loading state.
    */
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-6 text-center text-sm font-medium text-blue-700">
-          <LocalizedText messageKey="dynamic.loadingCompletion" params={{ holeId: hole.holeId }} />
-        </div>
-      </div>
-    );
+    return <CompletionInstructionLoading holeId={hole.holeId} />;
   }
 
   /*
    * API or reference-data error.
    */
   if (error) {
-    return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="mx-auto max-w-2xl rounded-xl border border-red-200 bg-red-50 p-6 shadow-sm">
-          <h1 className="text-lg font-semibold text-red-900">
-            <LocalizedText messageKey="ui.unableToLoadCompletionInstruction" /></h1>
-
-          <p className="mt-2 text-sm text-red-700">{error}</p>
-
-          <Link
-            to="/general-info"
-            className="
-              mt-4 inline-flex rounded-lg bg-slate-900
-              px-4 py-2 text-sm font-semibold text-white
-              shadow-sm hover:bg-slate-800
-            "
-          >
-            <LocalizedText messageKey="ui.backToGeneralInfo" /></Link>
-        </div>
-      </div>
-    );
+    return <CompletionInstructionLoadError error={error} />;
   }
 
   /*
@@ -351,28 +287,7 @@ export function CompletionInstructionPage() {
    * report uses its tubing intervals.
    */
   if (!activeTubingInstruction) {
-    return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="mx-auto max-w-2xl rounded-xl border border-amber-200 bg-amber-50 p-6 shadow-sm">
-          <h1 className="text-lg font-semibold text-amber-900">
-            <LocalizedText messageKey="ui.tubingInstructionNotFound" /></h1>
-
-          <p className="mt-2 text-sm text-amber-700">
-            {t("dynamic.completionRequiresTubing", { holeId: hole.holeId })}
-          </p>
-
-          <Link
-            to={`/tubing-instruction/${hole.holeId}`}
-            className="
-              mt-4 inline-flex rounded-lg bg-slate-900
-              px-4 py-2 text-sm font-semibold text-white
-              shadow-sm hover:bg-slate-800
-            "
-          >
-            <LocalizedText messageKey="ui.goToTubingInstruction" /></Link>
-        </div>
-      </div>
-    );
+    return <CompletionInstructionNoTubing holeId={hole.holeId} />;
   }
 
   /*
@@ -380,30 +295,14 @@ export function CompletionInstructionPage() {
    */
   if (!activeCompletionInstruction) {
     return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-lg font-semibold text-slate-900">
-            <LocalizedText messageKey="ui.completionInstructionNotFound" /></h1>
-
-          <p className="mt-2 text-sm text-slate-600">
-            <LocalizedText messageKey="dynamic.completionMissingDetail" params={{ holeId: hole.holeId }} />
-          </p>
-
-          <button
-            onClick={() =>
-              startNewCompletionInstruction(
-                activeTubingInstruction?.tubingBottomDepth ?? null,
-              )
-            }
-            className="
-              mt-4 inline-flex rounded-lg bg-slate-900
-              px-4 py-2 text-sm font-semibold text-white
-              shadow-sm hover:bg-slate-800
-            "
-          >
-            <LocalizedText messageKey="ui.startANewCompletionInstruction" /></button>
-        </div>
-      </div>
+      <CompletionInstructionNotFound
+        holeId={hole.holeId}
+        onStartNew={() =>
+          startNewCompletionInstruction(
+            activeTubingInstruction?.tubingBottomDepth ?? null,
+          )
+        }
+      />
     );
   }
 
@@ -411,78 +310,17 @@ export function CompletionInstructionPage() {
    * Mapper failed to create the report.
    */
   if (!reportData) {
-    return (
-      <div className="min-h-screen bg-slate-100 p-6">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-sm font-medium text-red-700">
-          <LocalizedText messageKey="ui.unableToPrepareTheCompletionInstructionReport" /></div>
-      </div>
-    );
+    return <CompletionInstructionReportUnavailable />;
   }
 
   return (
     <div className="min-h-screen bg-slate-100 p-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            <LocalizedText messageKey="ui.completionInstruction" /></h1>
-
-          <p className="text-sm text-slate-500">
-            {t("dynamic.completionEditingDetail", { holeId: hole.holeId })}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/general-info"
-            className="
-              rounded-lg bg-slate-200 px-4 py-2
-              text-sm font-semibold text-slate-700 shadow-sm
-              hover:bg-slate-300
-            "
-          >
-            <LocalizedText messageKey="ui.backToGeneralInfo" /></Link>
-          <Link
-            to={`/drilling-instruction/${hole?.holeId}`}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
-          >
-            <LocalizedText messageKey="ui.drillingInstruction" /></Link>
-
-          {/*
-            Only where the hole is actually reamed. An unreamed hole
-            has no reaming sheet - the page itself now refuses to draw
-            one - so offering the button just leads to a dead end.
-            Same helper as the sidebar and General Info, so all three
-            agree.
-          */}
-          {isReamingApplicable(generalInfo?.isReaming) && (
-            <Link
-              to={`/reaming-instruction/${hole?.holeId}`}
-              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-700"
-            >
-              <LocalizedText messageKey="ui.reamingInstruction" /></Link>
-          )}
-
-          <Link
-            to={`/tubing-instruction/${hole?.holeId}`}
-            className="rounded-lg bg-yellow-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-yellow-700"
-          >
-            <LocalizedText messageKey="ui.tubingInstruction" /></Link>
-
-          <button
-            type="button"
-            onClick={handlePrint}
-            disabled={isSaving}
-            className="
-              rounded-lg bg-blue-600 px-4 py-2
-              text-sm font-semibold text-white shadow-sm
-              hover:bg-blue-700
-              disabled:cursor-not-allowed
-              disabled:bg-blue-300
-            "
-          >
-            <LocalizedText messageKey="action.print" /></button>
-        </div>
-      </div>
+      <CompletionInstructionHeader
+        holeId={hole.holeId}
+        isReaming={generalInfo?.isReaming}
+        isSaving={isSaving}
+        onPrint={handlePrint}
+      />
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,auto)_460px] print:block">
         {/*
@@ -502,71 +340,22 @@ export function CompletionInstructionPage() {
           />
         </div>
 
-        <div className="sticky top-6 max-h-[calc(100vh-48px)] space-y-2 overflow-y-auto print:hidden">
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleSave}
-              disabled={
-                isSaving || !materialValidation.canSave || !hasUnsavedChanges
-              }
-            >
-              {isSaving ? <LocalizedText messageKey="dynamic.saveProgress" /> : <LocalizedText messageKey="dynamic.save" />}
-            </Button>
-
-            {/* TC-COM-410: there was no Cancel on this page at all. */}
-            <Button
-              variant="quiet"
-              size="sm"
-              onClick={() => {
-                clearStatus();
-                cancelEditing();
-              }}
-              disabled={isSaving || !hasUnsavedChanges}
-            >
-              <LocalizedText messageKey="ui.revert" /></Button>
-
-            {hasUnsavedChanges && (
-              <span className="text-[11px] text-[var(--color-amber)]">
-                <LocalizedText messageKey="ui.unsavedChanges" /></span>
-            )}
-          </div>
-
-          {status.kind === "saved" && (
-            <StatusBanner tone="success">{status.message}</StatusBanner>
-          )}
-
-          {status.kind === "error" && (
-            <StatusBanner
-              tone="error"
-              action={{ label: "Try again", onClick: () => void handleSave() }}
-            >
-              {status.message}
-            </StatusBanner>
-          )}
-
-          {!materialValidation.canSave && (
-            <StatusBanner tone="error">
-              <LocalizedText messageKey="ui.fixTheHighlightedMaterialsBeforeSaving" /></StatusBanner>
-          )}
-
-          {unsupportedMaterialTypes.length > 0 && (
-            <StatusBanner tone="error">
-              Missing material specifications in Reference Tables for: {unsupportedMaterialTypes.join(", ")}.
-              Material calculations cannot be printed until these types are resolved.
-            </StatusBanner>
-          )}
-          <CompletionMaterialEditor
-            firstMaterialBottomDepthM={
-              generalInfo?.reamingDepthInstruction ?? hole?.maxDepth ?? null
-            }
-            materialSpecs={materialSpecs}
-            materials={fillingMaterials}
-            onChange={setFillingMaterials}
-            issuesById={materialValidation.issuesById}
-          />
-        </div>
+        <CompletionInstructionEditPanel
+          isSaving={isSaving}
+          hasUnsavedChanges={hasUnsavedChanges}
+          materialValidation={materialValidation}
+          status={status}
+          unsupportedMaterialTypes={unsupportedMaterialTypes}
+          firstMaterialBottomDepthM={
+            generalInfo?.reamingDepthInstruction ?? hole?.maxDepth ?? null
+          }
+          materialSpecs={materialSpecs}
+          fillingMaterials={fillingMaterials}
+          onSave={handleSave}
+          clearStatus={clearStatus}
+          cancelEditing={cancelEditing}
+          setFillingMaterials={setFillingMaterials}
+        />
       </div>
     </div>
   );
