@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { fetchInputReport, updateInputReport } from "../api/inputReport.api";
+import { fetchInputReport, updateInputReport } from "./api";
 import { fetchSavedWellcadFields } from "#features/wellcad-import/api.ts";
-import { mergeSavedWellcadIntoDraft } from "../utils/wellcad/mergeSavedWellcad";
+import { mergeSavedWellcadIntoDraft } from "./mergeSavedWellcad";
 
 import { createId } from "#shared/utils/createId.ts";
 
 import type {
   InputReportAdditionalWork,
   InputReportModel,
-} from "../types/inputReport.types";
+} from "./types";
 
 function createEmptyReport(drillHoleId: string): InputReportModel {
   return {

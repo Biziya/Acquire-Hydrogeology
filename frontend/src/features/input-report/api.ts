@@ -1,7 +1,7 @@
 import { getOrNull, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { InputReportModel } from "../types/inputReport.types";
+import type { InputReportModel } from "./types";
 
 /** Null when the hole has no input report recorded yet. */
 export async function fetchInputReport(

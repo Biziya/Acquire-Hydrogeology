@@ -1,5 +1,5 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
-import { useInputReport } from "../hooks/useInputReport";
+import { useInputReport } from "./useInputReport";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
@@ -20,7 +20,7 @@ import { WaterQualitySelect } from "#shared/form/WaterQualitySelect.tsx";
 import { PageActions } from "#shared/ui/PageActions.tsx";
 import { PageStates } from "#shared/ui/PageStates.tsx";
 
-import type { InputReportModel } from "../types/inputReport.types";
+import type { InputReportModel } from "./types";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 
 /**

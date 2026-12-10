@@ -3,7 +3,7 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
-import { useInputReport } from "../hooks/useInputReport";
+import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";

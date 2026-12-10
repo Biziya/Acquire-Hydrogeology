@@ -1,4 +1,4 @@
-import type { InputReportModel } from "../../types/inputReport.types";
+import type { InputReportModel } from "./types";
 import type { SavedWellcadFields } from "#features/wellcad-import/api.ts";
 
 /**

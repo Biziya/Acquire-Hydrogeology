@@ -24,7 +24,7 @@ import type {
 
 import type { GeneralInfo } from "../../types/generalInfo.types.ts";
 import type { TubingInstructionModel } from "../../types/tubingInstruction.types.ts";
-import type { InputReportModel } from "../../types/inputReport.types.ts";
+import type { InputReportModel } from "#features/input-report/types.ts";
 import type { LogCompletionModel } from "#features/log-completion/types.ts";
 import type { CaliperLogModel } from "#features/caliper/types.ts";
 

@@ -29,7 +29,7 @@ const CaliperPage = lazy(() => import("#features/caliper/CaliperPage.tsx").then(
 const ReferenceTablesPage = lazy(() => import("#features/reference-tables/ReferenceTablesPage.tsx").then((m) => ({ default: m.ReferenceTablesPage })));
 const AirliftPage = lazy(() => import("#features/airlift/AirliftPage.tsx").then((m) => ({ default: m.AirliftPage })));
 const LogCompletionPage = lazy(() => import("#features/log-completion/LogCompletionPage.tsx").then((m) => ({ default: m.LogCompletionPage })));
-const InputReportPage = lazy(() => import("../pages/InputReportPage").then((m) => ({ default: m.InputReportPage })));
+const InputReportPage = lazy(() => import("#features/input-report/InputReportPage.tsx").then((m) => ({ default: m.InputReportPage })));
 const CompletionReportPage = lazy(() => import("../pages/CompletionReportPage").then((m) => ({ default: m.CompletionReportPage })));
 const FinalReportPage = lazy(() => import("../pages/FinalReportPage").then((m) => ({ default: m.FinalReportPage })));
 const SummaryPage = lazy(() => import("../pages/SummaryPage").then((m) => ({ default: m.SummaryPage })));
