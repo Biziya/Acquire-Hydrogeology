@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { I18nContextValue } from "#shared/i18n/context.ts";
 import type { Project } from "#shared/types/common.types.ts";
@@ -148,12 +148,6 @@ export function useSummaryFilters(
 
   const [chosenIds, setChosenIds] = useState<Set<string> | null>(null);
 
-  // Changing any filter starts again with everything it leaves.
-  useEffect(() => {
-    setChosenIds(null);
-    setPage(1);
-  }, [scope, effectiveCampaign, effectiveTypeFilter, progressFilter, wellIdSearch, minFinalDepth, maxFinalDepth]);
-
   const selectedIds = useMemo(
     () => chosenIds ?? new Set(available.map((target) => target.hole.holeId)),
     [chosenIds, available],
@@ -166,6 +160,20 @@ export function useSummaryFilters(
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+
+  /*
+   * Changing any filter starts again with everything it leaves.
+   * Reset while rendering rather than in an effect, so the old page and
+   * selection are never committed and never fetched for the new filters.
+   */
+  const filterKey = JSON.stringify([scope, effectiveCampaign, effectiveTypeFilter, progressFilter, wellIdSearch, minFinalDepth, maxFinalDepth]);
+  const [appliedFilterKey, setAppliedFilterKey] = useState(filterKey);
+
+  if (filterKey !== appliedFilterKey) {
+    setAppliedFilterKey(filterKey);
+    setChosenIds(null);
+    setPage(1);
+  }
 
   /*
    * Only the page being looked at is read. Each hole costs six
