@@ -22,9 +22,7 @@ import {
 } from "#features/well-diagram/components/DiagramPatterns.tsx";
 
 import { tubingDiagramGeometry } from "../utils/tubingDiagramGeometry.ts";
-import { TotalTubingLength } from "./helpers/TotalTubingLength";
-import { TotalScreenLength } from "./helpers/TotalScreenLength";
-import { AboveGroundLength } from "./helpers/AboveGroundLength";
+import { AboveGroundLength, LengthBox } from "./TubingDiagramLabels.tsx";
 import { aboveGroundDepth } from "../utils/tubingWarnings.ts";
 import {
   METER_BOX_HEIGHT,
@@ -183,8 +181,8 @@ export function TubingInstructionDiagram({
         </defs>
 
         <g transform={`translate(${startX} ${startY})`}>
-          <TotalTubingLength totalIntervalLength={totalIntervalLength} />
-          <TotalScreenLength totalScreenLength={totalScreenLength} />
+          <LengthBox y={0} messageKey="ui.tubingLength" value={totalIntervalLength} fill="#ffffff" valueOffset={24} />
+          <LengthBox y={50} messageKey="ui.screenLength" value={totalScreenLength} fill="#ccc" valueOffset={25} />
           <AboveGroundLength aboveGroundDepth={aboveGround} />
 
           {/* Ground line & text */}

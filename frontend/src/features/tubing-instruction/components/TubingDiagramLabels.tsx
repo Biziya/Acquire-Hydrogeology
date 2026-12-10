@@ -1,16 +1,59 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
+import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
+import type { MessageKey } from "#shared/i18n/messages/en.ts";
 import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
 import { formatDepth } from "#shared/utils/format.ts";
-import { isAboveGroundOutsideRange } from "../../utils/tubingWarnings.ts";
+import { isAboveGroundOutsideRange } from "../utils/tubingWarnings.ts";
 
-interface Props {
+const BOX_X = 280;
+
+interface LengthBoxProps {
+  /** Baseline of the heading; the box sits 5 px below it. */
+  y: number;
+  messageKey: MessageKey;
+  value: number;
+  fill: string;
+  /** Offset of the value's baseline from the heading's. */
+  valueOffset: number;
+}
+
+/** Heading plus boxed length (metres, 2 decimals) beside the tubing diagram. */
+export const LengthBox = ({ y, messageKey, value, fill, valueOffset }: LengthBoxProps) => (
+  <>
+    <text x={BOX_X} y={y} fontSize="13" fontWeight="600" fill="#000">
+      <LocalizedText messageKey={messageKey} /></text>
+
+    <rect
+      x={BOX_X}
+      y={y + 5}
+      width="82"
+      height="30"
+      fill={fill}
+      stroke="#000"
+      strokeWidth="1.5"
+    />
+
+    <text
+      x={BOX_X + 40}
+      y={y + valueOffset}
+      textAnchor="middle"
+      fontSize="12"
+      fontWeight="800"
+      fill="#000"
+    >
+      {value.toFixed(2)} m
+    </text>
+  </>
+);
+
+interface AboveGroundLengthProps {
   /** Signed, negative above the ground datum; NULL when not entered. */
   aboveGroundDepth: number | null;
 }
 
-export const AboveGroundLength = ({ aboveGroundDepth }: Props) => {
+export const AboveGroundLength = ({ aboveGroundDepth }: AboveGroundLengthProps) => {
   const { t, locale } = useTranslation();
-  const startX = 280;
+  const startX = BOX_X;
   const startY = 100;
   const outsideRange = isAboveGroundOutsideRange(aboveGroundDepth);
 
