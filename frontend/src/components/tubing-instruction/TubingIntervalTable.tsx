@@ -3,7 +3,7 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import { resolveTubeShape, type TubeShape } from "../../utils/casingEquipment";
+import { resolveTubeShape, type TubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 interface Props {
   rows: TubingInterval[];

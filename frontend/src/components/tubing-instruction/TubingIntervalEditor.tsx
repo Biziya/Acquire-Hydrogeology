@@ -17,7 +17,7 @@ import {
   getEquipmentLabel,
   isScreenShape,
   resolveTubeShape,
-} from "../../utils/casingEquipment";
+} from "#features/well-diagram/utils/casingEquipment.ts";
 import {
   assignDiameters,
   diameterChoices,

@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { compactCentralizerSideGeometry } from "../../utils/tubingCentralizerPosition.ts";
-import { tubingHeadCapGeometry } from "../../utils/tubingHeadCapGeometry.ts";
+import { compactCentralizerSideGeometry } from "../utils/tubingCentralizerPosition.ts";
+import { tubingHeadCapGeometry } from "../utils/tubingHeadCapGeometry.ts";
 
-import type { TubeShape } from "../../utils/casingEquipment";
+import type { TubeShape } from "../utils/casingEquipment";
 import {
   tubeWidthFor,
   type CasingSegment,
   type ScreenCallout,
-} from "../../utils/casingString";
+} from "../utils/casingString";
 
 /**
  * The casing string, drawn the same way wherever it appears.

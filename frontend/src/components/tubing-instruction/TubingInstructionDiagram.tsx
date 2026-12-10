@@ -5,21 +5,21 @@ import type {
   TubingInterval,
 } from "../../types/tubingInstruction.types";
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import { isScreenShape, resolveTubeShape } from "../../utils/casingEquipment";
+import { isScreenShape, resolveTubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 import {
   buildCasingSegments,
   referenceDiameterOf,
   screenCallouts,
-} from "../../utils/casingString";
-import { CasingString } from "../diagram/CasingString";
-import type { ScreenCallout } from "../../utils/casingString";
+} from "#features/well-diagram/utils/casingString.ts";
+import { CasingString } from "#features/well-diagram/components/CasingString.tsx";
+import type { ScreenCallout } from "#features/well-diagram/utils/casingString.ts";
 import {
   SandPattern,
   PvcPattern,
   BottomCapPattern,
   FilterPattern,
   WellHeadCapPattern,
-} from "../../utils/DiagramPatterns";
+} from "#features/well-diagram/components/DiagramPatterns.tsx";
 
 import { tubingDiagramGeometry } from "../../utils/tubingDiagramGeometry.ts";
 import { TotalTubingLength } from "./helpers/TotalTubingLength";

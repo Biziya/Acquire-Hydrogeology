@@ -14,7 +14,7 @@
 //
 // Kept free of imports so it can be unit tested directly.
 
-import type { TubeShape } from "./casingEquipment.ts";
+import type { TubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 /**
  * Whether this kind of joint takes a typed length rather than a

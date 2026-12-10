@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { tubingDiagramGeometry } from "./tubingDiagramGeometry.ts";
-import { buildCasingSegments } from "./casingString.ts";
+import { buildCasingSegments } from "#features/well-diagram/utils/casingString.ts";
 
 const dimensions = { boreholeY: 20, boreholeHeight: 630 };
 

@@ -6,7 +6,7 @@
 // Kept free of imports beyond its sibling volume helper, so it can be
 // unit tested directly against the masterfile's own numbers.
 
-import { casingVolumeBetween } from "./casingVolume.ts";
+import { casingVolumeBetween } from "#features/well-diagram/utils/casingVolume.ts";
 
 /** Litres held by one metre of pipe or hole of the given diameter. */
 export function litresPerMetre(diameterMm: number): number {

@@ -22,7 +22,7 @@ import {
   calculateCasingVolume,
   crossoverDepthFromIntervals,
   outsideDiameterForDn,
-} from "../utils/casingVolume";
+} from "#features/well-diagram/utils/casingVolume.ts";
 import { useTubingInstruction } from "../hooks/useTubingInstruction";
 
 function diameterToMm(diameter: Diameter | undefined): number | null {

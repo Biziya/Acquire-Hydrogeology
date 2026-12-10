@@ -1,4 +1,4 @@
-import { resolveTubeShape, isScreenShape } from "./casingEquipment";
+import { resolveTubeShape, isScreenShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types";

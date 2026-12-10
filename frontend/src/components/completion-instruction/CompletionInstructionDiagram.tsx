@@ -7,8 +7,8 @@ import {
   referenceDiameterOf,
   screenCallouts,
   type ScreenCallout,
-} from "../../utils/casingString";
-import { CasingString } from "../diagram/CasingString";
+} from "#features/well-diagram/utils/casingString.ts";
+import { CasingString } from "#features/well-diagram/components/CasingString.tsx";
 import type { TubingInterval } from "../../types/tubingInstruction.types";
 
 import type {
@@ -26,7 +26,7 @@ import {
   BottomCapPattern,
   FilterPattern,
   WellHeadCapPattern,
-} from "../../utils/DiagramPatterns";
+} from "#features/well-diagram/components/DiagramPatterns.tsx";
 import { MATERIAL_COLOUR } from "./completionMaterial.utils";
 
 type Props = {

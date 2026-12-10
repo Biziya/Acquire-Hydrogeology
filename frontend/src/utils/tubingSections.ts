@@ -18,7 +18,7 @@
 //
 // Kept free of React so it can be unit tested directly.
 
-import { resolveTubeShape } from "./casingEquipment.ts";
+import { resolveTubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 import { expectedReducer } from "#shared/utils/casingPurpose.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";

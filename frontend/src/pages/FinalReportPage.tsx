@@ -24,7 +24,7 @@ import {
   diameterToMm,
   litresPerMetre,
   outsideDiameterForDn,
-} from "../utils/casingVolume";
+} from "#features/well-diagram/utils/casingVolume.ts";
 import { deriveZoneBoundaries } from "../utils/zoneBoundaries";
 import { finalWellProfileMaterials } from "../utils/finalWellProfile";
 

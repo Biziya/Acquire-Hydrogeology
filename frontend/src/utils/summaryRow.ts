@@ -32,7 +32,7 @@ import {
   casingVolumeBetween,
   diameterToMm,
   outsideDiameterForDn,
-} from "./casingVolume.ts";
+} from "#features/well-diagram/utils/casingVolume.ts";
 
 import {
   annulusVolumeLitres,

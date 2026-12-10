@@ -1,4 +1,4 @@
-import type { TubeShape } from "./casingEquipment.ts";
+import type { TubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 /**
  * A centraliser is a user-chosen attachment, not a property inferred from

@@ -24,7 +24,7 @@
 //
 // Kept free of React so it can be unit tested directly.
 
-import { resolveTubeShape } from "./casingEquipment.ts";
+import { resolveTubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 import type { TubingInterval } from "../types/tubingInstruction.types";

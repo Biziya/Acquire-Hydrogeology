@@ -9,7 +9,7 @@ import {
 import {
   caliperZoneVolume,
   litresPerMetre,
-} from "../../utils/casingVolume";
+} from "#features/well-diagram/utils/casingVolume.ts";
 
 interface Props {
   materials: FillingMaterial[];

@@ -18,7 +18,7 @@ import type {
   TubingInstructionReportModel,
 } from "../types/tubingInstruction.types";
 import { formatCoordinate } from "#shared/utils/format.ts";
-import { outsideDiameterForDn } from "../utils/casingVolume";
+import { outsideDiameterForDn } from "#features/well-diagram/utils/casingVolume.ts";
 import type { TubingSize } from "#shared/types/common.types.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 import { requestedDrillingDepth } from "#shared/utils/instructionDepth.ts";
