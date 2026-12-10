@@ -1,0 +1,4 @@
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://localhost:5176/tubing-instruction/TEST-1) ---
+DEVELOPMENT ENVIRONMENTDrill AppMain📊Overview📖Well PassportWell PassportCompletion ReportFinal Report📐InstructionsGeneral InfoDrilling. Choose a borehole on General Info firstTubing. Choose a borehole on General Info firstCompletion. Choose a borehole on General Info first🛠️Field DataCaliper. Choose a borehole on General Info firstLog Completion. Choose a borehole on General Info firstAirliftWellCAD ImportAdditional Data. Not available yetInput Report. Choose a borehole on General Info firstImportData🧾Invoice. Not available yet📋Reference TablesOnline. Server reachablev1.0.0.1Drill AppENBENo drillhole selectedSelect and apply a drillhole from the General Info page before
+opening the Tubing Instruction.Go to General Info
+--- END UNTRUSTED EXTERNAL CONTENT ---
