@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { useReference } from "#shared/hooks/useReference.ts";
 import { useSummary } from "#features/summary/hooks/useSummary.ts";
@@ -119,10 +119,18 @@ export function useImportCoverage(reference: ReturnType<typeof useReference>) {
     [scopedHoles, safePage, pageSize],
   );
 
-  // A changed filter starts again at the first page.
-  useEffect(() => {
+  /*
+   * A changed filter starts again at the first page. Reset while
+   * rendering rather than in an effect, so the old page number is never
+   * fetched for the new filters.
+   */
+  const filterKey = JSON.stringify([projectFilter, effectiveCampaign, effectiveTypeFilter, onlyIncomplete]);
+  const [appliedFilterKey, setAppliedFilterKey] = useState(filterKey);
+
+  if (filterKey !== appliedFilterKey) {
+    setAppliedFilterKey(filterKey);
     setPage(1);
-  }, [projectFilter, effectiveCampaign, effectiveTypeFilter, onlyIncomplete]);
+  }
 
   const summaryReference: SummaryReference = useMemo(
     () => ({
