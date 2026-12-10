@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace hydrogeology_aquire_backend.Features.ReferenceTables
@@ -49,54 +48,12 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
             var schema = await _repository.GetSchemaAsync(cancellationToken);
 
             var available = ReferenceTableRegistry.All
-                .Select(definition => AdjustToSchema(definition, schema))
+                .Select(definition => ReferenceTableSchemaAdjuster.AdjustToSchema(definition, schema))
                 .Where(definition => definition is not null)
                 .Select(definition => definition!)
                 .ToList();
 
             return Ok(available);
-        }
-
-        /// <summary>
-        /// Trims a definition to the columns this database really has, or
-        /// returns null when the table is absent altogether. Every path
-        /// that builds SQL goes through this, so a pending migration can
-        /// never produce a SELECT naming a column that does not exist.
-        /// </summary>
-        private static ReferenceTableDefinition? AdjustToSchema(
-            ReferenceTableDefinition definition,
-            IReadOnlyDictionary<string, HashSet<string>> schema)
-        {
-            if (!schema.TryGetValue(definition.Table, out var columns))
-                return null;
-
-            if (!columns.Contains(definition.KeyColumn)) return null;
-
-            var present = definition.Columns
-                .Where(column => columns.Contains(column.Name))
-                .ToList();
-
-            if (present.Count == 0) return null;
-
-            if (present.Count == definition.Columns.Count) return definition;
-
-            return new ReferenceTableDefinition
-            {
-                Key = definition.Key,
-                Title = definition.Title,
-                Group = definition.Group,
-                Table = definition.Table,
-                KeyColumn = definition.KeyColumn,
-                Columns = present,
-                // The registry's ORDER BY may name a column that is not
-                // here yet, so it falls back to the key.
-                OrderBy = definition.KeyColumn,
-                AllowDelete = definition.AllowDelete,
-                ReadOnlyReason =
-                    "Some columns of this table are missing from the "
-                    + "database. Run 06_ReferenceTableEditing.sql to "
-                    + "enable them.",
-            };
         }
 
         /// <summary>
@@ -112,7 +69,7 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
 
             var schema = await _repository.GetSchemaAsync(cancellationToken);
 
-            return AdjustToSchema(definition, schema);
+            return ReferenceTableSchemaAdjuster.AdjustToSchema(definition, schema);
         }
 
         /// <summary>The rows of one table.</summary>
@@ -163,70 +120,14 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
                     statusCode: StatusCodes.Status400BadRequest);
             }
 
-            /*
-             * Validated here rather than left to the database, so the
-             * message names the column instead of a constraint. The
-             * database still enforces all of it.
-             */
-            /*
-             * The payload arrives as Dictionary<string, object?>, which
-             * System.Text.Json fills with JsonElement rather than CLR
-             * primitives. Dapper cannot bind a JsonElement — it throws
-             * "The member Name of type System.Text.Json.JsonElement cannot
-             * be used as a parameter value" — so each value is converted to
-             * the type its column expects before it goes anywhere near the
-             * repository.
-             *
-             * Converting per column rather than blindly to string also
-             * means a numeric column reaches SQL Server as a number, not
-             * as text it has to coerce.
-             */
-            var values = new Dictionary<string, object?>(
-                StringComparer.OrdinalIgnoreCase);
+            var validation = ReferenceRowValidator.Validate(definition, request.Values);
 
-            foreach (var column in definition.Columns)
-            {
-                if (!request.Values.TryGetValue(column.Name, out var raw))
-                    continue;
-
-                if (!TryCoerce(column, raw, out var value, out var problem))
-                {
-                    ModelState.AddModelError(column.Name, problem!);
-                    continue;
-                }
-
-                values[column.Name] = value;
-
-                /*
-                 * "Empty" differs by type: a blank string for text, a null
-                 * for a number. Testing `value as string` for both would
-                 * make every required numeric column fail, since a decimal
-                 * is never a string.
-                 */
-                var isEmpty = value is null ||
-                    (value is string blank && string.IsNullOrWhiteSpace(blank));
-
-                if (column.Required && isEmpty)
-                    ModelState.AddModelError(
-                        column.Name, $"{column.Label} is required.");
-
-                // Length and the option list only mean anything for text.
-                if (value is not string text) continue;
-
-                if (column.MaxLength is int max && text.Length > max)
-                    ModelState.AddModelError(
-                        column.Name,
-                        $"{column.Label} must be {max} characters or fewer.");
-
-                if (column.Options is not null &&
-                    !string.IsNullOrWhiteSpace(text) &&
-                    !column.Options.Contains(text))
-                    ModelState.AddModelError(
-                        column.Name,
-                        $"{column.Label} must be one of: {string.Join(", ", column.Options)}.");
-            }
+            foreach (var (column, message) in validation.Errors)
+                ModelState.AddModelError(column, message);
 
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
+
+            var values = validation.Values;
 
             /*
              * A new row on a table whose key the database generates is sent
@@ -247,94 +148,6 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
                 definition, id, values, cancellationToken);
 
             return saved is null ? NotFound() : Ok(saved);
-        }
-
-        /// <summary>
-        /// Converts one incoming value to the type its column stores.
-        /// <para>
-        /// Handles JsonElement, which is what System.Text.Json produces for
-        /// an <c>object?</c>, as well as plain CLR values so the method is
-        /// usable from a test or another caller.
-        /// </para>
-        /// </summary>
-        private static bool TryCoerce(
-            ReferenceColumn column,
-            object? raw,
-            out object? value,
-            out string? problem)
-        {
-            problem = null;
-            value = null;
-
-            // Unwrap JsonElement into something ordinary first.
-            object? unwrapped = raw;
-
-            if (raw is JsonElement element)
-            {
-                unwrapped = element.ValueKind switch
-                {
-                    JsonValueKind.Null or JsonValueKind.Undefined => null,
-                    JsonValueKind.String => element.GetString(),
-                    JsonValueKind.Number => element.GetDecimal(),
-                    JsonValueKind.True => true,
-                    JsonValueKind.False => false,
-                    _ => element.ToString(),
-                };
-            }
-
-            if (unwrapped is null)
-            {
-                value = null;
-                return true;
-            }
-
-            if (column.Kind == ReferenceColumnKind.Text)
-            {
-                value = unwrapped as string ?? Convert.ToString(
-                    unwrapped, System.Globalization.CultureInfo.InvariantCulture);
-
-                return true;
-            }
-
-            // An emptied number box arrives as "", which is a cleared
-            // value rather than a bad one.
-            if (unwrapped is string text && string.IsNullOrWhiteSpace(text))
-            {
-                value = null;
-                return true;
-            }
-
-            decimal number;
-
-            if (unwrapped is decimal already)
-            {
-                number = already;
-            }
-            else if (!decimal.TryParse(
-                Convert.ToString(
-                    unwrapped, System.Globalization.CultureInfo.InvariantCulture),
-                System.Globalization.NumberStyles.Any,
-                System.Globalization.CultureInfo.InvariantCulture,
-                out number))
-            {
-                problem = $"{column.Label} must be a number.";
-                return false;
-            }
-
-            if (column.Kind == ReferenceColumnKind.Integer)
-            {
-                if (number != decimal.Truncate(number))
-                {
-                    problem = $"{column.Label} must be a whole number.";
-                    return false;
-                }
-
-                value = (int)number;
-                return true;
-            }
-
-            value = number;
-            return true;
         }
 
         /// <summary>Removes one row.</summary>
