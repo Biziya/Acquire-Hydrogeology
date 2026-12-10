@@ -6,7 +6,7 @@ import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts
 
 import { StatusBanner, EmptyState } from "#shared/ui/StatusBanner.tsx";
 
-import { toSummaryCsv } from "./utils/summaryColumns";
+import { toSummaryCsv } from "./utils/summaryCsv";
 
 import { Pagination } from "#shared/ui/Pagination.tsx";
 

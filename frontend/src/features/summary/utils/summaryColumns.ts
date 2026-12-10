@@ -25,15 +25,16 @@
 // The table and the CSV export both read this list, so a column cannot
 // appear on screen and go missing from the download.
 
-import {
-  EMPTY,
-  formatDate,
-  formatDateTime,
-  formatNumber,
-  formatText,
-} from "#shared/utils/format.ts";
+import { EMPTY, formatDateTime, formatNumber } from "#shared/utils/format.ts";
 
-import type { SummaryFilling, SummaryRow } from "./summaryRowTypes.ts";
+import type { SummaryRow } from "./summaryRowTypes.ts";
+import {
+  date,
+  fillingColumns,
+  number,
+  percent,
+  text,
+} from "./summaryColumnBuilders.ts";
 
 export type SummaryColumn = {
   key: string;
@@ -48,137 +49,6 @@ export type SummaryGroup = {
   label: string;
   columns: SummaryColumn[];
 };
-
-const text = (
-  key: string,
-  label: string,
-  read: (row: SummaryRow) => unknown,
-): SummaryColumn => ({
-  key,
-  label,
-  align: "left",
-  value: (row) => formatText(read(row)),
-});
-
-const number = (
-  key: string,
-  label: string,
-  read: (row: SummaryRow) => number | null,
-  decimals = 2,
-): SummaryColumn => ({
-  key,
-  label,
-  align: "right",
-  value: (row) => formatNumber(read(row), { decimals }),
-});
-
-/** A fraction shown as a percentage, as the workbook's "%" columns are. */
-const percent = (
-  key: string,
-  label: string,
-  read: (row: SummaryRow) => number | null,
-  decimals = 2,
-): SummaryColumn => ({
-  key,
-  label,
-  align: "right",
-  value: (row) => {
-    const value = read(row);
-
-    return value === null
-      ? EMPTY
-      : `${formatNumber(value * 100, { decimals })}%`;
-  },
-});
-
-const date = (
-  key: string,
-  label: string,
-  read: (row: SummaryRow) => string | null,
-): SummaryColumn => ({
-  key,
-  label,
-  align: "left",
-  value: (row) => formatDate(read(row)),
-});
-
-/**
- * Builds one material's block.
- *
- * Each group shows a different subset, exactly as the workbook does:
- * only gravel and clay name a product, only the cements carry a
- * density, gravel has no curing column and head cement has neither a
- * time nor a curing column.
- */
-function fillingColumns(
-  prefix: string,
-  read: (row: SummaryRow) => SummaryFilling,
-  options: {
-    typeLabel?: string;
-    thicknessLabel?: string;
-    curingLabel?: string;
-    hasDensity?: boolean;
-    hasTime?: boolean;
-  },
-): SummaryColumn[] {
-  const {
-    typeLabel,
-    thicknessLabel,
-    curingLabel,
-    hasDensity = false,
-    hasTime = true,
-  } = options;
-
-  const columns: SummaryColumn[] = [];
-
-  if (typeLabel) {
-    columns.push(text(`${prefix}Type`, typeLabel, (row) => read(row).type));
-  }
-
-  columns.push(
-    number(
-      `${prefix}Theoretical`,
-      "Theoretical (kg)",
-      (row) => read(row).theoreticalKg,
-      0,
-    ),
-  );
-
-  columns.push(
-    number(`${prefix}Caliper`, "Caliper (kg)", (row) => read(row).caliperKg, 0),
-    number(`${prefix}Used`, "Used (kg)", (row) => read(row).usedKg, 0),
-  );
-
-  if (hasDensity) {
-    columns.push(
-      number(`${prefix}Density`, "Density", (row) => read(row).density),
-    );
-  }
-
-  if (thicknessLabel) {
-    columns.push(
-      number(
-        `${prefix}Thickness`,
-        thicknessLabel,
-        (row) => read(row).thicknessM,
-      ),
-    );
-  }
-
-  if (hasTime) {
-    columns.push(
-      number(`${prefix}Time`, "Time (h)", (row) => read(row).timeH),
-    );
-  }
-
-  if (curingLabel) {
-    columns.push(
-      number(`${prefix}Curing`, curingLabel, (row) => read(row).curingH),
-    );
-  }
-
-  return columns;
-}
 
 export const SUMMARY_GROUPS: SummaryGroup[] = [
   {
@@ -388,48 +258,3 @@ export const SUMMARY_GROUPS: SummaryGroup[] = [
 export const SUMMARY_COLUMNS: SummaryColumn[] = SUMMARY_GROUPS.flatMap(
   (group) => group.columns,
 );
-
-/* ------------------------------------------------------------------ */
-/* CSV                                                                 */
-/* ------------------------------------------------------------------ */
-
-/**
- * Quotes a field for CSV. Anything carrying a comma, a quote or a line
- * break is wrapped and its quotes doubled, which is what Excel reads.
- */
-export function escapeCsvField(value: string): string {
-  if (!/[",\n\r]/.test(value)) return value;
-
-  return `"${value.replace(/"/g, '""')}"`;
-}
-
-/**
- * The sheet as CSV, with the workbook's two header rows.
- *
- * The first row repeats each group's name over its own first column and
- * leaves the rest blank, which is how the merged cells read when the
- * workbook itself is exported.
- *
- * A blank cell is written as an empty field rather than as the dash the
- * screen shows, so the file arrives in Excel as an empty cell and not
- * as text that breaks every formula pointed at it.
- */
-export function toSummaryCsv(rows: SummaryRow[]): string {
-  const groupRow = SUMMARY_GROUPS.flatMap((group) =>
-    group.columns.map((_, index) => (index === 0 ? group.label : "")),
-  );
-
-  const headerRow = SUMMARY_COLUMNS.map((column) => column.label);
-
-  const bodyRows = rows.map((row) =>
-    SUMMARY_COLUMNS.map((column) => {
-      const value = column.value(row);
-
-      return value === EMPTY ? "" : value;
-    }),
-  );
-
-  return [groupRow, headerRow, ...bodyRows]
-    .map((cells) => cells.map(escapeCsvField).join(","))
-    .join("\n");
-}

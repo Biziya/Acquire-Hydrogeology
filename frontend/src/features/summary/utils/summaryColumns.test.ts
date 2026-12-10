@@ -1,12 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
-  escapeCsvField,
-  SUMMARY_COLUMNS,
-  SUMMARY_GROUPS,
-  toSummaryCsv,
-} from "./summaryColumns.ts";
+import { SUMMARY_COLUMNS, SUMMARY_GROUPS } from "./summaryColumns.ts";
+import { escapeCsvField, toSummaryCsv } from "./summaryCsv.ts";
 
 import { buildSummaryRow } from "./summaryRow.ts";
 import type { SummaryReference } from "./summaryRowTypes.ts";
