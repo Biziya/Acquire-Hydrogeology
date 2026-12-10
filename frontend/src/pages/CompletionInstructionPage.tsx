@@ -22,7 +22,7 @@ import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import { validateIntervals } from "#shared/utils/intervalValidation.ts";
-import { useCaliper } from "../hooks/useCaliper";
+import { useCaliper } from "#features/caliper/hooks/useCaliper.ts";
 import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
 
 export function CompletionInstructionPage() {

@@ -2,16 +2,16 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useMemo } from "react";
 
-import { CaliperImportCard } from "../components/caliper/CaliperImportCard";
-import { CaliperSummaryCard } from "../components/caliper/CaliperSummaryCard";
-import { CaliperTable } from "../components/caliper/CaliperTable";
+import { CaliperImportCard } from "./components/CaliperImportCard";
+import { CaliperSummaryCard } from "./components/CaliperSummaryCard";
+import { CaliperTable } from "./components/CaliperTable";
 
-import { useCaliper } from "../hooks/useCaliper";
+import { useCaliper } from "./hooks/useCaliper";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
-import { toCsv } from "../utils/caliperCalculations";
+import { toCsv } from "./utils/caliperCalculations";
 
 import type { Diameter } from "#shared/types/common.types.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
@@ -23,7 +23,7 @@ import {
   crossoverDepthFromIntervals,
   outsideDiameterForDn,
 } from "#features/well-diagram/utils/casingVolume.ts";
-import { useTubingInstruction } from "../hooks/useTubingInstruction";
+import { useTubingInstruction } from "../../hooks/useTubingInstruction";
 
 function diameterToMm(diameter: Diameter | undefined): number | null {
   if (!diameter) {

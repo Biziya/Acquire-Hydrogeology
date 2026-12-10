@@ -9,7 +9,7 @@ import {
   findWellValue,
   parseLas,
 } from "./lasParser.ts";
-import type { LasFile } from "../types/caliper.types.ts";
+import type { LasFile } from "../types.ts";
 
 const BASIC_LAS = [
   "~Version Information",

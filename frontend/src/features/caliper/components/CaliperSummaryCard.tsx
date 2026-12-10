@@ -1,12 +1,12 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { CaliperNumberCell } from "./CaliperNumberCell";
-import { formatNumber } from "../../utils/caliperCalculations";
+import { formatNumber } from "../utils/caliperCalculations";
 
 import type {
   CaliperParameters,
   CaliperSummary,
-} from "../../types/caliper.types";
+} from "../types";
 
 type Props = {
   parameters: CaliperParameters;

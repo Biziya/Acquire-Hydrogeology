@@ -3,7 +3,7 @@ import {
   type LasCurve,
   type LasFile,
   type LasHeaderItem,
-} from "../types/caliper.types.ts";
+} from "../types.ts";
 
 type SectionName = "version" | "well" | "curve" | "parameter" | "other" | "data";
 

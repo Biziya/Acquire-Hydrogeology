@@ -1,11 +1,11 @@
-import { recalculateRows } from "../utils/caliperCalculations";
+import { recalculateRows } from "./caliperCalculations";
 
 import type {
   CaliperImportMeta,
   CaliperLogModel,
   CaliperParameters,
   CaliperRow,
-} from "../types/caliper.types";
+} from "../types";
 
 /**
  * Between the caliper log the API stores and the rows the page edits.

@@ -1,7 +1,7 @@
 import { del, getOrNull, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { CaliperLogModel } from "../types/caliper.types";
+import type { CaliperLogModel } from "./types";
 
 /** Null when the hole has no caliper log imported yet. */
 export async function fetchCaliperLog(

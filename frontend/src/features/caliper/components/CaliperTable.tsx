@@ -3,10 +3,10 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo, useRef, useState } from "react";
 
 import { CaliperNumberCell } from "./CaliperNumberCell";
-import { formatNumber } from "../../utils/caliperCalculations";
+import { formatNumber } from "../utils/caliperCalculations";
 
-import type { CaliperRow } from "../../types/caliper.types";
-import type { EditableCaliperField } from "../../hooks/useCaliper";
+import type { CaliperRow } from "../types";
+import type { EditableCaliperField } from "../hooks/useCaliper";
 
 const ROW_HEIGHT = 34;
 const VIEWPORT_HEIGHT = 560;

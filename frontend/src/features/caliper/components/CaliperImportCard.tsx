@@ -2,7 +2,7 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useRef, useState } from "react";
 
-import type { CaliperImportMeta } from "../../types/caliper.types";
+import type { CaliperImportMeta } from "../types";
 
 type Props = {
   meta: CaliperImportMeta | null;

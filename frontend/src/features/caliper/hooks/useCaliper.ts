@@ -4,12 +4,12 @@ import {
   deleteCaliperLog,
   fetchCaliperLog,
   updateCaliperLog,
-} from "../api/caliper.api";
+} from "../api";
 
 import {
   fromCaliperLogModel,
   toCaliperLogModel,
-} from "../mappers/mapCaliperLog";
+} from "../utils/mapCaliperLog";
 
 import {
   buildCaliperRows,
@@ -24,7 +24,7 @@ import type {
   CaliperImportMeta,
   CaliperParameters,
   CaliperRow,
-} from "../types/caliper.types";
+} from "../types";
 
 export type EditableCaliperField = "depth" | "caliper";
 

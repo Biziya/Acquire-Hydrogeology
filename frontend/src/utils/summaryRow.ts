@@ -25,7 +25,7 @@ import {
   weightByPhase,
 } from "./completionCalculations.ts";
 
-import { calculateTheoreticalVolume } from "./caliperCalculations.ts";
+import { calculateTheoreticalVolume } from "#features/caliper/utils/caliperCalculations.ts";
 
 import {
   caliperZoneVolume,
@@ -60,7 +60,7 @@ import type { TubingInstructionModel } from "../types/tubingInstruction.types.ts
 import type { CompletionInstructionModel } from "../types/completionInstruction.types.ts";
 import type { InputReportModel } from "../types/inputReport.types.ts";
 import type { LogCompletionModel } from "../types/logCompletion.types.ts";
-import type { CaliperLogModel } from "../types/caliper.types.ts";
+import type { CaliperLogModel } from "#features/caliper/types.ts";
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
 const MILLISECONDS_PER_HOUR = 1000 * 60 * 60;

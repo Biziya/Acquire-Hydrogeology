@@ -3,7 +3,7 @@ import type {
   CaliperRow,
   CaliperSummary,
   LasFile,
-} from "../types/caliper.types";
+} from "../types";
 
 import {
   findCaliperCurveIndex,

@@ -25,7 +25,7 @@ const DrillingInstructionPage = lazy(() => import("../pages/DrillingInstructionP
 const ReamingInstructionPage = lazy(() => import("../pages/ReamingInstructionPage").then((m) => ({ default: m.ReamingInstructionPage })));
 const TubingInstructionPage = lazy(() => import("../pages/TubingInstructionPage").then((m) => ({ default: m.TubingInstructionPage })));
 const CompletionInstructionPage = lazy(() => import("../pages/CompletionInstructionPage").then((m) => ({ default: m.CompletionInstructionPage })));
-const CaliperPage = lazy(() => import("../pages/CaliperPage").then((m) => ({ default: m.CaliperPage })));
+const CaliperPage = lazy(() => import("#features/caliper/CaliperPage.tsx").then((m) => ({ default: m.CaliperPage })));
 const ReferenceTablesPage = lazy(() => import("#features/reference-tables/ReferenceTablesPage.tsx").then((m) => ({ default: m.ReferenceTablesPage })));
 const AirliftPage = lazy(() => import("../pages/AirliftPage").then((m) => ({ default: m.AirliftPage })));
 const LogCompletionPage = lazy(() => import("../pages/LogCompletionPage").then((m) => ({ default: m.LogCompletionPage })));

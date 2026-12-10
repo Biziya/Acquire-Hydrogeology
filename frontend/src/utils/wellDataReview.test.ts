@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { reviewAirlift, reviewCaliper, reviewLogCompletion } from "./wellDataReview.ts";
 import type { AirliftReportModel } from "../types/airlift.types";
-import type { CaliperLogModel } from "../types/caliper.types";
+import type { CaliperLogModel } from "#features/caliper/types.ts";
 import type { LogCompletionModel } from "../types/logCompletion.types";
 
 test("missing records are never treated as complete", () => {

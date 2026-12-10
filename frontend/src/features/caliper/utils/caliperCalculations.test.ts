@@ -15,7 +15,7 @@ import {
   type BuildCaliperRowsResult,
 } from "./caliperCalculations.ts";
 import { parseLas } from "./lasParser.ts";
-import type { CaliperRow, LasFile } from "../types/caliper.types.ts";
+import type { CaliperRow, LasFile } from "../types.ts";
 
 const row = (
   depth: number | null,

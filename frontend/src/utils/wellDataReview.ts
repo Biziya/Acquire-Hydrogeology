@@ -1,5 +1,5 @@
 import type { AirliftReportModel } from "../types/airlift.types";
-import type { CaliperLogModel } from "../types/caliper.types";
+import type { CaliperLogModel } from "#features/caliper/types.ts";
 import type { LogCompletionModel } from "../types/logCompletion.types";
 import { validateLogEntries } from "./logCompletionValidation.ts";
 

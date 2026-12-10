@@ -38,7 +38,7 @@ import { useTubingInstruction } from "../hooks/useTubingInstruction";
 
 /** HG_REF_CasingEquipment row 2 is the crossover / reducer. */
 const CROSSOVER_TUBE_TYPE_ID = "2";
-import { useCaliper } from "../hooks/useCaliper";
+import { useCaliper } from "#features/caliper/hooks/useCaliper.ts";
 import { useRef } from "react";
 import { useReactToPrint } from "react-to-print";
 import {

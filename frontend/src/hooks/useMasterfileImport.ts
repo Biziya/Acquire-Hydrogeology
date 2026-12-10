@@ -4,13 +4,13 @@ import { saveGeneralInfo } from "../api/generalInfo.api";
 import { updateTubingInstruction } from "../api/tubingInstruction.api";
 import { updateInputReport } from "../api/inputReport.api";
 import { updateLogCompletion } from "../api/logCompletion.api";
-import { updateCaliperLog } from "../api/caliper.api";
+import { updateCaliperLog } from "#features/caliper/api.ts";
 
 import { fetchGeneralInfo } from "../api/generalInfo.api";
 import { fetchTubingInstruction } from "../api/tubingInstruction.api";
 import { fetchInputReport } from "../api/inputReport.api";
 import { fetchLogCompletion } from "../api/logCompletion.api";
-import { fetchCaliperLog } from "../api/caliper.api";
+import { fetchCaliperLog } from "#features/caliper/api.ts";
 
 import {
   readWorkbookGrid,
