@@ -9,7 +9,8 @@ import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.ts";
 import { SidebarFooter } from "./sidebar/SidebarFooter.tsx";
 import { SidebarHeader } from "./sidebar/SidebarHeader.tsx";
 import { SidebarSection } from "./sidebar/SidebarSection.tsx";
-import { SidebarItem, type SidebarContext } from "./sidebar/SidebarItem.tsx";
+import { SidebarItem } from "./sidebar/SidebarItem.tsx";
+import type { SidebarContext } from "./sidebar/sidebarResolve.ts";
 
 /**
  * The parents that lead to the current page, outermost first - the
