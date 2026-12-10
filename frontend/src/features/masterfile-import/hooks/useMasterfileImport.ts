@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { saveGeneralInfo } from "#features/general-info/api.ts";
 import { updateTubingInstruction } from "#features/tubing-instruction/api.ts";
@@ -12,13 +12,7 @@ import { fetchInputReport } from "#features/input-report/api.ts";
 import { fetchLogCompletion } from "#features/log-completion/api.ts";
 import { fetchCaliperLog } from "#features/caliper/api.ts";
 
-import {
-  readWorkbookGrid,
-  WorkbookReadError,
-} from "../utils/readWorkbook";
-
-import { parseMasterfile } from "../utils/parseMasterfile";
-import { resolveMasterfile } from "../utils/resolveMasterfile";
+import type { resolveMasterfile } from "../utils/resolveMasterfile";
 
 import type {
   ImportOverrides,
@@ -89,6 +83,13 @@ export function useMasterfileImport() {
   const [error, setError] = useState<string | null>(null);
   const [outcomes, setOutcomes] = useState<SaveOutcome[] | null>(null);
 
+  /*
+   * The workbook reader (with its zip library), parser and resolver are
+   * loaded when a file is picked, not with the page. The resolver is kept
+   * for corrections, which can only happen once a file has been read.
+   */
+  const resolverRef = useRef<typeof resolveMasterfile | null>(null);
+
   const reset = useCallback(() => {
     setFileName(null);
     setResolved(null);
@@ -121,6 +122,17 @@ export function useMasterfileImport() {
       setOverrides({});
 
       try {
+        const [
+          { readWorkbookGrid },
+          { parseMasterfile },
+          { resolveMasterfile },
+        ] = await Promise.all([
+          import("../utils/readWorkbook.ts"),
+          import("../utils/parseMasterfile.ts"),
+          import("../utils/resolveMasterfile.ts"),
+        ]);
+        resolverRef.current = resolveMasterfile;
+
         const bytes = new Uint8Array(await file.arrayBuffer());
 
         const parsedFile = parseMasterfile(readWorkbookGrid(bytes));
@@ -176,9 +188,7 @@ export function useMasterfileImport() {
         setParsed(null);
         setContext(null);
         setError(
-          caughtError instanceof WorkbookReadError
-            ? caughtError.message
-            : caughtError instanceof Error
+          caughtError instanceof Error
               ? caughtError.message
               : "That file could not be read.",
         );
@@ -201,7 +211,9 @@ export function useMasterfileImport() {
       setOverrides((previous) => {
         const next = { ...previous, [key]: id };
 
-        if (parsed && context) {
+        const resolveMasterfile = resolverRef.current;
+
+        if (parsed && context && resolveMasterfile) {
           setResolved(
             resolveMasterfile(
               parsed,
