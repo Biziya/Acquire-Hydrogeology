@@ -17,11 +17,11 @@ namespace hydrogeology_aquire_backend.Features.Caliper
     [Produces("application/json")]
     public class CaliperController : ControllerBase
     {
-        private readonly CaliperService _service;
+        private readonly ICaliperRepository _repository;
 
-        public CaliperController(CaliperService caliperService)
+        public CaliperController(ICaliperRepository repository)
         {
-            _service = caliperService;
+            _repository = repository;
         }
 
         /// <summary>Returns the caliper log for a drill hole.</summary>
@@ -38,8 +38,8 @@ namespace hydrogeology_aquire_backend.Features.Caliper
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var caliperLog = await _service
-                .GetCaliperLogByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var caliperLog = await _repository
+                .GetCaliperLogByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return caliperLog is null ? NotFound() : Ok(caliperLog);
         }
@@ -75,7 +75,7 @@ namespace hydrogeology_aquire_backend.Features.Caliper
                     $"Reading depths cannot be negative (found {badDepth.Depth}).",
                     statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.SaveCaliperLogAsync(caliperLog, cancellationToken);
+            var saved = await _repository.SaveCaliperLogAsync(caliperLog, cancellationToken);
 
             return Ok(saved);
         }
@@ -92,8 +92,8 @@ namespace hydrogeology_aquire_backend.Features.Caliper
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var deleted = await _service
-                .DeleteCaliperLogByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var deleted = await _repository
+                .DeleteCaliperLogByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return deleted ? NoContent() : NotFound();
         }

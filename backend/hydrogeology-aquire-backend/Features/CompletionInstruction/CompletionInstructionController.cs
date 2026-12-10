@@ -11,12 +11,12 @@ namespace hydrogeology_aquire_backend.Features.CompletionInstruction
     [Produces("application/json")]
     public class CompletionInstructionController : ControllerBase
     {
-        private readonly CompletionInstructionService _service;
+        private readonly ICompletionInstructionRepository _repository;
 
         public CompletionInstructionController(
-            CompletionInstructionService completionInstructionService)
+            ICompletionInstructionRepository repository)
         {
-            _service = completionInstructionService;
+            _repository = repository;
         }
 
         /// <summary>Returns the completion instruction for a drill hole.</summary>
@@ -30,7 +30,7 @@ namespace hydrogeology_aquire_backend.Features.CompletionInstruction
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var completionInstruction = await _service
+            var completionInstruction = await _repository
                 .GetCompletionInstructionByDrillholeIdAsync(drillHoleId, cancellationToken);
 
             return completionInstruction is null ? NotFound() : Ok(completionInstruction);
@@ -52,7 +52,7 @@ namespace hydrogeology_aquire_backend.Features.CompletionInstruction
             if (string.IsNullOrWhiteSpace(completionInstruction.DrillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.SaveCompletionInstructionAsync(
+            var saved = await _repository.SaveCompletionInstructionAsync(
                 completionInstruction, cancellationToken);
 
             return Ok(saved);

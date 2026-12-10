@@ -11,11 +11,11 @@ namespace hydrogeology_aquire_backend.Features.TubingInstruction
     [Produces("application/json")]
     public class TubingInstructionController : ControllerBase
     {
-        private readonly TubingInstructionService _service;
+        private readonly ITubingInstructionRepository _repository;
 
-        public TubingInstructionController(TubingInstructionService tubingInstructionService)
+        public TubingInstructionController(ITubingInstructionRepository repository)
         {
-            _service = tubingInstructionService;
+            _repository = repository;
         }
 
         /// <summary>Returns the tubing instruction for every drill hole.</summary>
@@ -24,7 +24,7 @@ namespace hydrogeology_aquire_backend.Features.TubingInstruction
         [ProducesResponseType(typeof(List<TubingInstruction>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetTubingInstructions(CancellationToken cancellationToken)
         {
-            var tubingInstructions = await _service.GetTubingInstructionsAsync(cancellationToken);
+            var tubingInstructions = await _repository.GetTubingInstructionsAsync(cancellationToken);
 
             return Ok(tubingInstructions);
         }
@@ -40,8 +40,8 @@ namespace hydrogeology_aquire_backend.Features.TubingInstruction
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var tubingInstruction = await _service
-                .GetTubingInstructionByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var tubingInstruction = await _repository
+                .GetTubingInstructionByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return tubingInstruction is null ? NotFound() : Ok(tubingInstruction);
         }
@@ -63,7 +63,7 @@ namespace hydrogeology_aquire_backend.Features.TubingInstruction
             if (string.IsNullOrWhiteSpace(tubingInstruction.DrillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.SaveTubingInstructionAsync(tubingInstruction, cancellationToken);
+            var saved = await _repository.SaveTubingInstructionAsync(tubingInstruction, cancellationToken);
 
             return Ok(saved);
         }

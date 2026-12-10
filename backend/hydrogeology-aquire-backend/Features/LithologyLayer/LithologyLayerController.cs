@@ -8,11 +8,11 @@ namespace hydrogeology_aquire_backend.Features.LithologyLayer
     [Produces("application/json")]
     public class LithologyLayerController : ControllerBase
     {
-        private readonly LithologyLayerService _service;
+        private readonly ILithologyLayerRepository _repository;
 
-        public LithologyLayerController(LithologyLayerService lithologyLayerService)
+        public LithologyLayerController(ILithologyLayerRepository repository)
         {
-            _service = lithologyLayerService;
+            _repository = repository;
         }
 
         /// <summary>Returns every logged layer for a drill hole, shallowest first.</summary>
@@ -24,7 +24,7 @@ namespace hydrogeology_aquire_backend.Features.LithologyLayer
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var layers = await _service.GetLithologyLayersAsync(drillHoleId, cancellationToken);
+            var layers = await _repository.GetLithologyLayersByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return Ok(layers);
         }
@@ -49,7 +49,7 @@ namespace hydrogeology_aquire_backend.Features.LithologyLayer
             if (string.IsNullOrWhiteSpace(drillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.ReplaceLithologyLayersAsync(
+            var saved = await _repository.ReplaceLithologyLayersAsync(
                 drillHoleId, layers ?? new List<LithologyLayer>(), cancellationToken);
 
             return Ok(saved);

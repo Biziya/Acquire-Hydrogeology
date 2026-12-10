@@ -108,19 +108,6 @@ builder.Services.AddScoped<ICaliperRepository, CaliperRepository>();
 builder.Services.AddScoped<IReferenceTableRepository, ReferenceTableRepository>();
 builder.Services.AddScoped<IWellcadImportRepository, WellcadImportRepository>();
 
-// ---------------------------------------------------------------- Services
-builder.Services.AddScoped<ProjectService>();
-builder.Services.AddScoped<DrillHoleService>();
-builder.Services.AddScoped<GeneralInfoService>();
-builder.Services.AddScoped<TubingInstructionService>();
-builder.Services.AddScoped<LithologyLayerService>();
-builder.Services.AddScoped<CompletionInstructionService>();
-builder.Services.AddScoped<ReferenceDataService>();
-builder.Services.AddScoped<AirliftService>();
-builder.Services.AddScoped<LogCompletionService>();
-builder.Services.AddScoped<InputReportService>();
-builder.Services.AddScoped<CaliperService>();
-
 builder.Services.AddExceptionHandler<SqlProblemDetailsHandler>();
 
 var app = builder.Build();

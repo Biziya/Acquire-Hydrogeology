@@ -11,11 +11,11 @@ namespace hydrogeology_aquire_backend.Features.GeneralInfo
     [Produces("application/json")]
     public class GeneralInfoController : ControllerBase
     {
-        private readonly GeneralInfoService _generalInfoService;
+        private readonly IGeneralInfoRepository _repository;
 
-        public GeneralInfoController(GeneralInfoService generalInfoService)
+        public GeneralInfoController(IGeneralInfoRepository repository)
         {
-            _generalInfoService = generalInfoService;
+            _repository = repository;
         }
 
         /// <summary>Returns the general info recorded against a drill hole.</summary>
@@ -29,7 +29,7 @@ namespace hydrogeology_aquire_backend.Features.GeneralInfo
             string holeId,
             CancellationToken cancellationToken)
         {
-            var generalInfo = await _generalInfoService.GetGeneralInfo(holeId, cancellationToken);
+            var generalInfo = await _repository.GetGeneralInfoAsync(holeId, cancellationToken);
 
             return generalInfo is null ? NotFound() : Ok(generalInfo);
         }
@@ -50,7 +50,7 @@ namespace hydrogeology_aquire_backend.Features.GeneralInfo
             if (string.IsNullOrWhiteSpace(generalInfo.DrillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _generalInfoService.SaveGeneralInfoAsync(generalInfo, cancellationToken);
+            var saved = await _repository.SaveGeneralInfo(generalInfo, cancellationToken);
 
             return Ok(saved);
         }

@@ -12,11 +12,11 @@ namespace hydrogeology_aquire_backend.Features.DrillHole
     [Produces("application/json")]
     public class DrillHoleController : ControllerBase
     {
-        private readonly DrillHoleService _service;
+        private readonly IDrillHoleRepository _repository;
 
-        public DrillHoleController(DrillHoleService drillHoleService)
+        public DrillHoleController(IDrillHoleRepository repository)
         {
-            _service = drillHoleService;
+            _repository = repository;
         }
 
         /// <summary>Returns every drill hole in a project, ordered by name.</summary>
@@ -28,7 +28,7 @@ namespace hydrogeology_aquire_backend.Features.DrillHole
             string projectId,
             CancellationToken cancellationToken)
         {
-            var holes = await _service.GetDrillHolesByProjectAsync(projectId, cancellationToken);
+            var holes = await _repository.GetDrillHolesByProjectAsync(projectId, cancellationToken);
 
             return Ok(holes);
         }
@@ -44,7 +44,7 @@ namespace hydrogeology_aquire_backend.Features.DrillHole
             string holeId,
             CancellationToken cancellationToken)
         {
-            var hole = await _service.GetDrillHoleByIdAsync(holeId, cancellationToken);
+            var hole = await _repository.GetDrillHoleByIdAsync(holeId, cancellationToken);
 
             return hole is null ? NotFound() : Ok(hole);
         }

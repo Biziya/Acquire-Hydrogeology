@@ -8,11 +8,11 @@ namespace hydrogeology_aquire_backend.Features.ReferenceData
     [Produces("application/json")]
     public class ReferenceDataController : ControllerBase
     {
-        private readonly ReferenceDataService _service;
+        private readonly IReferenceDataRepository _repository;
 
-        public ReferenceDataController(ReferenceDataService referenceDataService)
+        public ReferenceDataController(IReferenceDataRepository repository)
         {
-            _service = referenceDataService;
+            _repository = repository;
         }
 
         /// <summary>
@@ -25,7 +25,7 @@ namespace hydrogeology_aquire_backend.Features.ReferenceData
         [ProducesResponseType(typeof(ReferenceData), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
         {
-            var referenceData = await _service.GetReferenceDataAsync(cancellationToken);
+            var referenceData = await _repository.GetReferenceDataAsync(cancellationToken);
 
             return Ok(referenceData);
         }

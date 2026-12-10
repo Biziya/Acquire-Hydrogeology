@@ -12,11 +12,11 @@ namespace hydrogeology_aquire_backend.Features.InputReport
     [Produces("application/json")]
     public class InputReportController : ControllerBase
     {
-        private readonly InputReportService _service;
+        private readonly IInputReportRepository _repository;
 
-        public InputReportController(InputReportService inputReportService)
+        public InputReportController(IInputReportRepository repository)
         {
-            _service = inputReportService;
+            _repository = repository;
         }
 
         /// <summary>Returns the input report for a drill hole.</summary>
@@ -30,8 +30,8 @@ namespace hydrogeology_aquire_backend.Features.InputReport
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var inputReport = await _service
-                .GetInputReportByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var inputReport = await _repository
+                .GetInputReportByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return inputReport is null ? NotFound() : Ok(inputReport);
         }
@@ -53,7 +53,7 @@ namespace hydrogeology_aquire_backend.Features.InputReport
             if (string.IsNullOrWhiteSpace(inputReport.DrillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.SaveInputReportAsync(inputReport, cancellationToken);
+            var saved = await _repository.SaveInputReportAsync(inputReport, cancellationToken);
 
             return Ok(saved);
         }

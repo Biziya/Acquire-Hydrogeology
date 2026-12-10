@@ -8,11 +8,11 @@ namespace hydrogeology_aquire_backend.Features.Project
     [Produces("application/json")]
     public class ProjectController : ControllerBase
     {
-        private readonly ProjectService _projectService;
+        private readonly IProjectRepository _repository;
 
-        public ProjectController(ProjectService projectService)
+        public ProjectController(IProjectRepository repository)
         {
-            _projectService = projectService;
+            _repository = repository;
         }
 
         /// <summary>
@@ -25,7 +25,7 @@ namespace hydrogeology_aquire_backend.Features.Project
         [ProducesResponseType(typeof(List<Project>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetProjects(CancellationToken cancellationToken)
         {
-            var projects = await _projectService.GetProjectsAsync(cancellationToken);
+            var projects = await _repository.GetProjectsAsync(cancellationToken);
 
             return Ok(projects);
         }
@@ -41,7 +41,7 @@ namespace hydrogeology_aquire_backend.Features.Project
             string holeId,
             CancellationToken cancellationToken)
         {
-            var project = await _projectService.GetProjectByHoleIdAsync(holeId, cancellationToken);
+            var project = await _repository.GetProjectByHoleIdAsync(holeId, cancellationToken);
 
             return project is null ? NotFound() : Ok(project);
         }

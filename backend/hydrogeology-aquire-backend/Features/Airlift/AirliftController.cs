@@ -12,11 +12,11 @@ namespace hydrogeology_aquire_backend.Features.Airlift
     [Produces("application/json")]
     public class AirliftController : ControllerBase
     {
-        private readonly AirliftService _service;
+        private readonly IAirliftRepository _repository;
 
-        public AirliftController(AirliftService airliftService)
+        public AirliftController(IAirliftRepository repository)
         {
-            _service = airliftService;
+            _repository = repository;
         }
 
         /// <summary>List all sessions for a drillhole, newest date first.</summary>
@@ -25,7 +25,7 @@ namespace hydrogeology_aquire_backend.Features.Airlift
         public async Task<IActionResult> ListAirliftReportsByDrillHoleId(
             string drillHoleId, CancellationToken cancellationToken)
         {
-            return Ok(await _service.ListAirliftReportsByDrillHoleIdAsync(drillHoleId, cancellationToken));
+            return Ok(await _repository.ListAirliftReportsByDrillHoleIdAsync(drillHoleId, cancellationToken));
         }
 
         /// <summary>Return one specific session (not another session for the same hole).</summary>
@@ -35,7 +35,7 @@ namespace hydrogeology_aquire_backend.Features.Airlift
         public async Task<IActionResult> GetAirliftReportById(
             string reportId, CancellationToken cancellationToken)
         {
-            var report = await _service.GetAirliftReportByIdAsync(reportId, cancellationToken);
+            var report = await _repository.GetAirliftReportByIdAsync(reportId, cancellationToken);
             return report is null ? NotFound() : Ok(report);
         }
 
@@ -49,7 +49,7 @@ namespace hydrogeology_aquire_backend.Features.Airlift
             if (string.IsNullOrWhiteSpace(drillHoleId) || string.IsNullOrWhiteSpace(reportId))
                 return BadRequest();
 
-            var deleted = await _service.DeleteAirliftReportAsync(reportId, drillHoleId, cancellationToken);
+            var deleted = await _repository.DeleteAirliftReportAsync(reportId, drillHoleId, cancellationToken);
             return deleted ? NoContent() : NotFound();
         }
 
@@ -67,8 +67,8 @@ namespace hydrogeology_aquire_backend.Features.Airlift
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var report = await _service
-                .GetAirliftReportByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var report = await _repository
+                .GetAirliftReportByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return report is null ? NotFound() : Ok(report);
         }
@@ -95,7 +95,7 @@ namespace hydrogeology_aquire_backend.Features.Airlift
             AirliftReport saved;
             try
             {
-                saved = await _service.SaveAirliftReportAsync(airliftReport, cancellationToken);
+                saved = await _repository.SaveAirliftReportAsync(airliftReport, cancellationToken);
             }
             catch (ArgumentException exception)
             {

@@ -13,11 +13,11 @@ namespace hydrogeology_aquire_backend.Features.LogCompletion
     [Produces("application/json")]
     public class LogCompletionController : ControllerBase
     {
-        private readonly LogCompletionService _service;
+        private readonly ILogCompletionRepository _repository;
 
-        public LogCompletionController(LogCompletionService logCompletionService)
+        public LogCompletionController(ILogCompletionRepository repository)
         {
-            _service = logCompletionService;
+            _repository = repository;
         }
 
         /// <summary>Returns the completion log for a drill hole.</summary>
@@ -34,8 +34,8 @@ namespace hydrogeology_aquire_backend.Features.LogCompletion
             string drillHoleId,
             CancellationToken cancellationToken)
         {
-            var logCompletion = await _service
-                .GetLogCompletionByDrillholeIdAsync(drillHoleId, cancellationToken);
+            var logCompletion = await _repository
+                .GetLogCompletionByDrillHoleIdAsync(drillHoleId, cancellationToken);
 
             return logCompletion is null ? NotFound() : Ok(logCompletion);
         }
@@ -58,7 +58,7 @@ namespace hydrogeology_aquire_backend.Features.LogCompletion
             if (string.IsNullOrWhiteSpace(logCompletion.DrillHoleId))
                 return Problem("DrillHoleId is required.", statusCode: StatusCodes.Status400BadRequest);
 
-            var saved = await _service.SaveLogCompletionAsync(logCompletion, cancellationToken);
+            var saved = await _repository.SaveLogCompletionAsync(logCompletion, cancellationToken);
 
             return Ok(saved);
         }
