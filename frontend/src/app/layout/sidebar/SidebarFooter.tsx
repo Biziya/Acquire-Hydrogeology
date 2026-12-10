@@ -1,7 +1,7 @@
-import { useConnectionStatus } from "../../../hooks/useConnectionStatus.ts";
+import { useConnectionStatus } from "../../session/useConnectionStatus.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import type { MessageKey } from "#shared/i18n/messages/en.ts";
-import type { ConnectionState } from "../../../utils/connection.ts";
+import type { ConnectionState } from "../../session/connection.ts";
 import { APP_VERSION } from "../../../version.ts";
 import { Hint } from "./Hint.tsx";
 

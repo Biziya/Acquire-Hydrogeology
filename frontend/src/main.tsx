@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from '#app/App.tsx'
 import { I18nProvider } from '#shared/i18n/I18nProvider.tsx'
 
 createRoot(document.getElementById('root')!).render(

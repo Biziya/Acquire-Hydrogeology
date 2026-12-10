@@ -1,6 +1,6 @@
 import { get } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
-import type { CurrentUser } from "../types/currentUser";
+import type { CurrentUser } from "./currentUser.types";
 
 /**
  * Asks the backend who the current user is, and has it re-confirm.

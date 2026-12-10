@@ -1,4 +1,4 @@
-import { useConnectionStore } from "../store/useConnectionStore";
+import { useConnectionStore } from "./useConnectionStore";
 
 /**
  * The API connection as SessionMonitor last saw it. Read-only: the

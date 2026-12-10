@@ -1,16 +1,16 @@
 import { useId, type ReactNode } from "react";
 import { User } from "lucide-react";
 
-import { useCurrentUser } from "../../../hooks/useCurrentUser.ts";
-import { useCurrentUserStore } from "../../../store/useCurrentUserStore.ts";
+import { useCurrentUser } from "../../session/useCurrentUser.ts";
+import { useCurrentUserStore } from "../../session/useCurrentUserStore.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import type { CurrentUser } from "../../../types/currentUser.ts";
-import { MOCK_ACCESS_LEVEL } from "../../../utils/accessLevel.ts";
+import type { CurrentUser } from "../../session/currentUser.types.ts";
+import { MOCK_ACCESS_LEVEL } from "../../session/accessLevel.ts";
 import {
   RECHECK_ON_OPEN_AFTER_MS,
   formatVerifiedAt,
   initials,
-} from "../../../utils/currentUser.ts";
+} from "../../session/currentUser.ts";
 import { useDropdown } from "./useDropdown.ts";
 
 /** One green for every user: the avatar identifies, it does not rank. */

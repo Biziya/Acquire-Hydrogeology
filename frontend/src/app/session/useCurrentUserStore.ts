@@ -1,9 +1,9 @@
 import { create } from "zustand";
 
 import { ApiError } from "#shared/api/base.ts";
-import { fetchCurrentUser } from "../api/user.api";
-import type { CurrentUser } from "../types/currentUser";
-import { isRejected } from "../utils/currentUser";
+import { fetchCurrentUser } from "./user.api";
+import type { CurrentUser } from "./currentUser.types";
+import { isRejected } from "./currentUser";
 
 type CheckError = {
   /** HTTP status, or 0 when the API could not be reached. */

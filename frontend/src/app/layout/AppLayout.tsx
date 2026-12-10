@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 
-import { SessionMonitor } from "./SessionMonitor.tsx";
+import { SessionMonitor } from "../session/SessionMonitor.tsx";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./topbar/TopBar.tsx";
 import { PageLoading } from "./RouteFallbacks";
-import { useLayoutStore } from "../../store/useLayoutStore";
+import { useLayoutStore } from "./useLayoutStore";
 
 export function AppLayout() {
   const sidebarCollapsed = useLayoutStore((state) => state.sidebarCollapsed);

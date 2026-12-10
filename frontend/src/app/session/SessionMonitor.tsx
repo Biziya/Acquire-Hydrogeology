@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { useConnectionStore } from "../../store/useConnectionStore";
-import { useCurrentUserStore } from "../../store/useCurrentUserStore";
-import { pollInterval } from "../../utils/connection";
+import { useConnectionStore } from "./useConnectionStore";
+import { useCurrentUserStore } from "./useCurrentUserStore";
+import { pollInterval } from "./connection";
 
 /**
  * Runs the app's background checks, once: the API health poll and the

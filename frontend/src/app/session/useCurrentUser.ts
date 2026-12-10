@@ -1,4 +1,4 @@
-import { useCurrentUserStore } from "../store/useCurrentUserStore";
+import { useCurrentUserStore } from "./useCurrentUserStore";
 
 /**
  * The current user, as the backend last confirmed it.

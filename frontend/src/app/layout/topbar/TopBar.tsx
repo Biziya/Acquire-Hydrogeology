@@ -1,6 +1,6 @@
 import { Menu } from "lucide-react";
 
-import { useLayoutStore } from "../../../store/useLayoutStore";
+import { useLayoutStore } from "../useLayoutStore";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { LanguageMenu } from "./LanguageMenu.tsx";
 import { UserMenu } from "./UserMenu.tsx";

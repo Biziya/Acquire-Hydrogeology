@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
-import { fetchHealth } from "../api/health.api";
-import { connectionState, type ConnectionState } from "../utils/connection";
+import { fetchHealth } from "./health.api";
+import { connectionState, type ConnectionState } from "./connection";
 
 type ConnectionStoreState = {
   state: ConnectionState;

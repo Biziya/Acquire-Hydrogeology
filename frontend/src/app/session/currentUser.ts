@@ -3,7 +3,7 @@
 // Pure helpers behind the top bar's user menu, kept free of React and
 // of the API client so they can be unit tested under `node --test`.
 
-import type { CurrentUser } from "../types/currentUser.ts";
+import type { CurrentUser } from "./currentUser.types.ts";
 
 /** Opening the menu re-checks data older than this. */
 export const RECHECK_ON_OPEN_AFTER_MS = 5 * 60 * 1000;
