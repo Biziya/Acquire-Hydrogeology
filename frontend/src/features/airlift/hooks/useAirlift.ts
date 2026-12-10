@@ -12,9 +12,17 @@ import {
   createEmptyHeader,
   createEmptyReception,
   createEmptyReport,
-  createEmptyStep,
-  normaliseReport,
 } from "../utils/airliftCalculations";
+import { normaliseAirliftReportDate } from "../utils/airliftReportDates";
+import {
+  withAddedStep,
+  withColumn,
+  withHeaderField,
+  withoutStep,
+  withPipe,
+  withReceptionField,
+  withStepPatch,
+} from "../utils/airliftReportEdits";
 
 import type {
   AirliftColumn,
@@ -26,45 +34,6 @@ import type {
   AirliftReportModel,
   AirliftStep,
 } from "../types";
-
-/**
- * SQL Server can return a DATE through the legacy string model as
- * "11/13/2026 00:00:00". Native date inputs require "2026-11-13".
- * Keep date-only values in local calendar terms (no UTC conversion).
- */
-function normaliseSprDate(value: string | null | undefined): string {
-  if (!value) return "";
-  const raw = value.trim();
-  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.exec(raw);
-  const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:AM|PM)?)?$/i.exec(raw);
-
-  const year = Number(iso?.[1] ?? us?.[3]);
-  const month = Number(iso?.[2] ?? us?.[1]);
-  const day = Number(iso?.[3] ?? us?.[2]);
-  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
-    return raw;
-  }
-  const candidate = new Date(Date.UTC(year, month - 1, day));
-  if (
-    candidate.getUTCFullYear() !== year ||
-    candidate.getUTCMonth() + 1 !== month ||
-    candidate.getUTCDate() !== day
-  ) {
-    return raw;
-  }
-  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-}
-
-function normaliseAirliftReportDate(report: AirliftReportModel): AirliftReportModel {
-  const normalised = normaliseReport(report);
-  return {
-    ...normalised,
-    reception: {
-      ...normalised.reception,
-      sprAfterDevelopment: normaliseSprDate(normalised.reception.sprAfterDevelopment),
-    },
-  };
-}
 
 type Defaults = {
   header?: Partial<AirliftHeader>;
@@ -301,129 +270,38 @@ export function useAirlift(
 
   const updateHeaderField = useCallback(
     <K extends keyof AirliftHeader>(field: K, value: AirliftHeader[K]) => {
-      setEditableReport((current) =>
-        current
-          ? {
-              ...current,
-              header: {
-                ...current.header,
-                [field]: value,
-              },
-            }
-          : current,
-      );
+      setEditableReport((current) => withHeaderField(current, field, value));
     },
     [],
   );
 
   const updatePipe = useCallback(
     (role: AirliftPipeRole, patch: Partial<AirliftPipe>) => {
-      setEditableReport((current) =>
-        current
-          ? {
-              ...current,
-              header: {
-                ...current.header,
-                [role]: {
-                  ...current.header[role],
-                  ...patch,
-                },
-              },
-            }
-          : current,
-      );
+      setEditableReport((current) => withPipe(current, role, patch));
     },
     [],
   );
 
   const updateColumn = useCallback(
     (kind: AirliftColumnKind, patch: Partial<AirliftColumn>) => {
-      const field = kind === "air" ? "airColumn" : "waterColumn";
-
-      setEditableReport((current) =>
-        current
-          ? {
-              ...current,
-              header: {
-                ...current.header,
-                [field]: (() => {
-                  const updated = { ...current.header[field], ...patch };
-                  return {
-                    ...updated,
-                    isUsed:
-                      updated.diameterMm !== null ||
-                      updated.depthM !== null ||
-                      (kind === "water" && updated.type.trim().length > 0),
-                  };
-                })(),
-              },
-            }
-          : current,
-      );
+      setEditableReport((current) => withColumn(current, kind, patch));
     },
     [],
   );
 
   const updateStep = useCallback(
     (stepId: string, patch: Partial<AirliftStep>) => {
-      setEditableReport((current) =>
-        current
-          ? {
-              ...current,
-              steps: current.steps.map((step) =>
-                step.id === stepId
-                  ? {
-                      ...step,
-                      ...patch,
-                    }
-                  : step,
-              ),
-            }
-          : current,
-      );
+      setEditableReport((current) => withStepPatch(current, stepId, patch));
     },
     [],
   );
 
   const addStep = useCallback((kind: AirliftStep["kind"]) => {
-    setEditableReport((current) => {
-      if (!current) {
-        return current;
-      }
-
-      const startCount = current.steps.filter(
-        (step) => step.kind === "start",
-      ).length;
-
-      return {
-        ...current,
-        steps: [
-          ...current.steps,
-          createEmptyStep(
-            current.id,
-            current.steps.length + 1,
-            kind,
-            kind === "start" ? `Start ${startCount + 1}` : "Stop",
-          ),
-        ],
-      };
-    });
+    setEditableReport((current) => withAddedStep(current, kind));
   }, []);
 
   const removeStep = useCallback((stepId: string) => {
-    setEditableReport((current) =>
-      current
-        ? {
-            ...current,
-            steps: current.steps
-              .filter((step) => step.id !== stepId)
-              .map((step, index) => ({
-                ...step,
-                sequence: index + 1,
-              })),
-          }
-        : current,
-    );
+    setEditableReport((current) => withoutStep(current, stepId));
   }, []);
 
   const updateReceptionField = useCallback(
@@ -431,17 +309,7 @@ export function useAirlift(
       field: K,
       value: AirliftReception[K],
     ) => {
-      setEditableReport((current) =>
-        current
-          ? {
-              ...current,
-              reception: {
-                ...current.reception,
-                [field]: value,
-              },
-            }
-          : current,
-      );
+      setEditableReport((current) => withReceptionField(current, field, value));
     },
     [],
   );
