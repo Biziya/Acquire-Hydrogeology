@@ -37,6 +37,8 @@ export function SummaryWellPicker({
 }: Props) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState("");
+  // The list (thousands of rows) is only mounted while the picker is open.
+  const [open, setOpen] = useState(false);
 
   const visible = useMemo(() => {
     const needle = filter.trim().toLowerCase();
@@ -94,7 +96,10 @@ export function SummaryWellPicker({
       : t("dynamic.summarySelectedWells", { selected: selectedIds.size, total: available.length });
 
   return (
-    <details className="relative">
+    <details
+      className="relative"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
       <summary
         className={`
           flex h-9 cursor-pointer list-none items-center gap-2 rounded-md
@@ -157,7 +162,7 @@ export function SummaryWellPicker({
               <LocalizedText messageKey="ui.noWellsMatchThatFilter" /></li>
           )}
 
-          {visible.map((target) => {
+          {open && visible.map((target) => {
             const holeId = target.hole.holeId;
 
             return (
