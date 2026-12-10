@@ -31,7 +31,7 @@ import type { CompletionPhase } from "#shared/types/common.types.ts";
 import type {
   LogCompletionEntry,
   LogCompletionRod,
-} from "../types/logCompletion.types.ts";
+} from "../types.ts";
 
 const entry = (
   id: string,

@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useRef } from "react";
-import { useLogCompletion } from "../hooks/useLogCompletion";
+import { useLogCompletion } from "./hooks/useLogCompletion";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
@@ -10,20 +10,20 @@ import {
   formatNumber,
   fromDateTimeLocalValue,
   toDateTimeLocalValue,
-} from "../utils/completionCalculations";
+} from "./utils/completionCalculations";
 
 import { PageActions } from "#shared/ui/PageActions.tsx";
 import { PageStates } from "#shared/ui/PageStates.tsx";
 import { formatBags } from "#shared/utils/format.ts";
 import { NumericInput } from "#shared/form/NumericInput.tsx";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
-import { validateLogEntries } from "../utils/logCompletionValidation";
+import { validateLogEntries } from "./utils/logCompletionValidation";
 import { SearchableSelect } from "#shared/form/SearchableSelect.tsx";
 import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { employeeNameById } from "#shared/utils/employeeName.ts";
 import { useReactToPrint } from "react-to-print";
 import { Button } from "#shared/ui/Button.tsx";
-import { LogCompletionBlankForm } from "../components/log-completion/LogCompletionBlankForm";
+import { LogCompletionBlankForm } from "./components/LogCompletionBlankForm";
 
 function parseNumber(value: string): number | null {
   const trimmed = value.trim();

@@ -3,7 +3,7 @@ import test from "node:test";
 import { reviewAirlift, reviewCaliper, reviewLogCompletion } from "./wellDataReview.ts";
 import type { AirliftReportModel } from "#features/airlift/types.ts";
 import type { CaliperLogModel } from "#features/caliper/types.ts";
-import type { LogCompletionModel } from "../types/logCompletion.types";
+import type { LogCompletionModel } from "#features/log-completion/types.ts";
 
 test("missing records are never treated as complete", () => {
   assert.equal(reviewCaliper(null).state, "not-recorded");

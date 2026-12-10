@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { validateLogEntries } from "./logCompletionValidation.ts";
-import type { LogCompletionEntry } from "../types/logCompletion.types.ts";
+import type { LogCompletionEntry } from "../types.ts";
 
 const entry = (
   id: string,

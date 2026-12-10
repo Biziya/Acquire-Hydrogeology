@@ -1,6 +1,6 @@
 import type { InputReportDevelopment } from "../../types/inputReport.types";
 import { formatDate, formatTime } from "#shared/utils/format.ts";
-import { formatNumber } from "../../utils/completionCalculations";
+import { formatNumber } from "#features/log-completion/utils/completionCalculations.ts";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 

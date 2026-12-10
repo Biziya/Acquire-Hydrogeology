@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchAirliftReport } from "#features/airlift/api.ts";
 import { fetchCaliperLog } from "#features/caliper/api.ts";
-import { fetchLogCompletion } from "../api/logCompletion.api";
+import { fetchLogCompletion } from "#features/log-completion/api.ts";
 import { reviewAirlift, reviewCaliper, reviewLogCompletion, type ReviewResult } from "../utils/wellDataReview";
 
 export type RecordCheck = ReviewResult | { state: "loading" | "error" };

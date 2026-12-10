@@ -4,7 +4,7 @@ import { useMemo } from "react";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
 import { useInputReport } from "../hooks/useInputReport";
-import { useLogCompletion } from "../hooks/useLogCompletion";
+import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { useTubingInstruction } from "../hooks/useTubingInstruction";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
@@ -19,7 +19,7 @@ import {
   minTopDepthOfPhase,
   totalHoursByCategory,
   weightByPhase,
-} from "../utils/completionCalculations";
+} from "#features/log-completion/utils/completionCalculations.ts";
 
 import { PageStates } from "#shared/ui/PageStates.tsx";
 import { useRef } from "react";

@@ -8,7 +8,7 @@
 // does. Both saved happily and then produced wrong totals on the
 // Completion and Final reports, which are sums over this log.
 
-import type { LogCompletionEntry } from "../types/logCompletion.types";
+import type { LogCompletionEntry } from "../types";
 
 export type LogIssue = {
   id: string;

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   fetchLogCompletion,
   updateLogCompletion,
-} from "../api/logCompletion.api";
+} from "../api";
 
 import { createId } from "#shared/utils/createId.ts";
 import { deriveEntries, deriveRods } from "../utils/completionCalculations";
@@ -13,7 +13,7 @@ import type {
   LogCompletionEntry,
   LogCompletionModel,
   LogCompletionRod,
-} from "../types/logCompletion.types";
+} from "../types";
 
 function createEmptyLog(drillHoleId: string): LogCompletionModel {
   return {

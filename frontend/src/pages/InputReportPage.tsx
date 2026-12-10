@@ -6,7 +6,7 @@ import {
   formatHours,
   fromDateTimeLocalValue,
   toDateTimeLocalValue,
-} from "../utils/completionCalculations";
+} from "#features/log-completion/utils/completionCalculations.ts";
 
 import {
   formatDate,

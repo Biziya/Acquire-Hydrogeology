@@ -22,7 +22,7 @@ import type {
   DerivedLogCompletionRod,
   LogCompletionEntry,
   LogCompletionRod,
-} from "../types/logCompletion.types";
+} from "../types";
 
 const MILLISECONDS_PER_HOUR = 1000 * 60 * 60;
 

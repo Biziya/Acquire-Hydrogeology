@@ -1,4 +1,4 @@
-import type { DerivedLogCompletionEntry } from "../types/logCompletion.types";
+import type { DerivedLogCompletionEntry } from "../types";
 
 /**
  * The header dates follow the visible log table, not independently edited

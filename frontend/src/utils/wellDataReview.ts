@@ -1,7 +1,7 @@
 import type { AirliftReportModel } from "#features/airlift/types.ts";
 import type { CaliperLogModel } from "#features/caliper/types.ts";
-import type { LogCompletionModel } from "../types/logCompletion.types";
-import { validateLogEntries } from "./logCompletionValidation.ts";
+import type { LogCompletionModel } from "#features/log-completion/types.ts";
+import { validateLogEntries } from "#features/log-completion/utils/logCompletionValidation.ts";
 
 /** Informational checks only. These are NOT completion criteria or sign-off. */
 export type ReviewResult = {

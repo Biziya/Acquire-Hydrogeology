@@ -1,4 +1,4 @@
-import type { CompletionPhaseCategory } from "../../types/logCompletion.types";
+import type { CompletionPhaseCategory } from "#features/log-completion/types.ts";
 
 // Re-exported so callers can take the phase and its category from the
 // same module as the rest of the reference data.
