@@ -1,9 +1,20 @@
-using hydrogeology_aquire_backend.IRepositories;
-using hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using hydrogeology_aquire_backend.Features.Airlift;
+using hydrogeology_aquire_backend.Features.Caliper;
+using hydrogeology_aquire_backend.Features.CompletionInstruction;
+using hydrogeology_aquire_backend.Features.DrillHole;
+using hydrogeology_aquire_backend.Features.GeneralInfo;
+using hydrogeology_aquire_backend.Features.InputReport;
+using hydrogeology_aquire_backend.Features.LithologyLayer;
+using hydrogeology_aquire_backend.Features.LogCompletion;
+using hydrogeology_aquire_backend.Features.Project;
+using hydrogeology_aquire_backend.Features.ReferenceData;
+using hydrogeology_aquire_backend.Features.ReferenceTables;
+using hydrogeology_aquire_backend.Features.TubingInstruction;
+using hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 
 namespace hydrogeology_aquire_backend.Tests.Characterization;
 

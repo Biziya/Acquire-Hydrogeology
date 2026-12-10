@@ -1,5 +1,5 @@
-using hydrogeology_aquire_backend.Models;
 using static hydrogeology_aquire_backend.Tests.Characterization.Fakes.Samples;
+using hydrogeology_aquire_backend.Features.Caliper;
 
 namespace hydrogeology_aquire_backend.Tests.Characterization;
 

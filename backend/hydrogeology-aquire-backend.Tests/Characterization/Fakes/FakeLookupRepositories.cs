@@ -1,6 +1,6 @@
-using hydrogeology_aquire_backend.Infrastructure;
-using hydrogeology_aquire_backend.IRepositories;
-using hydrogeology_aquire_backend.Models;
+using hydrogeology_aquire_backend.Features.Airlift;
+using hydrogeology_aquire_backend.Features.ReferenceData;
+using hydrogeology_aquire_backend.Features.ReferenceTables;
 
 namespace hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 

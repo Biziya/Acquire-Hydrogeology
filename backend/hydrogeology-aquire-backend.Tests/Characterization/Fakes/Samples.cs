@@ -1,5 +1,12 @@
-using hydrogeology_aquire_backend.Models;
 using static hydrogeology_aquire_backend.Infrastructure.Enums;
+using hydrogeology_aquire_backend.Features.Caliper;
+using hydrogeology_aquire_backend.Features.CompletionInstruction;
+using hydrogeology_aquire_backend.Features.Shared;
+using hydrogeology_aquire_backend.Features.GeneralInfo;
+using hydrogeology_aquire_backend.Features.LithologyLayer;
+using hydrogeology_aquire_backend.Features.Project;
+using hydrogeology_aquire_backend.Features.ReferenceData;
+using hydrogeology_aquire_backend.Features.TubingInstruction;
 
 namespace hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 

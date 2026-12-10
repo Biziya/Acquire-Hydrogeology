@@ -1,5 +1,14 @@
-using hydrogeology_aquire_backend.IRepositories;
-using hydrogeology_aquire_backend.Models;
+using hydrogeology_aquire_backend.Features.Caliper;
+using hydrogeology_aquire_backend.Features.CompletionInstruction;
+using hydrogeology_aquire_backend.Features.DrillHole;
+using hydrogeology_aquire_backend.Features.GeneralInfo;
+using hydrogeology_aquire_backend.Features.InputReport;
+using hydrogeology_aquire_backend.Features.LithologyLayer;
+using hydrogeology_aquire_backend.Features.LogCompletion;
+using hydrogeology_aquire_backend.Features.Project;
+using hydrogeology_aquire_backend.Features.Shared;
+using hydrogeology_aquire_backend.Features.TubingInstruction;
+
 
 namespace hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 

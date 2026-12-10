@@ -1,10 +1,20 @@
-using hydrogeology_aquire_backend.Infrastructure.Data;
-using hydrogeology_aquire_backend.Infrastructure;
-using hydrogeology_aquire_backend.IRepositories;
-using hydrogeology_aquire_backend.Repositories;
-using hydrogeology_aquire_backend.Services;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.Negotiate;
+using hydrogeology_aquire_backend.Features.Airlift;
+using hydrogeology_aquire_backend.Features.Caliper;
+using hydrogeology_aquire_backend.Features.CompletionInstruction;
+using hydrogeology_aquire_backend.Features.DrillHole;
+using hydrogeology_aquire_backend.Features.GeneralInfo;
+using hydrogeology_aquire_backend.Features.InputReport;
+using hydrogeology_aquire_backend.Features.LithologyLayer;
+using hydrogeology_aquire_backend.Features.LogCompletion;
+using hydrogeology_aquire_backend.Features.Project;
+using hydrogeology_aquire_backend.Features.ReferenceData;
+using hydrogeology_aquire_backend.Features.ReferenceTables;
+using hydrogeology_aquire_backend.Features.TubingInstruction;
+using hydrogeology_aquire_backend.Features.User;
+using hydrogeology_aquire_backend.Infrastructure;
+using hydrogeology_aquire_backend.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
