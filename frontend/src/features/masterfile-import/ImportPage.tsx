@@ -10,7 +10,7 @@ import {
   useMasterfileImport,
   TARGET_LABEL,
   type ImportTarget,
-} from "../hooks/useMasterfileImport";
+} from "./hooks/useMasterfileImport";
 
 import { fetchGeneralInfo } from "#features/general-info/api.ts";
 import { createEmptyGeneralInfo } from "#features/general-info/hooks/useGeneralInfo.ts";
@@ -35,7 +35,7 @@ import {
   pageOf,
 } from "#shared/utils/pagination.ts";
 
-import type { MasterfileReference } from "../utils/masterfile/resolveMasterfile";
+import type { MasterfileReference } from "./utils/resolveMasterfile";
 import type { SummaryReference } from "#features/summary/utils/summaryRow.ts";
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";

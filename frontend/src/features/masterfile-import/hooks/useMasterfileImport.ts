@@ -15,18 +15,18 @@ import { fetchCaliperLog } from "#features/caliper/api.ts";
 import {
   readWorkbookGrid,
   WorkbookReadError,
-} from "../utils/masterfile/readWorkbook";
+} from "../utils/readWorkbook";
 
-import { parseMasterfile } from "../utils/masterfile/parseMasterfile";
-import { resolveMasterfile } from "../utils/masterfile/resolveMasterfile";
+import { parseMasterfile } from "../utils/parseMasterfile";
+import { resolveMasterfile } from "../utils/resolveMasterfile";
 
 import type {
   ImportOverrides,
   MasterfileReference,
   ResolvedMasterfile,
-} from "../utils/masterfile/resolveMasterfile";
+} from "../utils/resolveMasterfile";
 
-import type { ParsedMasterfile } from "../utils/masterfile/parseMasterfile";
+import type { ParsedMasterfile } from "../utils/parseMasterfile";
 
 import type { Project } from "#shared/types/common.types.ts";
 
