@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { fetchInputReport, updateInputReport } from "../api/inputReport.api";
-import { fetchSavedWellcadFields } from "../api/wellcadImport.api";
+import { fetchSavedWellcadFields } from "#features/wellcad-import/api.ts";
 import { mergeSavedWellcadIntoDraft } from "../utils/wellcad/mergeSavedWellcad";
 
 import { createId } from "#shared/utils/createId.ts";

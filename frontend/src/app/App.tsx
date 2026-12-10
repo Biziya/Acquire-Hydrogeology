@@ -34,7 +34,7 @@ const CompletionReportPage = lazy(() => import("../pages/CompletionReportPage").
 const FinalReportPage = lazy(() => import("../pages/FinalReportPage").then((m) => ({ default: m.FinalReportPage })));
 const SummaryPage = lazy(() => import("../pages/SummaryPage").then((m) => ({ default: m.SummaryPage })));
 const ImportPage = lazy(() => import("../pages/ImportPage").then((m) => ({ default: m.ImportPage })));
-const WellcadImportPage = lazy(() => import("../pages/WellcadImportPage").then((m) => ({ default: m.WellcadImportPage })));
+const WellcadImportPage = lazy(() => import("#features/wellcad-import/WellcadImportPage.tsx").then((m) => ({ default: m.WellcadImportPage })));
 const WellPassportPage = lazy(() => import("../pages/WellPassportPage").then((m) => ({ default: m.WellPassportPage })));
 
 /*

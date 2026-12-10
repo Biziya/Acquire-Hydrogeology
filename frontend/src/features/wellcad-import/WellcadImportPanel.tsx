@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Project } from "#shared/types/common.types.ts";
 import { buildHoleOptions } from "#shared/utils/holeOptions.ts";
-import { fetchSavedWellcadFields, saveWellcadFields } from "../../api/wellcadImport.api";
-import type { SavedWellcadFields } from "../../api/wellcadImport.api";
-import { wellcadIdsMatch } from "../../utils/wellcad/wellIdMatch";
+import { fetchSavedWellcadFields, saveWellcadFields } from "./api";
+import type { SavedWellcadFields } from "./api";
+import { wellcadIdsMatch } from "./wellIdMatch";
 import {
   WELLCAD_FIELD_LABELS,
   parseWellcadWcl,
   type WellcadFieldKey,
   type WellcadPreview,
-} from "../../utils/wellcad/parseWellcadWcl";
+} from "./parseWellcadWcl";
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 

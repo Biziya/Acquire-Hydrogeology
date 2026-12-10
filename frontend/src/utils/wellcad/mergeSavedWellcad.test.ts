@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { mergeSavedWellcadIntoDraft } from "./mergeSavedWellcad.ts";
 import type { InputReportModel } from "../../types/inputReport.types";
-import type { SavedWellcadFields } from "../../api/wellcadImport.api";
+import type { SavedWellcadFields } from "#features/wellcad-import/api.ts";
 
 function draft(drillHoleId = "IZO_458_056_43_A_"): InputReportModel {
   return {

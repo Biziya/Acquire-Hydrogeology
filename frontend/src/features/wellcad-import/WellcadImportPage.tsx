@@ -1,4 +1,4 @@
-import { WellcadImportPanel } from "../components/import/WellcadImportPanel";
+import { WellcadImportPanel } from "./WellcadImportPanel";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { Button } from "#shared/ui/Button.tsx";

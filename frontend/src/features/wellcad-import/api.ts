@@ -1,5 +1,5 @@
 import { getOrNull, post } from "#shared/api/base.ts";
-import type { WellcadFieldKey } from "../utils/wellcad/parseWellcadWcl";
+import type { WellcadFieldKey } from "./parseWellcadWcl";
 
 export interface SavedWellcadFields {
   drillHoleId: string;
