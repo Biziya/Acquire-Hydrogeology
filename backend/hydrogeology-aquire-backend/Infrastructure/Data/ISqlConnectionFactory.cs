@@ -1,6 +1,6 @@
 using System.Data;
 
-namespace hydrogeology_aquire_backend.Data
+namespace hydrogeology_aquire_backend.Infrastructure.Data
 {
     /// <summary>
     /// Creates open connections to the application database.

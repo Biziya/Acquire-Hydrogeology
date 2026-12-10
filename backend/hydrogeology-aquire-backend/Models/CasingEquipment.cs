@@ -1,4 +1,4 @@
-﻿using static hydrogeology_aquire_backend.Helper.Enums;
+﻿using static hydrogeology_aquire_backend.Infrastructure.Enums;
 
 namespace hydrogeology_aquire_backend.Models
 {

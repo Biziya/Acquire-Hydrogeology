@@ -1,6 +1,6 @@
 using System.Reflection;
 using Dapper;
-using hydrogeology_aquire_backend.Data;
+using hydrogeology_aquire_backend.Infrastructure.Data;
 using hydrogeology_aquire_backend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

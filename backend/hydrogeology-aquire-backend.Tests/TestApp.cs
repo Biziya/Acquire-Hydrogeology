@@ -1,7 +1,7 @@
 using System.Data;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using hydrogeology_aquire_backend.Data;
+using hydrogeology_aquire_backend.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;

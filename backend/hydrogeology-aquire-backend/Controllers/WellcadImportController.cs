@@ -1,5 +1,5 @@
 using Dapper;
-using hydrogeology_aquire_backend.Data;
+using hydrogeology_aquire_backend.Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace hydrogeology_aquire_backend.Controllers;

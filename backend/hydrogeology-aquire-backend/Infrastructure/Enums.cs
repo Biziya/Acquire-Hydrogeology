@@ -1,4 +1,4 @@
-﻿namespace hydrogeology_aquire_backend.Helper
+﻿namespace hydrogeology_aquire_backend.Infrastructure
 {
     public class Enums
     {

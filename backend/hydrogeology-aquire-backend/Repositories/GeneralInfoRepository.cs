@@ -1,5 +1,5 @@
 using Dapper;
-using hydrogeology_aquire_backend.Data;
+using hydrogeology_aquire_backend.Infrastructure.Data;
 using hydrogeology_aquire_backend.IRepositories;
 using hydrogeology_aquire_backend.Models;
 

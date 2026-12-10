@@ -1,7 +1,7 @@
 using System.Data;
 using Microsoft.Data.SqlClient;
 
-namespace hydrogeology_aquire_backend.Data
+namespace hydrogeology_aquire_backend.Infrastructure.Data
 {
     public sealed class SqlConnectionFactory : ISqlConnectionFactory
     {
