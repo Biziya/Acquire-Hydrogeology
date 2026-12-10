@@ -3,10 +3,10 @@ import {
   maxTubingDepth,
   showsTopReducerDepth,
   tubingSectionTotals,
-} from "../../utils/tubingSections.ts";
+} from "../utils/tubingSections.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 /*
  * How much pipe of each kind the string takes, and how deep it goes.

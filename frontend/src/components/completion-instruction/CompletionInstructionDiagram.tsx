@@ -9,7 +9,7 @@ import {
   type ScreenCallout,
 } from "#features/well-diagram/utils/casingString.ts";
 import { CasingString } from "#features/well-diagram/components/CasingString.tsx";
-import type { TubingInterval } from "../../types/tubingInstruction.types";
+import type { TubingInterval } from "#features/tubing-instruction/types.ts";
 
 import type {
   CompletionInstructionDiagramState,

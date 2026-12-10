@@ -7,7 +7,7 @@ import type {
   CasingEquipment,
   InstructionHeaderModel,
 } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../../../types/tubingInstruction.types";
+import type { TubingInterval } from "#features/tubing-instruction/types.ts";
 import type { CompletionInstructionDiagramState } from "../../../types/completionInstruction.types";
 
 import { CompletionInstructionDiagram } from "../../../components/completion-instruction/CompletionInstructionDiagram";

@@ -6,7 +6,7 @@ import { useCompletionInstruction } from "../../hooks/useCompletionInstruction";
 import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
-import { useTubingInstruction } from "../../hooks/useTubingInstruction";
+import { useTubingInstruction } from "#features/tubing-instruction/hooks/useTubingInstruction.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {

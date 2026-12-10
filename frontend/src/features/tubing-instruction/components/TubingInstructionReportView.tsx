@@ -1,4 +1,4 @@
-import { topReducerIndexOf } from "../../utils/tubingDiameters.ts";
+import { topReducerIndexOf } from "../utils/tubingDiameters.ts";
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import type { RefObject } from "react";
 
@@ -6,7 +6,7 @@ import type {
   CasingEquipment,
   InstructionHeaderModel,
 } from "#shared/types/common.types.ts";
-import type { TubingInstructionReportModel } from "../../types/tubingInstruction.types";
+import type { TubingInstructionReportModel } from "../types";
 
 import { InstructionHeader } from "#shared/ui/InstructionHeader.tsx";
 import { TubingInstructionTopInfo } from "./TubingInstructionTopInfo";

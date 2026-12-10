@@ -3,7 +3,7 @@ import { useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 
-import { useTubingInstruction } from "../hooks/useTubingInstruction";
+import { useTubingInstruction } from "./hooks/useTubingInstruction";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
@@ -11,19 +11,19 @@ import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
 import { Button } from "#shared/ui/Button.tsx";
 import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { useReference } from "#shared/hooks/useReference.ts";
-import { deriveScreenDepths } from "../utils/deriveScreenDepths";
+import { deriveScreenDepths } from "./utils/deriveScreenDepths";
 import { requestedDrillingDepth, tubingDepthExceedsInstruction } from "#shared/utils/instructionDepth.ts";
 
-import { TubingInstructionReportView } from "../components/tubing-instruction/TubingInstructionReportView";
-import { TubingIntervalEditor } from "../components/tubing-instruction/TubingIntervalEditor";
-import { mapTubingInstructionToReport } from "../mappers/mapTubingInstructionToReport";
+import { TubingInstructionReportView } from "./components/TubingInstructionReportView";
+import { TubingIntervalEditor } from "./components/TubingIntervalEditor";
+import { mapTubingInstructionToReport } from "./utils/mapTubingInstructionToReport";
 import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
-import { TubingSectionTotals } from "../components/tubing-instruction/TubingSectionTotals";
-import { TubingComponentSummary } from "../components/tubing-instruction/TubingComponentSummary";
-import { bottomClearance, isBottomClearanceBelowMinimum } from "../utils/tubingWarnings.ts";
+import { TubingSectionTotals } from "./components/TubingSectionTotals";
+import { TubingComponentSummary } from "./components/TubingComponentSummary";
+import { bottomClearance, isBottomClearanceBelowMinimum } from "./utils/tubingWarnings.ts";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
-import { TubingPrintSummaryPages } from "../components/tubing-instruction/TubingPrintSummaryPages.tsx";
+import { TubingPrintSummaryPages } from "./components/TubingPrintSummaryPages.tsx";
 
 export function TubingInstructionPage() {
   const { locale } = useTranslation();

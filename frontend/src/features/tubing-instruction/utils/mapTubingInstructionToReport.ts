@@ -11,12 +11,12 @@ import type {
   ThreadType,
 } from "#shared/types/common.types.ts";
 
-import type { GeneralInfo } from "../types/generalInfo.types";
+import type { GeneralInfo } from "../../../types/generalInfo.types";
 
 import type {
   TubingInstructionModel,
   TubingInstructionReportModel,
-} from "../types/tubingInstruction.types";
+} from "../types";
 import { formatCoordinate } from "#shared/utils/format.ts";
 import { outsideDiameterForDn } from "#features/well-diagram/utils/casingVolume.ts";
 import type { TubingSize } from "#shared/types/common.types.ts";

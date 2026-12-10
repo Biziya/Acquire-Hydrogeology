@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 
 import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
-import { useTubingInstruction } from "../hooks/useTubingInstruction";
+import { useTubingInstruction } from "#features/tubing-instruction/hooks/useTubingInstruction.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
 
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";

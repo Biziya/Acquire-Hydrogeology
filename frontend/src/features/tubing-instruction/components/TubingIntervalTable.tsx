@@ -1,7 +1,7 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 // src/components/tubing-instruction/TubingIntervalTable.tsx
 
-import type { TubingInterval } from "../../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 import { resolveTubeShape, type TubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 

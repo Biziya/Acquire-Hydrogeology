@@ -23,7 +23,7 @@ import {
   crossoverDepthFromIntervals,
   outsideDiameterForDn,
 } from "#features/well-diagram/utils/casingVolume.ts";
-import { useTubingInstruction } from "../../hooks/useTubingInstruction";
+import { useTubingInstruction } from "#features/tubing-instruction/hooks/useTubingInstruction.ts";
 
 function diameterToMm(diameter: Diameter | undefined): number | null {
   if (!diameter) {

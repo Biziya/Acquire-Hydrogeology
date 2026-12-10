@@ -22,7 +22,7 @@ import { resolveTubeShape } from "#features/well-diagram/utils/casingEquipment.t
 import { expectedReducer } from "#shared/utils/casingPurpose.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 export type TubingSectionTotals = {
   /** Every screened joint, wherever it sits. */

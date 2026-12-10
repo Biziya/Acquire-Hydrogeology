@@ -1,7 +1,7 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
 import { formatDepth } from "#shared/utils/format.ts";
-import { isAboveGroundOutsideRange } from "../../../utils/tubingWarnings.ts";
+import { isAboveGroundOutsideRange } from "../../utils/tubingWarnings.ts";
 
 interface Props {
   /** Signed, negative above the ground datum; NULL when not entered. */

@@ -1,5 +1,5 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import type { TubingInstructionTopInfo as TopInfo } from "../../types/tubingInstruction.types";
+import type { TubingInstructionTopInfo as TopInfo } from "../types";
 import { formatNumber } from "#shared/utils/format.ts";
 
 interface Props {

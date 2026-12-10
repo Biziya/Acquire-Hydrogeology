@@ -34,7 +34,7 @@ import {
   weightKg,
 } from "./utils/completionVolumes";
 import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
-import { useTubingInstruction } from "../../hooks/useTubingInstruction";
+import { useTubingInstruction } from "#features/tubing-instruction/hooks/useTubingInstruction.ts";
 
 /** HG_REF_CasingEquipment row 2 is the crossover / reducer. */
 const CROSSOVER_TUBE_TYPE_ID = "2";

@@ -18,7 +18,7 @@ import type {
 import type {
   TubingInstructionModel,
   TubingInterval,
-} from "../types/tubingInstruction.types";
+} from "#features/tubing-instruction/types.ts";
 
 import type { GeneralInfo } from "../types/generalInfo.types";
 // Explicit extension: this module is imported by a .ts test.

@@ -1,4 +1,4 @@
-import type { TubingInterval } from "./tubingInstruction.types";
+import type { TubingInterval } from "#features/tubing-instruction/types.ts";
 
 export type FillingMaterialType =
   | "gravel"

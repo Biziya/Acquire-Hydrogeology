@@ -1,7 +1,7 @@
 import { getOrNull, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { TubingInstructionModel } from "../types/tubingInstruction.types";
+import type { TubingInstructionModel } from "./types";
 
 /** Null when the hole has no tubing instruction recorded yet. */
 export async function fetchTubingInstruction(

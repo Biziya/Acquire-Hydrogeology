@@ -3,7 +3,7 @@ import { useId } from "react";
 import type {
   TubingDiagramState,
   TubingInterval,
-} from "../../types/tubingInstruction.types";
+} from "../types";
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 import { isScreenShape, resolveTubeShape } from "#features/well-diagram/utils/casingEquipment.ts";
 import {
@@ -21,11 +21,11 @@ import {
   WellHeadCapPattern,
 } from "#features/well-diagram/components/DiagramPatterns.tsx";
 
-import { tubingDiagramGeometry } from "../../utils/tubingDiagramGeometry.ts";
+import { tubingDiagramGeometry } from "../utils/tubingDiagramGeometry.ts";
 import { TotalTubingLength } from "./helpers/TotalTubingLength";
 import { TotalScreenLength } from "./helpers/TotalScreenLength";
 import { AboveGroundLength } from "./helpers/AboveGroundLength";
-import { aboveGroundDepth } from "../../utils/tubingWarnings.ts";
+import { aboveGroundDepth } from "../utils/tubingWarnings.ts";
 
 interface Props {
   diagram: TubingDiagramState;

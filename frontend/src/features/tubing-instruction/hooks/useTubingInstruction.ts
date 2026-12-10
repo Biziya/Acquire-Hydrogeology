@@ -3,12 +3,12 @@ import { useCallback, useEffect, useState } from "react";
 import {
   fetchTubingInstruction,
   updateTubingInstruction,
-} from "../api/tubingInstruction.api";
-import type { GeneralInfo } from "../types/generalInfo.types";
+} from "../api";
+import type { GeneralInfo } from "../../../types/generalInfo.types";
 import type {
   TubingInstructionModel,
   TubingInterval,
-} from "../types/tubingInstruction.types";
+} from "../types";
 import { createId } from "#shared/utils/createId.ts";
 
 export function useTubingInstruction(drillHoleId: string | null | undefined) {

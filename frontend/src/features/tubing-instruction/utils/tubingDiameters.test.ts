@@ -9,7 +9,7 @@ import {
 } from "./tubingDiameters.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 const EQUIPMENT = [
   { id: "up", caseType: "UpperCasing" },

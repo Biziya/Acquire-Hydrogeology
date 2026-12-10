@@ -1,7 +1,7 @@
 import { resolveTubeShape, isScreenShape } from "#features/well-diagram/utils/casingEquipment.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 /**
  * Screen top and bottom depth, derived from the intervals.

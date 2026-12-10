@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
 
-import type { TubingInterval } from "../../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 import {
   PVC_CASING_LENGTH_OPTIONS,
@@ -22,20 +22,20 @@ import {
   assignDiameters,
   diameterChoices,
   topReducerIndexOf,
-} from "../../utils/tubingDiameters.ts";
+} from "../utils/tubingDiameters.ts";
 import {
   lengthAfterTubeTypeChange,
   usesFreeLength,
-} from "../../utils/tubingLengthInput.ts";
+} from "../utils/tubingLengthInput.ts";
 import {
   canPlaceCentralizer,
   centralizerAfterTypeChange,
-} from "../../utils/tubingCentralizer.ts";
+} from "../utils/tubingCentralizer.ts";
 import {
   casingLengthOptions,
   capLengthOptions,
   type CasingLengthRow,
-} from "../../utils/casingLengthOptions.ts";
+} from "../utils/casingLengthOptions.ts";
 
 interface Props {
   rows: TubingInterval[];

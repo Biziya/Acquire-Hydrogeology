@@ -11,9 +11,9 @@ import { AirliftPrintView } from "./components/AirliftPrintView";
 import { useAirlift } from "./hooks/useAirlift";
 import { deleteAirliftSession, listAirliftReports } from "./api";
 import { fetchInputReport } from "#features/input-report/api.ts";
-import { fetchTubingInstruction } from "../../api/tubingInstruction.api";
+import { fetchTubingInstruction } from "#features/tubing-instruction/api.ts";
 import type { InputReportModel } from "#features/input-report/types.ts";
-import type { TubingInstructionModel } from "../../types/tubingInstruction.types";
+import type { TubingInstructionModel } from "#features/tubing-instruction/types.ts";
 import { AIRLIFT_SESSION_TEXT } from "./utils/airliftSessionLabels";
 import { sortAirliftSessions } from "./utils/airliftSessions";
 import type {

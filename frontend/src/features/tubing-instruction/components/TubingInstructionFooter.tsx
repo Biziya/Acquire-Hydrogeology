@@ -1,5 +1,5 @@
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import type { TubingInstructionReportModel } from "../../types/tubingInstruction.types";
+import type { TubingInstructionReportModel } from "../types";
 
 interface Props {
   data: TubingInstructionReportModel;

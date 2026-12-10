@@ -10,7 +10,7 @@ import {
 } from "./tubingSections.ts";
 
 import type { CasingEquipment } from "#shared/types/common.types.ts";
-import type { TubingInterval } from "../types/tubingInstruction.types";
+import type { TubingInterval } from "../types";
 
 /*
  * Case types as HG_REF_CasingEquipment carries them. Crossover is the
