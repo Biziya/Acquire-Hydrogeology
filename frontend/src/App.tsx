@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -7,22 +8,33 @@ import {
 } from "react-router-dom";
 
 import { AppLayout } from "./components/layout/AppLayout";
-import { GeneralInfoPage } from "./pages/GeneralInfoPage";
-import { DrillingInstructionPage } from "./pages/DrillingInstructionPage";
-import { ReamingInstructionPage } from "./pages/ReamingInstructionPage";
-import { TubingInstructionPage } from "./pages/TubingInstructionPage";
-import { CompletionInstructionPage } from "./pages/CompletionInstructionPage";
-import { CaliperPage } from "./pages/CaliperPage";
-import { ReferenceTablesPage } from "./pages/ReferenceTablesPage";
-import { AirliftPage } from "./pages/AirliftPage";
-import { LogCompletionPage } from "./pages/LogCompletionPage";
-import { InputReportPage } from "./pages/InputReportPage";
-import { CompletionReportPage } from "./pages/CompletionReportPage";
-import { FinalReportPage } from "./pages/FinalReportPage";
-import { SummaryPage } from "./pages/SummaryPage";
-import { ImportPage } from "./pages/ImportPage";
-import { WellcadImportPage } from "./pages/WellcadImportPage";
-import { WellPassportPage } from "./pages/WellPassportPage";
+import {
+  NotFoundPage,
+  RouteErrorPage,
+} from "./components/layout/RouteFallbacks";
+
+/*
+ * Every page is its own chunk, fetched the first time it is opened, so
+ * the start page does not download the masterfile parser, the report
+ * views and the rest. AppLayout's <Suspense> shows "Loading..." while a
+ * chunk arrives. The pages use named exports, hence the .then().
+ */
+const GeneralInfoPage = lazy(() => import("./pages/GeneralInfoPage").then((m) => ({ default: m.GeneralInfoPage })));
+const DrillingInstructionPage = lazy(() => import("./pages/DrillingInstructionPage").then((m) => ({ default: m.DrillingInstructionPage })));
+const ReamingInstructionPage = lazy(() => import("./pages/ReamingInstructionPage").then((m) => ({ default: m.ReamingInstructionPage })));
+const TubingInstructionPage = lazy(() => import("./pages/TubingInstructionPage").then((m) => ({ default: m.TubingInstructionPage })));
+const CompletionInstructionPage = lazy(() => import("./pages/CompletionInstructionPage").then((m) => ({ default: m.CompletionInstructionPage })));
+const CaliperPage = lazy(() => import("./pages/CaliperPage").then((m) => ({ default: m.CaliperPage })));
+const ReferenceTablesPage = lazy(() => import("./pages/ReferenceTablesPage").then((m) => ({ default: m.ReferenceTablesPage })));
+const AirliftPage = lazy(() => import("./pages/AirliftPage").then((m) => ({ default: m.AirliftPage })));
+const LogCompletionPage = lazy(() => import("./pages/LogCompletionPage").then((m) => ({ default: m.LogCompletionPage })));
+const InputReportPage = lazy(() => import("./pages/InputReportPage").then((m) => ({ default: m.InputReportPage })));
+const CompletionReportPage = lazy(() => import("./pages/CompletionReportPage").then((m) => ({ default: m.CompletionReportPage })));
+const FinalReportPage = lazy(() => import("./pages/FinalReportPage").then((m) => ({ default: m.FinalReportPage })));
+const SummaryPage = lazy(() => import("./pages/SummaryPage").then((m) => ({ default: m.SummaryPage })));
+const ImportPage = lazy(() => import("./pages/ImportPage").then((m) => ({ default: m.ImportPage })));
+const WellcadImportPage = lazy(() => import("./pages/WellcadImportPage").then((m) => ({ default: m.WellcadImportPage })));
+const WellPassportPage = lazy(() => import("./pages/WellPassportPage").then((m) => ({ default: m.WellPassportPage })));
 
 /*
  * A data router, created with createBrowserRouter rather than the
@@ -41,7 +53,7 @@ import { WellPassportPage } from "./pages/WellPassportPage";
  */
 const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route path="/" element={<AppLayout />}>
+    <Route path="/" element={<AppLayout />} errorElement={<RouteErrorPage />}>
       {/* Open on the across-projects Overview; Import remains available from the menu. */}
       <Route index element={<Navigate to="/summary" replace />} />
 
@@ -99,6 +111,8 @@ const router = createBrowserRouter(
 
       {/* The sidebar used to link to the misspelled path. */}
       <Route path="calliper" element={<Navigate to="/caliper" replace />} />
+
+      <Route path="*" element={<NotFoundPage />} />
     </Route>,
   ),
 );

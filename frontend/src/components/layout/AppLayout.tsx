@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
+import { PageLoading } from "./RouteFallbacks";
 import { useLayoutStore } from "../../store/useLayoutStore";
 
 export function AppLayout() {
@@ -15,7 +17,9 @@ export function AppLayout() {
           ${sidebarCollapsed ? "ml-[72px]" : "ml-[260px]"}
         `}
       >
-        <Outlet />
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );
