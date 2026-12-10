@@ -1,7 +1,8 @@
 # Frontend move map
 
-Generated from the move script. All paths are relative to `frontend/src/`. These files stay put: `main.tsx`, `index.css`, `version.ts`, `vite-env.d.ts`, `assets/BE-logo_color_black.svg`.
+This map is what the move script applied (`refactor(frontend): move …` commits). Paths are relative to `frontend/src/`; `../scripts/` means `frontend/scripts/`. These files stay where they are: `main.tsx`, `index.css`, `version.ts`, `vite-env.d.ts`, `assets/BE-logo_color_black.svg`.
 
+Every tracked file under `src/` appears exactly once. The script checked this before moving anything.
 
 ## shared
 
@@ -417,3 +418,9 @@ Generated from the move script. All paths are relative to `frontend/src/`. These
 | `utils/masterfile/readWorkbook.ts` | `features/masterfile-import/utils/readWorkbook.ts` |
 | `utils/masterfile/resolveMasterfile.ts` | `features/masterfile-import/utils/resolveMasterfile.ts` |
 | `utils/masterfile/sheetGrid.ts` | `features/masterfile-import/utils/sheetGrid.ts` |
+
+## shared-types
+
+| Old | New |
+|---|---|
+| `features/general-info/types.ts` | `shared/types/generalInfo.types.ts` |

@@ -2,9 +2,9 @@
 
 ## Progress
 - [x] Phase 0: baseline, characterization tests, screenshots (`00-baseline.md`)
-- [ ] a1: path aliases + `shared/` moves
-- [ ] a2: `app/` moves
-- [ ] a3: one commit per feature into `features/`
+- [x] a1: path aliases + `shared/` moves
+- [x] a2: `app/` moves
+- [x] a3: one commit per feature into `features/`
 - [ ] a4: backend feature folders
 - [ ] b: split oversized files (frontend + backend)
 - [ ] c: dead and over-wrapped code
