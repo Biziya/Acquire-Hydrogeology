@@ -1,0 +1,18 @@
+{
+  "request": "GET /api/Project/GetProjectByHoleId/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "projectId": "PRJ-1",
+    "drillHoles": []
+  },
+  "calls": [
+    {
+      "repository": "Project",
+      "method": "GetProjectByHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

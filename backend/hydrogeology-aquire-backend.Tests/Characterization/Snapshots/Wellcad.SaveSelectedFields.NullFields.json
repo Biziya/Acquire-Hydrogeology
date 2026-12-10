@@ -1,0 +1,17 @@
+{
+  "request": "POST /api/WellcadImport/SaveSelectedFields",
+  "status": 400,
+  "contentType": "application/problem+json; charset=utf-8",
+  "body": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "One or more validation errors occurred.",
+    "status": 400,
+    "errors": {
+      "Fields": [
+        "The Fields field is required."
+      ]
+    },
+    "traceId": "<traceId>"
+  },
+  "calls": []
+}

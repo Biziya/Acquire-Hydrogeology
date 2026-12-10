@@ -1,0 +1,7 @@
+{
+  "request": "POST /api/WellcadImport/SaveSelectedFields",
+  "status": 400,
+  "contentType": "text/plain; charset=utf-8",
+  "body": "DrillHoleId and SourceWellId are required.",
+  "calls": []
+}

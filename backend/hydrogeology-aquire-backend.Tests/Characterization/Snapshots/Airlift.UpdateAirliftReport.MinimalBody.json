@@ -1,0 +1,158 @@
+{
+  "request": "PUT /api/Airlift/UpdateAirliftReport",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "AL-001",
+    "drillHoleId": "DH-001",
+    "header": {
+      "airliftTypeId": "DOUBLE",
+      "date": "2024-04-05",
+      "wellId": "W-1",
+      "stickUpM": 0.6,
+      "staticLevelBeforeM": 12.3,
+      "staticLevelAfterM": 12.1,
+      "screenTopM": 80,
+      "screenBottomM": 110,
+      "theoreticalDepthM": 121,
+      "holeDepthBeforeM": 119.5,
+      "holeDepthAfterM": null,
+      "casing": {
+        "role": "casing",
+        "type": "PVC",
+        "insideDiameterMm": 141.2
+      },
+      "screen": {
+        "role": "screen",
+        "type": "PVC slotted",
+        "insideDiameterMm": null
+      },
+      "airColumn": {
+        "kind": "air",
+        "isUsed": true,
+        "type": "steel",
+        "diameterMm": 25,
+        "depthM": 60
+      },
+      "waterColumn": {
+        "kind": "water",
+        "isUsed": false,
+        "type": "",
+        "diameterMm": null,
+        "depthM": null
+      },
+      "compressorType": "XAS 186"
+    },
+    "steps": [
+      {
+        "id": "AS-1",
+        "airliftReportId": "AL-001",
+        "sequence": 1,
+        "kind": "start",
+        "label": "Start 1",
+        "fromTime": "08:00",
+        "pressureBar": 7.5,
+        "timeMinutes": 30,
+        "flowRateM3h": 12.5,
+        "airFlowRateM3h": 300,
+        "ph": 7.2,
+        "ecMsCm": 0.85,
+        "temperatureC": 9.5,
+        "waterQuality": "turbid",
+        "sampleNumber": "S-1",
+        "observation": "sand"
+      },
+      {
+        "id": "AS-2",
+        "airliftReportId": "AL-001",
+        "sequence": 2,
+        "kind": "stop",
+        "label": "Stop 1",
+        "fromTime": "08:30",
+        "pressureBar": null,
+        "timeMinutes": null,
+        "flowRateM3h": null,
+        "airFlowRateM3h": null,
+        "ph": null,
+        "ecMsCm": null,
+        "temperatureC": null,
+        "waterQuality": "",
+        "sampleNumber": "",
+        "observation": ""
+      }
+    ],
+    "reception": {
+      "finalDepthM": 120,
+      "receptionFlowRateM3h": 15,
+      "waterQuality": "clear",
+      "sprAfterDevelopment": "0.2",
+      "supervisorId": 12,
+      "supervisor": "Sara Lee",
+      "compressorOperator": "Op One",
+      "hydrogeologist": "Bat Erdene",
+      "hydrogeologistId": 11
+    }
+  },
+  "calls": [
+    {
+      "repository": "Airlift",
+      "method": "SaveAirliftReportAsync",
+      "args": [
+        {
+          "id": "AL-009",
+          "drillHoleId": "DH-001",
+          "header": {
+            "airliftTypeId": "DOUBLE",
+            "date": "",
+            "wellId": "",
+            "stickUpM": null,
+            "staticLevelBeforeM": null,
+            "staticLevelAfterM": null,
+            "screenTopM": null,
+            "screenBottomM": null,
+            "theoreticalDepthM": null,
+            "holeDepthBeforeM": null,
+            "holeDepthAfterM": null,
+            "casing": {
+              "role": "casing",
+              "type": "",
+              "insideDiameterMm": null
+            },
+            "screen": {
+              "role": "screen",
+              "type": "",
+              "insideDiameterMm": null
+            },
+            "airColumn": {
+              "kind": "air",
+              "isUsed": false,
+              "type": "",
+              "diameterMm": null,
+              "depthM": null
+            },
+            "waterColumn": {
+              "kind": "water",
+              "isUsed": false,
+              "type": "",
+              "diameterMm": null,
+              "depthM": null
+            },
+            "compressorType": ""
+          },
+          "steps": [],
+          "reception": {
+            "finalDepthM": null,
+            "receptionFlowRateM3h": null,
+            "waterQuality": "",
+            "sprAfterDevelopment": "",
+            "supervisorId": null,
+            "supervisor": "",
+            "compressorOperator": "",
+            "hydrogeologist": "",
+            "hydrogeologistId": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -79,7 +79,7 @@ public sealed class TestAuthHandler(
     ILoggerFactory logger,
     UrlEncoder encoder) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
-    public const string Scheme = "Test";
+    public new const string Scheme = "Test";
 
     /// <summary>What Windows authentication reports as the identity's type.</summary>
     private const string WindowsAuthType = "Negotiate";

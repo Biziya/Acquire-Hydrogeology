@@ -1,0 +1,79 @@
+{
+  "request": "GET /api/ReferenceTable/GetRows/core-sizes",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "Id": "R1",
+      "Name": "Name 1",
+      "HoleMm": 1.25,
+      "LitresPerMetre": 1.25,
+      "SortOrder": 10
+    },
+    {
+      "Id": "R2",
+      "Name": "Name 2",
+      "HoleMm": null,
+      "LitresPerMetre": null,
+      "SortOrder": null
+    }
+  ],
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "GetRowsAsync",
+      "args": [
+        {
+          "key": "core-sizes",
+          "title": "Core and casing sizes",
+          "group": "Drilling",
+          "table": "HG_REF_CoreSize",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Size",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 50,
+              "options": null
+            },
+            {
+              "name": "HoleMm",
+              "label": "Hole mm",
+              "kind": "Number",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "LitresPerMetre",
+              "label": "L/m",
+              "kind": "Number",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "SortOrder",
+              "label": "Order",
+              "kind": "Integer",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            }
+          ],
+          "orderBy": "Id",
+          "allowDelete": true,
+          "readOnlyReason": "Some columns of this table are missing from the database. Run 06_ReferenceTableEditing.sql to enable them."
+        }
+      ]
+    }
+  ]
+}

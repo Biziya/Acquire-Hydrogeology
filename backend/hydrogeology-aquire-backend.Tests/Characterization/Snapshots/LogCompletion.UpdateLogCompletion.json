@@ -1,0 +1,105 @@
+{
+  "request": "PUT /api/LogCompletion/UpdateLogCompletion",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "LC-001",
+    "drillHoleId": "DH-001",
+    "startDateTime": "2024-03-04T05:06:07",
+    "endDateTime": null,
+    "rods": [
+      {
+        "id": "LCR-1",
+        "logCompletionId": "LC-001",
+        "sequence": 1,
+        "length": 3.05
+      },
+      {
+        "id": "LCR-2",
+        "logCompletionId": "LC-001",
+        "sequence": 2,
+        "length": 6.1
+      }
+    ],
+    "entries": [
+      {
+        "id": "LCE-1",
+        "logCompletionId": "LC-001",
+        "sequence": 1,
+        "fromDateTime": "2024-03-04T05:06:07",
+        "depthBottom": 120,
+        "depthTop": 75,
+        "phaseId": "PHASE_GRAVEL",
+        "bags": 40,
+        "weightKg": 1000,
+        "comment": "gravel pack"
+      },
+      {
+        "id": "LCE-2",
+        "logCompletionId": "LC-001",
+        "sequence": 2,
+        "fromDateTime": "2024-05-06T07:08:09",
+        "depthBottom": null,
+        "depthTop": null,
+        "phaseId": null,
+        "bags": null,
+        "weightKg": null,
+        "comment": ""
+      }
+    ]
+  },
+  "calls": [
+    {
+      "repository": "LogCompletion",
+      "method": "SaveLogCompletionAsync",
+      "args": [
+        {
+          "id": "LC-001",
+          "drillHoleId": "DH-001",
+          "startDateTime": "2024-03-04T05:06:07",
+          "endDateTime": null,
+          "rods": [
+            {
+              "id": "LCR-1",
+              "logCompletionId": "LC-001",
+              "sequence": 1,
+              "length": 3.05
+            },
+            {
+              "id": "LCR-2",
+              "logCompletionId": "LC-001",
+              "sequence": 2,
+              "length": 6.1
+            }
+          ],
+          "entries": [
+            {
+              "id": "LCE-1",
+              "logCompletionId": "LC-001",
+              "sequence": 1,
+              "fromDateTime": "2024-03-04T05:06:07",
+              "depthBottom": 120,
+              "depthTop": 75,
+              "phaseId": "PHASE_GRAVEL",
+              "bags": 40,
+              "weightKg": 1000,
+              "comment": "gravel pack"
+            },
+            {
+              "id": "LCE-2",
+              "logCompletionId": "LC-001",
+              "sequence": 2,
+              "fromDateTime": "2024-05-06T07:08:09",
+              "depthBottom": null,
+              "depthTop": null,
+              "phaseId": null,
+              "bags": null,
+              "weightKg": null,
+              "comment": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

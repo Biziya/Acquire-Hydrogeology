@@ -1,0 +1,73 @@
+{
+  "request": "PUT /api/ReferenceTable/SaveRow/settings",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "Id": "S-1",
+    "Name": "Pi",
+    "NumericValue": 3.14
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "SaveRowAsync",
+      "args": [
+        {
+          "key": "settings",
+          "title": "Constants",
+          "group": "Operations",
+          "table": "HG_REF_Setting",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 200,
+              "options": null
+            },
+            {
+              "name": "NumericValue",
+              "label": "Value",
+              "kind": "Number",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "TextValue",
+              "label": "Text",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 400,
+              "options": null
+            },
+            {
+              "name": "Description",
+              "label": "What it is for",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 500,
+              "options": null
+            }
+          ],
+          "orderBy": "Name",
+          "allowDelete": false,
+          "readOnlyReason": "These are read by name from the calculations, so rows can be edited but not added or removed."
+        },
+        "S-1",
+        {
+          "Name": "Pi",
+          "NumericValue": 3.14
+        }
+      ]
+    }
+  ]
+}

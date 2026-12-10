@@ -1,0 +1,15 @@
+{
+  "request": "GET /api/DrillHole/GetDrillHolesByProject/NOPE",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [],
+  "calls": [
+    {
+      "repository": "DrillHole",
+      "method": "GetDrillHolesByProjectAsync",
+      "args": [
+        "NOPE"
+      ]
+    }
+  ]
+}

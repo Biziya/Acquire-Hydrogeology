@@ -1,0 +1,93 @@
+{
+  "request": "GET /api/ReferenceTable/GetRows/drilling-diameters",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "Id": "R1",
+      "Diameter": "Diameter 1",
+      "DiameterMm": 1.25,
+      "LitresPerMetre": 1.25,
+      "Usage": "drilling",
+      "SortOrder": 10
+    },
+    {
+      "Id": "R2",
+      "Diameter": "Diameter 2",
+      "DiameterMm": null,
+      "LitresPerMetre": null,
+      "Usage": null,
+      "SortOrder": null
+    }
+  ],
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "GetRowsAsync",
+      "args": [
+        {
+          "key": "drilling-diameters",
+          "title": "Drilling and reaming diameters",
+          "group": "Drilling",
+          "table": "HG_DrillingDiameter",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Diameter",
+              "label": "Label",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 50,
+              "options": null
+            },
+            {
+              "name": "DiameterMm",
+              "label": "mm",
+              "kind": "Number",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "LitresPerMetre",
+              "label": "L/m",
+              "kind": "Number",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "Usage",
+              "label": "Used for",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 50,
+              "options": [
+                "drilling",
+                "reaming",
+                "both"
+              ]
+            },
+            {
+              "name": "SortOrder",
+              "label": "Order",
+              "kind": "Integer",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            }
+          ],
+          "orderBy": "SortOrder, Diameter",
+          "allowDelete": false,
+          "readOnlyReason": null
+        }
+      ]
+    }
+  ]
+}

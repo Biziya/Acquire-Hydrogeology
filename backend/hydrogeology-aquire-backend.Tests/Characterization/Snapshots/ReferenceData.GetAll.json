@@ -1,0 +1,171 @@
+{
+  "request": "GET /api/ReferenceData/GetAll",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "clients": [
+      {
+        "id": "CL-1",
+        "name": "Client One"
+      }
+    ],
+    "subContractors": [
+      {
+        "id": "SC-1",
+        "name": "Drillers Ltd"
+      }
+    ],
+    "suppliers": [
+      {
+        "id": "SUP-1",
+        "name": "Stuewa"
+      }
+    ],
+    "employees": [
+      {
+        "id": "11",
+        "firstName": "Bat",
+        "lastName": "Erdene",
+        "phone": "99112233",
+        "email": "bat@example.test",
+        "departmentId": "3",
+        "position": "Hydrogeologist"
+      },
+      {
+        "id": "12",
+        "firstName": "Sara",
+        "lastName": "Lee",
+        "phone": null,
+        "email": null,
+        "departmentId": null,
+        "position": null
+      }
+    ],
+    "departments": [
+      {
+        "id": "3",
+        "name": "Hydro"
+      }
+    ],
+    "rigs": [
+      {
+        "id": "RIG-1",
+        "name": "Rig One"
+      }
+    ],
+    "screenMaterials": [
+      {
+        "id": "SM-1",
+        "name": "PVC"
+      }
+    ],
+    "screenSlots": [
+      {
+        "id": "SS-1",
+        "name": "0.75"
+      }
+    ],
+    "gravelSizes": [
+      {
+        "id": "GS-1",
+        "name": "2-4"
+      }
+    ],
+    "clayPlugTypes": [
+      {
+        "id": "CP-1",
+        "name": "Bentonite"
+      }
+    ],
+    "threadTypes": [
+      {
+        "id": "TT-1",
+        "name": "Trapezoid"
+      }
+    ],
+    "drillingDiameters": [
+      {
+        "id": "D-311",
+        "diameter": "12 1/4",
+        "diameterMm": 311.15,
+        "litresPerMetre": 76.04,
+        "usage": "both"
+      }
+    ],
+    "diameters": [
+      {
+        "id": "DM-1",
+        "label": "DN150",
+        "value": "150",
+        "unit": "mm",
+        "type": "casing"
+      }
+    ],
+    "casingEquipments": [
+      {
+        "id": "CE-1",
+        "nameEn": "Upper casing",
+        "nameMn": "Дээд",
+        "caseType": "UpperCasing",
+        "category": "Casing"
+      },
+      {
+        "id": "CE-2",
+        "nameEn": "Head cap",
+        "nameMn": "Толгой",
+        "caseType": "HeadCap",
+        "category": "HeadCap"
+      }
+    ],
+    "coordinateSystems": [
+      {
+        "id": "CS-1",
+        "name": "UTM48N",
+        "coordinateX": "E",
+        "coordinateY": "N",
+        "coordinateZ": null
+      }
+    ],
+    "holeTypes": [
+      {
+        "id": "HT-1",
+        "name": "Production",
+        "purpose": null
+      }
+    ],
+    "completionPhases": [
+      {
+        "id": "PHASE_CLAY",
+        "name": "Clay",
+        "category": "Filling",
+        "kgPerBag": 25,
+        "sortOrder": 1
+      }
+    ],
+    "tubingSizes": [
+      {
+        "id": "TS-1",
+        "nominalDn": 150,
+        "insideMm": 141.2,
+        "outsideMm": null,
+        "sortOrder": 1
+      }
+    ],
+    "casingLengths": [
+      {
+        "id": "CLN-1",
+        "supplier": "KNK",
+        "lengthM": 5.73,
+        "kind": "casing",
+        "sortOrder": null
+      }
+    ]
+  },
+  "calls": [
+    {
+      "repository": "ReferenceData",
+      "method": "GetReferenceDataAsync",
+      "args": []
+    }
+  ]
+}

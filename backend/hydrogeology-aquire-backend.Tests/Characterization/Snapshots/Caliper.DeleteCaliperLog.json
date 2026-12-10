@@ -1,0 +1,15 @@
+{
+  "request": "DELETE /api/Caliper/DeleteCaliperLog/DH-001",
+  "status": 204,
+  "contentType": null,
+  "body": null,
+  "calls": [
+    {
+      "repository": "Caliper",
+      "method": "DeleteCaliperLogByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

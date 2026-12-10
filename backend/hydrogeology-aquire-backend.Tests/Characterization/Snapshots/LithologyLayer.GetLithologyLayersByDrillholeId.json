@@ -1,0 +1,32 @@
+{
+  "request": "GET /api/LithologyLayer/GetLithologyLayersByDrillholeId/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "id": "LL-1",
+      "drillHoleId": "DH-001",
+      "fromDepth": 0,
+      "toDepth": 12.5,
+      "lithologyType": "Sand",
+      "description": "Fine sand"
+    },
+    {
+      "id": "LL-2",
+      "drillHoleId": "DH-001",
+      "fromDepth": 12.5,
+      "toDepth": 40,
+      "lithologyType": "Clay",
+      "description": null
+    }
+  ],
+  "calls": [
+    {
+      "repository": "LithologyLayer",
+      "method": "GetLithologyLayersByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

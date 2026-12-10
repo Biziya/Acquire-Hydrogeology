@@ -1,0 +1,41 @@
+{
+  "request": "DELETE /api/ReferenceTable/DeleteRow/screen-slots/R1",
+  "status": 204,
+  "contentType": null,
+  "body": null,
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "DeleteRowAsync",
+      "args": [
+        {
+          "key": "screen-slots",
+          "title": "Screen slots",
+          "group": "Tubing",
+          "table": "HG_REF_ScreenSlot",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 200,
+              "options": null
+            }
+          ],
+          "orderBy": "Name",
+          "allowDelete": true,
+          "readOnlyReason": null
+        },
+        "R1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "request": "GET /api/GeneralInfo/GetGeneralInfo/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "GI-001",
+    "projectId": "PRJ-1",
+    "drillHoleId": "DH-001",
+    "clientId": "CL-1",
+    "subContractorId": "SC-1",
+    "hydrogeologistId": "11",
+    "supervisorId": "12",
+    "rigId": "RIG-1",
+    "finalDepthInstruction": 150.25,
+    "diameterId": "D-311",
+    "isCoring": true,
+    "isReaming": false,
+    "topCoringDepth": 10.5,
+    "bottomCoringDepth": 20.75,
+    "reamingDepthInstruction": null,
+    "reamingDiameterId": null,
+    "nominalDiameterUpperCasing": 200,
+    "isCrossoverReducer": true,
+    "nominalDiameterLowerCasing": 150,
+    "numberOfCentraliser": 4,
+    "threadType": "TT-1",
+    "screenMaterialId": "SM-1",
+    "screenSlot": 0.75,
+    "clayPlugType": "CP-1",
+    "gravelSizeId": "GS-1",
+    "upperCasingSupplierId": "SUP-1",
+    "crossoverSupplierId": "SUP-2",
+    "lowerCasingSupplierId": "SUP-3",
+    "centraliserSupplierId": "SUP-4",
+    "screenSupplierId": "SUP-5",
+    "bottomCapSupplierId": "SUP-6",
+    "headCapSupplierId": "SUP-7",
+    "claySupplierId": "SUP-8",
+    "gravelSupplierId": "SUP-9",
+    "cemenetSupplierId": "SUP-10",
+    "gelCementSupplierId": null,
+    "drillHole": null
+  },
+  "calls": [
+    {
+      "repository": "GeneralInfo",
+      "method": "GetGeneralInfoAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

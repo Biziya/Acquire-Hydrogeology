@@ -1,0 +1,125 @@
+{
+  "request": "PUT /api/InputReport/UpdateInputReport",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "IR-001",
+    "drillHoleId": "DH-001",
+    "cementPlugTopM": 1.5,
+    "clayPlugTopM": 70,
+    "gravelTopM": 75,
+    "topScreenRealisedM": 80.2,
+    "bottomScreenRealisedM": 110.1,
+    "drillingStartDateTime": "2024-03-04T05:06:07",
+    "drillingEndDateTime": "2024-05-06T07:08:09",
+    "finalDepthM": 121.4,
+    "cementPlugDensity": 1.8,
+    "gelCementDensity": null,
+    "headCementDensity": 1.9,
+    "circulationVolumeM3": 22.5,
+    "waterQualityAfterCirculation": "clear",
+    "refusalOrPenaltyCriteria": true,
+    "penaltyLateDailyReport": false,
+    "refusalPoorSetting": true,
+    "supplyOfCementTon": 2.5,
+    "acceptanceDate": "2024-06-07T00:00:00",
+    "deviationScreenM": 0.3,
+    "loggingPhase4Date": null,
+    "loggingPhase4Spr": 12.5,
+    "loggingPhase4Dll3": 33,
+    "developments": [
+      {
+        "id": "IRD-1",
+        "inputReportId": "IR-001",
+        "sequence": 1,
+        "date": "2024-04-05T00:00:00",
+        "startTime": "08:00:00",
+        "endTime": "10:30:15",
+        "developmentType": "airlift",
+        "pressureBar": 7,
+        "columnDepthM": 60,
+        "flowRateM3h": 12,
+        "waterQuality": "turbid",
+        "ecMsCm": 0.9,
+        "ph": 7.1,
+        "temperatureC": 9,
+        "decenterM": null
+      }
+    ],
+    "additionalWork": [
+      {
+        "id": "IRW-1",
+        "inputReportId": "IR-001",
+        "sequence": 1,
+        "task": "Pump test",
+        "date": "2024-04-06T00:00:00",
+        "startDateTime": "2024-03-04T05:06:07",
+        "endDateTime": null
+      }
+    ]
+  },
+  "calls": [
+    {
+      "repository": "InputReport",
+      "method": "SaveInputReportAsync",
+      "args": [
+        {
+          "id": "IR-001",
+          "drillHoleId": "DH-001",
+          "cementPlugTopM": 1.5,
+          "clayPlugTopM": 70,
+          "gravelTopM": 75,
+          "topScreenRealisedM": 80.2,
+          "bottomScreenRealisedM": 110.1,
+          "drillingStartDateTime": "2024-03-04T05:06:07",
+          "drillingEndDateTime": "2024-05-06T07:08:09",
+          "finalDepthM": 121.4,
+          "cementPlugDensity": 1.8,
+          "gelCementDensity": null,
+          "headCementDensity": 1.9,
+          "circulationVolumeM3": 22.5,
+          "waterQualityAfterCirculation": "clear",
+          "refusalOrPenaltyCriteria": true,
+          "penaltyLateDailyReport": false,
+          "refusalPoorSetting": true,
+          "supplyOfCementTon": 2.5,
+          "acceptanceDate": "2024-06-07T00:00:00",
+          "deviationScreenM": 0.3,
+          "loggingPhase4Date": null,
+          "loggingPhase4Spr": 12.5,
+          "loggingPhase4Dll3": 33,
+          "developments": [
+            {
+              "id": "IRD-1",
+              "inputReportId": "IR-001",
+              "sequence": 1,
+              "date": "2024-04-05T00:00:00",
+              "startTime": "08:00:00",
+              "endTime": "10:30:15",
+              "developmentType": "airlift",
+              "pressureBar": 7,
+              "columnDepthM": 60,
+              "flowRateM3h": 12,
+              "waterQuality": "turbid",
+              "ecMsCm": 0.9,
+              "ph": 7.1,
+              "temperatureC": 9,
+              "decenterM": null
+            }
+          ],
+          "additionalWork": [
+            {
+              "id": "IRW-1",
+              "inputReportId": "IR-001",
+              "sequence": 1,
+              "task": "Pump test",
+              "date": "2024-04-06T00:00:00",
+              "startDateTime": "2024-03-04T05:06:07",
+              "endDateTime": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "request": "PUT /api/ReferenceTable/SaveRow/core-sizes",
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad Request",
+    "status": 400,
+    "detail": "Some columns of this table are missing from the database. Run 06_ReferenceTableEditing.sql to enable them.",
+    "traceId": "<traceId>"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    }
+  ]
+}

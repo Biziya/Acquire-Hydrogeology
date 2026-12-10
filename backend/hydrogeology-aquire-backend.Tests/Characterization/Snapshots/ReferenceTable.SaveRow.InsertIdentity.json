@@ -1,0 +1,97 @@
+{
+  "request": "PUT /api/ReferenceTable/SaveRow/employees",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "Id": 42,
+    "FirstName": "Ann",
+    "LastName": "Bold",
+    "Position": null,
+    "DepartmentId": null,
+    "Phone": "1",
+    "Email": "a@b.test"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "SaveRowAsync",
+      "args": [
+        {
+          "key": "employees",
+          "title": "Employees",
+          "group": "People",
+          "table": "HG_REF_Employee",
+          "keyColumn": "Id",
+          "identityKey": true,
+          "columns": [
+            {
+              "name": "FirstName",
+              "label": "First name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 100,
+              "options": null
+            },
+            {
+              "name": "LastName",
+              "label": "Last name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 100,
+              "options": null
+            },
+            {
+              "name": "Position",
+              "label": "Position",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 100,
+              "options": null
+            },
+            {
+              "name": "DepartmentId",
+              "label": "Department id",
+              "kind": "Integer",
+              "required": false,
+              "maxLength": null,
+              "options": null
+            },
+            {
+              "name": "Phone",
+              "label": "Phone",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 50,
+              "options": null
+            },
+            {
+              "name": "Email",
+              "label": "Email",
+              "kind": "Text",
+              "required": false,
+              "maxLength": 256,
+              "options": null
+            }
+          ],
+          "orderBy": "LastName, FirstName",
+          "allowDelete": false,
+          "readOnlyReason": null
+        },
+        null,
+        {
+          "FirstName": "Ann",
+          "LastName": "Bold",
+          "Position": null,
+          "DepartmentId": null,
+          "Phone": "1",
+          "Email": "a@b.test"
+        }
+      ]
+    }
+  ]
+}

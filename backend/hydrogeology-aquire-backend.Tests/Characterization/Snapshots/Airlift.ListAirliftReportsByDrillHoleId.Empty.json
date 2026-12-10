@@ -1,0 +1,15 @@
+{
+  "request": "GET /api/Airlift/ListAirliftReportsByDrillHoleId/DH-404",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [],
+  "calls": [
+    {
+      "repository": "Airlift",
+      "method": "ListAirliftReportsByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    }
+  ]
+}

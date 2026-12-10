@@ -1,0 +1,109 @@
+{
+  "request": "PUT /api/TubingInstruction/UpdateTubingInstruction",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "TI-DH-001",
+    "drillHoleId": "DH-001",
+    "description": "Standard string",
+    "diameterDn": 150,
+    "diameterOd": 160,
+    "temperatureControl": 12.5,
+    "screenMaterial": "PVC",
+    "centralizerCount": 3,
+    "groundLevelDepth": 0,
+    "tubingTopDepth": 0.5,
+    "tubingBottomDepth": 120,
+    "screenTopDepth": 80,
+    "screenBottomDepth": 110,
+    "gravelTopDepth": 75,
+    "gravelBottomDepth": 120,
+    "totalDepth": 121,
+    "waterLevelDepth": null,
+    "createdDate": "2024-03-04T05:06:07",
+    "modifiedDate": "2024-05-06T07:08:09",
+    "drillHole": null,
+    "intervals": [
+      {
+        "id": "TV-1",
+        "drillHoleId": "DH-001",
+        "length": 5.7,
+        "diameter": 160,
+        "totalLength": 11.4,
+        "tubeTypeId": "CE-1",
+        "hasCentralizer": true,
+        "centralizerPosition": "middle",
+        "sequence": 1,
+        "drillHole": null
+      },
+      {
+        "id": "TV-2",
+        "drillHoleId": "DH-001",
+        "length": 5.7,
+        "diameter": 160,
+        "totalLength": 11.4,
+        "tubeTypeId": "CE-1",
+        "hasCentralizer": false,
+        "centralizerPosition": null,
+        "sequence": 2,
+        "drillHole": null
+      }
+    ]
+  },
+  "calls": [
+    {
+      "repository": "TubingInstruction",
+      "method": "SaveTubingInstructionAsync",
+      "args": [
+        {
+          "id": "TI-DH-001",
+          "drillHoleId": "DH-001",
+          "description": "Standard string",
+          "diameterDn": 150,
+          "diameterOd": 160,
+          "temperatureControl": 12.5,
+          "screenMaterial": "PVC",
+          "centralizerCount": 3,
+          "groundLevelDepth": 0,
+          "tubingTopDepth": 0.5,
+          "tubingBottomDepth": 120,
+          "screenTopDepth": 80,
+          "screenBottomDepth": 110,
+          "gravelTopDepth": 75,
+          "gravelBottomDepth": 120,
+          "totalDepth": 121,
+          "waterLevelDepth": null,
+          "createdDate": "2024-03-04T05:06:07",
+          "modifiedDate": "2024-05-06T07:08:09",
+          "drillHole": null,
+          "intervals": [
+            {
+              "id": "TV-1",
+              "drillHoleId": "DH-001",
+              "length": 5.7,
+              "diameter": 160,
+              "totalLength": 11.4,
+              "tubeTypeId": "CE-1",
+              "hasCentralizer": true,
+              "centralizerPosition": "middle",
+              "sequence": 1,
+              "drillHole": null
+            },
+            {
+              "id": "TV-2",
+              "drillHoleId": "DH-001",
+              "length": 5.7,
+              "diameter": 160,
+              "totalLength": 11.4,
+              "tubeTypeId": "CE-1",
+              "hasCentralizer": false,
+              "centralizerPosition": null,
+              "sequence": 2,
+              "drillHole": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

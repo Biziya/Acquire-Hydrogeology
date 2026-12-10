@@ -1,0 +1,16 @@
+{
+  "request": "DELETE /api/Airlift/DeleteAirliftReport/DH-001/AL-001",
+  "status": 204,
+  "contentType": null,
+  "body": null,
+  "calls": [
+    {
+      "repository": "Airlift",
+      "method": "DeleteAirliftReportAsync",
+      "args": [
+        "AL-001",
+        "DH-001"
+      ]
+    }
+  ]
+}

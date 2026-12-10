@@ -1,0 +1,46 @@
+{
+  "request": "DELETE /api/ReferenceTable/DeleteRow/screen-slots/R9",
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Not Found",
+    "status": 404,
+    "traceId": "<traceId>"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "DeleteRowAsync",
+      "args": [
+        {
+          "key": "screen-slots",
+          "title": "Screen slots",
+          "group": "Tubing",
+          "table": "HG_REF_ScreenSlot",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 200,
+              "options": null
+            }
+          ],
+          "orderBy": "Name",
+          "allowDelete": true,
+          "readOnlyReason": null
+        },
+        "R9"
+      ]
+    }
+  ]
+}

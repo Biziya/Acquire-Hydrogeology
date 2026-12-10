@@ -1,0 +1,30 @@
+{
+  "request": "GET /api/Airlift/ListAirliftReportsByDrillHoleId/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "id": "AL-001",
+      "drillHoleId": "DH-001",
+      "headerDate": "2024-04-05",
+      "createdDate": "2024-03-04T05:06:07",
+      "modifiedDate": "2024-05-06T07:08:09"
+    },
+    {
+      "id": "AL-000",
+      "drillHoleId": "DH-001",
+      "headerDate": "2024-01-01",
+      "createdDate": "2024-03-04T05:06:07",
+      "modifiedDate": null
+    }
+  ],
+  "calls": [
+    {
+      "repository": "Airlift",
+      "method": "ListAirliftReportsByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

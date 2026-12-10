@@ -1,0 +1,99 @@
+{
+  "request": "PUT /api/CompletionInstruction/UpdateCompletionInstruction",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "CI-001",
+    "drillHoleId": "DH-001",
+    "groundLevelDepth": 0.25,
+    "tubingBottomDepth": 120,
+    "createdDate": "2024-03-04T05:06:07",
+    "modifiedDate": null,
+    "fillingMaterials": [
+      {
+        "id": "FM-1",
+        "completionInstructionId": "CI-001",
+        "materialType": "gravel",
+        "fromDepth": 75,
+        "toDepth": 120,
+        "nameMn": "Хайрга",
+        "nameEn": "Gravel"
+      },
+      {
+        "id": "FM-2",
+        "completionInstructionId": "CI-001",
+        "materialType": "clay",
+        "fromDepth": null,
+        "toDepth": 75,
+        "nameMn": "Шавар",
+        "nameEn": "Clay"
+      }
+    ],
+    "tubingIntervals": [
+      {
+        "id": "TV-1",
+        "drillHoleId": "DH-001",
+        "length": 5.7,
+        "diameter": 160,
+        "totalLength": 11.4,
+        "tubeTypeId": "CE-1",
+        "hasCentralizer": true,
+        "centralizerPosition": "middle",
+        "sequence": 1,
+        "drillHole": null
+      }
+    ],
+    "drillHole": null
+  },
+  "calls": [
+    {
+      "repository": "CompletionInstruction",
+      "method": "SaveCompletionInstructionAsync",
+      "args": [
+        {
+          "id": "CI-001",
+          "drillHoleId": "DH-001",
+          "groundLevelDepth": 0.25,
+          "tubingBottomDepth": 120,
+          "createdDate": "2024-03-04T05:06:07",
+          "modifiedDate": null,
+          "fillingMaterials": [
+            {
+              "id": "FM-1",
+              "completionInstructionId": "CI-001",
+              "materialType": "gravel",
+              "fromDepth": 75,
+              "toDepth": 120,
+              "nameMn": "Хайрга",
+              "nameEn": "Gravel"
+            },
+            {
+              "id": "FM-2",
+              "completionInstructionId": "CI-001",
+              "materialType": "clay",
+              "fromDepth": null,
+              "toDepth": 75,
+              "nameMn": "Шавар",
+              "nameEn": "Clay"
+            }
+          ],
+          "tubingIntervals": [
+            {
+              "id": "TV-1",
+              "drillHoleId": "DH-001",
+              "length": 5.7,
+              "diameter": 160,
+              "totalLength": 11.4,
+              "tubeTypeId": "CE-1",
+              "hasCentralizer": true,
+              "centralizerPosition": "middle",
+              "sequence": 1,
+              "drillHole": null
+            }
+          ],
+          "drillHole": null
+        }
+      ]
+    }
+  ]
+}

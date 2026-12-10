@@ -1,0 +1,7 @@
+{
+  "request": "GET /api/Summary/GetRows?holeIds=DH-001&holeIds=DH-001",
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "body": "Supply 1-20 distinct nonempty holeIds.",
+  "calls": []
+}

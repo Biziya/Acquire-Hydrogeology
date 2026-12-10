@@ -1,0 +1,50 @@
+{
+  "request": "GET /api/DrillHole/GetDrillHolesByProject/PRJ-1",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "holeId": "DH-001",
+      "projectId": "PRJ-1",
+      "prospect": "North",
+      "tenement": null,
+      "maxDepth": 152.5,
+      "startDate": "2024-01-02",
+      "endDate": null,
+      "grid": "UTM48N",
+      "coordinateSet": "SURVEY",
+      "x": 612345.12,
+      "y": 4812345.67,
+      "z": 1012.3,
+      "holePurpose": "Water",
+      "subPurpose": null,
+      "holeStatus": "Completed"
+    },
+    {
+      "holeId": "DH-002",
+      "projectId": "PRJ-1",
+      "prospect": "North",
+      "tenement": null,
+      "maxDepth": 152.5,
+      "startDate": "2024-01-02",
+      "endDate": null,
+      "grid": "UTM48N",
+      "coordinateSet": "SURVEY",
+      "x": 612345.12,
+      "y": 4812345.67,
+      "z": 1012.3,
+      "holePurpose": "Water",
+      "subPurpose": null,
+      "holeStatus": "Completed"
+    }
+  ],
+  "calls": [
+    {
+      "repository": "DrillHole",
+      "method": "GetDrillHolesByProjectAsync",
+      "args": [
+        "PRJ-1"
+      ]
+    }
+  ]
+}

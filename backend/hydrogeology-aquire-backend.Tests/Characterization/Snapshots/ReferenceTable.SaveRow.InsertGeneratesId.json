@@ -1,0 +1,47 @@
+{
+  "request": "PUT /api/ReferenceTable/SaveRow/screen-slots",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "Id": "<guid>",
+    "Name": "1.0"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "SaveRowAsync",
+      "args": [
+        {
+          "key": "screen-slots",
+          "title": "Screen slots",
+          "group": "Tubing",
+          "table": "HG_REF_ScreenSlot",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 200,
+              "options": null
+            }
+          ],
+          "orderBy": "Name",
+          "allowDelete": true,
+          "readOnlyReason": null
+        },
+        "<guid>",
+        {
+          "Name": "1.0"
+        }
+      ]
+    }
+  ]
+}

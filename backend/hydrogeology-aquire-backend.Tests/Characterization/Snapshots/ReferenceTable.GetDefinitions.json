@@ -1,0 +1,803 @@
+{
+  "request": "GET /api/ReferenceTable/GetDefinitions",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "key": "drilling-diameters",
+      "title": "Drilling and reaming diameters",
+      "group": "Drilling",
+      "table": "HG_DrillingDiameter",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Diameter",
+          "label": "Label",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 50,
+          "options": null
+        },
+        {
+          "name": "DiameterMm",
+          "label": "mm",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "LitresPerMetre",
+          "label": "L/m",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "Usage",
+          "label": "Used for",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": [
+            "drilling",
+            "reaming",
+            "both"
+          ]
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, Diameter",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "core-sizes",
+      "title": "Core and casing sizes",
+      "group": "Drilling",
+      "table": "HG_REF_CoreSize",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Size",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 50,
+          "options": null
+        },
+        {
+          "name": "HoleMm",
+          "label": "Hole mm",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "LitresPerMetre",
+          "label": "L/m",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "Id",
+      "allowDelete": true,
+      "readOnlyReason": "Some columns of this table are missing from the database. Run 06_ReferenceTableEditing.sql to enable them."
+    },
+    {
+      "key": "drilling-phases",
+      "title": "Drilling phases",
+      "group": "Drilling",
+      "table": "HG_REF_DrillingPhase",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Phase",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "Category",
+          "label": "Class",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": [
+            "Productive",
+            "Support",
+            "Non-Productive"
+          ]
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, Name",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "tubing-sizes",
+      "title": "Tubing sizes",
+      "group": "Tubing",
+      "table": "HG_REF_TubingSize",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "NominalDn",
+          "label": "DN",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "InsideMm",
+          "label": "ID mm",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "OutsideMm",
+          "label": "OD mm",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, NominalDn",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "casing-lengths",
+      "title": "Casing joint lengths",
+      "group": "Tubing",
+      "table": "HG_REF_CasingLength",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Supplier",
+          "label": "Supplier",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "LengthM",
+          "label": "Length (m)",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "Kind",
+          "label": "Kind",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": [
+            "casing",
+            "screen",
+            "headCap",
+            "bottomCap",
+            "cap"
+          ]
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, Supplier, LengthM",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "screen-materials",
+      "title": "Screen materials",
+      "group": "Tubing",
+      "table": "HG_ScreenMaterial",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "screen-slots",
+      "title": "Screen slots",
+      "group": "Tubing",
+      "table": "HG_REF_ScreenSlot",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "thread-types",
+      "title": "Thread types",
+      "group": "Tubing",
+      "table": "HG_REF_ThreadType",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "casing-equipment",
+      "title": "Casing equipment",
+      "group": "Tubing",
+      "table": "HG_REF_CasingEquipment",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "NameEn",
+          "label": "English",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "NameMn",
+          "label": "Монгол",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "CaseType",
+          "label": "Case type",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "Category",
+          "label": "Category",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "CaseType, NameEn",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "filling-materials",
+      "title": "Filling material properties",
+      "group": "Materials",
+      "table": "HG_REF_FillingMaterialSpec",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "NameEn",
+          "label": "English",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "NameMn",
+          "label": "Монгол",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "LitresPerBag",
+          "label": "L/bag",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "KgPerBag",
+          "label": "kg/bag",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "LitresPerBucket",
+          "label": "L/bucket",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "KgPerCubicMetre",
+          "label": "kg/m³",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "PlacementMassKgPerL",
+          "label": "kg/L",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, NameEn",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "gravel-sizes",
+      "title": "Gravel sizes",
+      "group": "Materials",
+      "table": "HG_REF_GravelSize",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "clay-plug-types",
+      "title": "Clay plug types",
+      "group": "Materials",
+      "table": "HG_REF_ClayPlugType",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "suppliers",
+      "title": "Suppliers",
+      "group": "Materials",
+      "table": "HG_REF_Supplier",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "employees",
+      "title": "Employees",
+      "group": "People",
+      "table": "HG_REF_Employee",
+      "keyColumn": "Id",
+      "identityKey": true,
+      "columns": [
+        {
+          "name": "FirstName",
+          "label": "First name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "LastName",
+          "label": "Last name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "Position",
+          "label": "Position",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "DepartmentId",
+          "label": "Department id",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "Phone",
+          "label": "Phone",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": null
+        },
+        {
+          "name": "Email",
+          "label": "Email",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 256,
+          "options": null
+        }
+      ],
+      "orderBy": "LastName, FirstName",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "departments",
+      "title": "Departments",
+      "group": "People",
+      "table": "HG_REF_Department",
+      "keyColumn": "Id",
+      "identityKey": true,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": true,
+      "readOnlyReason": null
+    },
+    {
+      "key": "positions",
+      "title": "Positions",
+      "group": "People",
+      "table": "HG_REF_Position",
+      "keyColumn": "Id",
+      "identityKey": true,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "clients",
+      "title": "Clients",
+      "group": "People",
+      "table": "HG_REF_Client",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "completion-phases",
+      "title": "Completion phases",
+      "group": "Operations",
+      "table": "HG_CompletionPhase",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Phase",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 100,
+          "options": null
+        },
+        {
+          "name": "Category",
+          "label": "Category",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": [
+            "Filling",
+            "Curing",
+            "Operation",
+            "Geophysic",
+            "Standby"
+          ]
+        },
+        {
+          "name": "KgPerBag",
+          "label": "kg/bag",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "SortOrder",
+          "label": "Order",
+          "kind": "Integer",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        }
+      ],
+      "orderBy": "SortOrder, Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "hole-types",
+      "title": "Hole types",
+      "group": "Operations",
+      "table": "HG_REF_HoleType",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Type",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "Purpose",
+          "label": "Purpose",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 200,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "coordinate-systems",
+      "title": "Coordinate systems",
+      "group": "Operations",
+      "table": "HG_REF_CoordinateSystem",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "CoordinateX",
+          "label": "X",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": null
+        },
+        {
+          "name": "CoordinateY",
+          "label": "Y",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": null
+        },
+        {
+          "name": "CoordinateZ",
+          "label": "Z",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 50,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": null
+    },
+    {
+      "key": "settings",
+      "title": "Constants",
+      "group": "Operations",
+      "table": "HG_REF_Setting",
+      "keyColumn": "Id",
+      "identityKey": false,
+      "columns": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "kind": "Text",
+          "required": true,
+          "maxLength": 200,
+          "options": null
+        },
+        {
+          "name": "NumericValue",
+          "label": "Value",
+          "kind": "Number",
+          "required": false,
+          "maxLength": null,
+          "options": null
+        },
+        {
+          "name": "TextValue",
+          "label": "Text",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 400,
+          "options": null
+        },
+        {
+          "name": "Description",
+          "label": "What it is for",
+          "kind": "Text",
+          "required": false,
+          "maxLength": 500,
+          "options": null
+        }
+      ],
+      "orderBy": "Name",
+      "allowDelete": false,
+      "readOnlyReason": "These are read by name from the calculations, so rows can be edited but not added or removed."
+    }
+  ],
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    }
+  ]
+}

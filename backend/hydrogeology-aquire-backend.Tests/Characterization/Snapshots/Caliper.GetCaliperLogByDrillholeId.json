@@ -1,0 +1,51 @@
+{
+  "request": "GET /api/Caliper/GetCaliperLogByDrillholeId/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "CL-001",
+    "drillHoleId": "DH-001",
+    "fileName": "dh001.las",
+    "wellName": "DH-001",
+    "company": "Acme Logging",
+    "field": null,
+    "lasDate": "2024-02-03",
+    "caliperCurve": "CAL",
+    "nullValue": -999.25,
+    "bitDiameterMm": 311,
+    "finalDepthM": 120.5,
+    "casingVolumeL": 1234.5,
+    "importedDate": "2024-03-04T05:06:07",
+    "readings": [
+      {
+        "id": "CR-1",
+        "caliperLogId": "CL-001",
+        "depth": 1.0,
+        "caliper": 320.5,
+        "importedCaliper": 320.5,
+        "isFilled": false,
+        "isEdited": false,
+        "isSeed": true
+      },
+      {
+        "id": "CR-2",
+        "caliperLogId": "CL-001",
+        "depth": 1.1,
+        "caliper": 330,
+        "importedCaliper": null,
+        "isFilled": true,
+        "isEdited": true,
+        "isSeed": false
+      }
+    ]
+  },
+  "calls": [
+    {
+      "repository": "Caliper",
+      "method": "GetCaliperLogByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "request": "PUT /api/ReferenceTable/SaveRow/clients",
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Not Found",
+    "status": 404,
+    "traceId": "<traceId>"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    },
+    {
+      "repository": "ReferenceTable",
+      "method": "SaveRowAsync",
+      "args": [
+        {
+          "key": "clients",
+          "title": "Clients",
+          "group": "People",
+          "table": "HG_REF_Client",
+          "keyColumn": "Id",
+          "identityKey": false,
+          "columns": [
+            {
+              "name": "Name",
+              "label": "Name",
+              "kind": "Text",
+              "required": true,
+              "maxLength": 200,
+              "options": null
+            }
+          ],
+          "orderBy": "Name",
+          "allowDelete": false,
+          "readOnlyReason": null
+        },
+        "missing",
+        {
+          "Name": "Gone"
+        }
+      ]
+    }
+  ]
+}

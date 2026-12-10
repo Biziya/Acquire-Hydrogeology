@@ -1,0 +1,15 @@
+{
+  "request": "GET /api/LithologyLayer/GetLithologyLayersByDrillholeId/DH-404",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [],
+  "calls": [
+    {
+      "repository": "LithologyLayer",
+      "method": "GetLithologyLayersByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    }
+  ]
+}

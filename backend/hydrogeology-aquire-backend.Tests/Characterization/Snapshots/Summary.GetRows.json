@@ -1,0 +1,374 @@
+{
+  "request": "GET /api/Summary/GetRows?holeIds=DH-001&holeIds=DH-404",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": [
+    {
+      "holeId": "DH-001",
+      "generalInfo": {
+        "id": "GI-001",
+        "projectId": "PRJ-1",
+        "drillHoleId": "DH-001",
+        "clientId": "CL-1",
+        "subContractorId": "SC-1",
+        "hydrogeologistId": "11",
+        "supervisorId": "12",
+        "rigId": "RIG-1",
+        "finalDepthInstruction": 150.25,
+        "diameterId": "D-311",
+        "isCoring": true,
+        "isReaming": false,
+        "topCoringDepth": 10.5,
+        "bottomCoringDepth": 20.75,
+        "reamingDepthInstruction": null,
+        "reamingDiameterId": null,
+        "nominalDiameterUpperCasing": 200,
+        "isCrossoverReducer": true,
+        "nominalDiameterLowerCasing": 150,
+        "numberOfCentraliser": 4,
+        "threadType": "TT-1",
+        "screenMaterialId": "SM-1",
+        "screenSlot": 0.75,
+        "clayPlugType": "CP-1",
+        "gravelSizeId": "GS-1",
+        "upperCasingSupplierId": "SUP-1",
+        "crossoverSupplierId": "SUP-2",
+        "lowerCasingSupplierId": "SUP-3",
+        "centraliserSupplierId": "SUP-4",
+        "screenSupplierId": "SUP-5",
+        "bottomCapSupplierId": "SUP-6",
+        "headCapSupplierId": "SUP-7",
+        "claySupplierId": "SUP-8",
+        "gravelSupplierId": "SUP-9",
+        "cemenetSupplierId": "SUP-10",
+        "gelCementSupplierId": null,
+        "drillHole": null
+      },
+      "tubing": {
+        "id": "TI-DH-001",
+        "drillHoleId": "DH-001",
+        "description": "Standard string",
+        "diameterDn": 150,
+        "diameterOd": 160,
+        "temperatureControl": 12.5,
+        "screenMaterial": "PVC",
+        "centralizerCount": 3,
+        "groundLevelDepth": 0,
+        "tubingTopDepth": 0.5,
+        "tubingBottomDepth": 120,
+        "screenTopDepth": 80,
+        "screenBottomDepth": 110,
+        "gravelTopDepth": 75,
+        "gravelBottomDepth": 120,
+        "totalDepth": 121,
+        "waterLevelDepth": null,
+        "createdDate": "2024-03-04T05:06:07",
+        "modifiedDate": "2024-05-06T07:08:09",
+        "drillHole": null,
+        "intervals": [
+          {
+            "id": "TV-1",
+            "drillHoleId": "DH-001",
+            "length": 5.7,
+            "diameter": 160,
+            "totalLength": 11.4,
+            "tubeTypeId": "CE-1",
+            "hasCentralizer": true,
+            "centralizerPosition": "middle",
+            "sequence": 1,
+            "drillHole": null
+          },
+          {
+            "id": "TV-2",
+            "drillHoleId": "DH-001",
+            "length": 5.7,
+            "diameter": 160,
+            "totalLength": 11.4,
+            "tubeTypeId": "CE-1",
+            "hasCentralizer": false,
+            "centralizerPosition": null,
+            "sequence": 2,
+            "drillHole": null
+          }
+        ]
+      },
+      "completion": {
+        "id": "CI-001",
+        "drillHoleId": "DH-001",
+        "groundLevelDepth": 0.25,
+        "tubingBottomDepth": 120,
+        "createdDate": "2024-03-04T05:06:07",
+        "modifiedDate": null,
+        "fillingMaterials": [
+          {
+            "id": "FM-1",
+            "completionInstructionId": "CI-001",
+            "materialType": "gravel",
+            "fromDepth": 75,
+            "toDepth": 120,
+            "nameMn": "Хайрга",
+            "nameEn": "Gravel"
+          },
+          {
+            "id": "FM-2",
+            "completionInstructionId": "CI-001",
+            "materialType": "clay",
+            "fromDepth": null,
+            "toDepth": 75,
+            "nameMn": "Шавар",
+            "nameEn": "Clay"
+          }
+        ],
+        "tubingIntervals": [
+          {
+            "id": "TV-1",
+            "drillHoleId": "DH-001",
+            "length": 5.7,
+            "diameter": 160,
+            "totalLength": 11.4,
+            "tubeTypeId": "CE-1",
+            "hasCentralizer": true,
+            "centralizerPosition": "middle",
+            "sequence": 1,
+            "drillHole": null
+          }
+        ],
+        "drillHole": null
+      },
+      "inputReport": {
+        "id": "IR-001",
+        "drillHoleId": "DH-001",
+        "cementPlugTopM": 1.5,
+        "clayPlugTopM": 70,
+        "gravelTopM": 75,
+        "topScreenRealisedM": 80.2,
+        "bottomScreenRealisedM": 110.1,
+        "drillingStartDateTime": "2024-03-04T05:06:07",
+        "drillingEndDateTime": "2024-05-06T07:08:09",
+        "finalDepthM": 121.4,
+        "cementPlugDensity": 1.8,
+        "gelCementDensity": null,
+        "headCementDensity": 1.9,
+        "circulationVolumeM3": 22.5,
+        "waterQualityAfterCirculation": "clear",
+        "refusalOrPenaltyCriteria": true,
+        "penaltyLateDailyReport": false,
+        "refusalPoorSetting": true,
+        "supplyOfCementTon": 2.5,
+        "acceptanceDate": "2024-06-07T00:00:00",
+        "deviationScreenM": 0.3,
+        "loggingPhase4Date": null,
+        "loggingPhase4Spr": 12.5,
+        "loggingPhase4Dll3": 33,
+        "developments": [
+          {
+            "id": "IRD-1",
+            "inputReportId": "IR-001",
+            "sequence": 1,
+            "date": "2024-04-05T00:00:00",
+            "startTime": "08:00:00",
+            "endTime": "10:30:15",
+            "developmentType": "airlift",
+            "pressureBar": 7,
+            "columnDepthM": 60,
+            "flowRateM3h": 12,
+            "waterQuality": "turbid",
+            "ecMsCm": 0.9,
+            "ph": 7.1,
+            "temperatureC": 9,
+            "decenterM": null
+          }
+        ],
+        "additionalWork": [
+          {
+            "id": "IRW-1",
+            "inputReportId": "IR-001",
+            "sequence": 1,
+            "task": "Pump test",
+            "date": "2024-04-06T00:00:00",
+            "startDateTime": "2024-03-04T05:06:07",
+            "endDateTime": null
+          }
+        ]
+      },
+      "logCompletion": {
+        "id": "LC-001",
+        "drillHoleId": "DH-001",
+        "startDateTime": "2024-03-04T05:06:07",
+        "endDateTime": null,
+        "rods": [
+          {
+            "id": "LCR-1",
+            "logCompletionId": "LC-001",
+            "sequence": 1,
+            "length": 3.05
+          },
+          {
+            "id": "LCR-2",
+            "logCompletionId": "LC-001",
+            "sequence": 2,
+            "length": 6.1
+          }
+        ],
+        "entries": [
+          {
+            "id": "LCE-1",
+            "logCompletionId": "LC-001",
+            "sequence": 1,
+            "fromDateTime": "2024-03-04T05:06:07",
+            "depthBottom": 120,
+            "depthTop": 75,
+            "phaseId": "PHASE_GRAVEL",
+            "bags": 40,
+            "weightKg": 1000,
+            "comment": "gravel pack"
+          },
+          {
+            "id": "LCE-2",
+            "logCompletionId": "LC-001",
+            "sequence": 2,
+            "fromDateTime": "2024-05-06T07:08:09",
+            "depthBottom": null,
+            "depthTop": null,
+            "phaseId": null,
+            "bags": null,
+            "weightKg": null,
+            "comment": ""
+          }
+        ]
+      },
+      "caliper": {
+        "id": "CL-001",
+        "drillHoleId": "DH-001",
+        "fileName": "dh001.las",
+        "wellName": "DH-001",
+        "company": "Acme Logging",
+        "field": null,
+        "lasDate": "2024-02-03",
+        "caliperCurve": "CAL",
+        "nullValue": -999.25,
+        "bitDiameterMm": 311,
+        "finalDepthM": 120.5,
+        "casingVolumeL": 1234.5,
+        "importedDate": "2024-03-04T05:06:07",
+        "readings": [
+          {
+            "id": "CR-1",
+            "caliperLogId": "CL-001",
+            "depth": 1.0,
+            "caliper": 320.5,
+            "importedCaliper": 320.5,
+            "isFilled": false,
+            "isEdited": false,
+            "isSeed": true
+          },
+          {
+            "id": "CR-2",
+            "caliperLogId": "CL-001",
+            "depth": 1.1,
+            "caliper": 330,
+            "importedCaliper": null,
+            "isFilled": true,
+            "isEdited": true,
+            "isSeed": false
+          }
+        ]
+      }
+    },
+    {
+      "holeId": "DH-404",
+      "generalInfo": null,
+      "tubing": null,
+      "completion": null,
+      "inputReport": null,
+      "logCompletion": null,
+      "caliper": null
+    }
+  ],
+  "calls": [
+    {
+      "repository": "Caliper",
+      "method": "GetCaliperLogByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "Caliper",
+      "method": "GetCaliperLogByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    },
+    {
+      "repository": "CompletionInstruction",
+      "method": "GetCompletionInstructionByDrillholeIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "CompletionInstruction",
+      "method": "GetCompletionInstructionByDrillholeIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    },
+    {
+      "repository": "GeneralInfo",
+      "method": "GetGeneralInfoAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "GeneralInfo",
+      "method": "GetGeneralInfoAsync",
+      "args": [
+        "DH-404"
+      ]
+    },
+    {
+      "repository": "InputReport",
+      "method": "GetInputReportByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "InputReport",
+      "method": "GetInputReportByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    },
+    {
+      "repository": "LogCompletion",
+      "method": "GetLogCompletionByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "LogCompletion",
+      "method": "GetLogCompletionByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    },
+    {
+      "repository": "TubingInstruction",
+      "method": "GetTubingInstructionByDrillHoleIdAsync",
+      "args": [
+        "DH-001"
+      ]
+    },
+    {
+      "repository": "TubingInstruction",
+      "method": "GetTubingInstructionByDrillHoleIdAsync",
+      "args": [
+        "DH-404"
+      ]
+    }
+  ]
+}

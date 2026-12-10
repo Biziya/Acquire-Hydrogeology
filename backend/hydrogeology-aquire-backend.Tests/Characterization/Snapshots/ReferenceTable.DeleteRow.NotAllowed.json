@@ -1,0 +1,19 @@
+{
+  "request": "DELETE /api/ReferenceTable/DeleteRow/clients/R1",
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad Request",
+    "status": 400,
+    "detail": "Clients cannot have rows removed, because drillhole records point at them. Edit the row instead.",
+    "traceId": "<traceId>"
+  },
+  "calls": [
+    {
+      "repository": "ReferenceTable",
+      "method": "GetSchemaAsync",
+      "args": []
+    }
+  ]
+}
