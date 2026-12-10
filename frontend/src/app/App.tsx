@@ -31,7 +31,7 @@ const AirliftPage = lazy(() => import("#features/airlift/AirliftPage.tsx").then(
 const LogCompletionPage = lazy(() => import("#features/log-completion/LogCompletionPage.tsx").then((m) => ({ default: m.LogCompletionPage })));
 const InputReportPage = lazy(() => import("#features/input-report/InputReportPage.tsx").then((m) => ({ default: m.InputReportPage })));
 const CompletionReportPage = lazy(() => import("#features/completion-report/CompletionReportPage.tsx").then((m) => ({ default: m.CompletionReportPage })));
-const FinalReportPage = lazy(() => import("../pages/FinalReportPage").then((m) => ({ default: m.FinalReportPage })));
+const FinalReportPage = lazy(() => import("#features/final-report/FinalReportPage.tsx").then((m) => ({ default: m.FinalReportPage })));
 const SummaryPage = lazy(() => import("../pages/SummaryPage").then((m) => ({ default: m.SummaryPage })));
 const ImportPage = lazy(() => import("../pages/ImportPage").then((m) => ({ default: m.ImportPage })));
 const WellcadImportPage = lazy(() => import("#features/wellcad-import/WellcadImportPage.tsx").then((m) => ({ default: m.WellcadImportPage })));

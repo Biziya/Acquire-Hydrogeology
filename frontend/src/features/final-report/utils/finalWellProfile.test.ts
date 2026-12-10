@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { finalWellProfileMaterials } from "./finalWellProfile.ts";
-import type { FillingMaterial } from "../types/completionInstruction.types";
+import type { FillingMaterial } from "../../../types/completionInstruction.types";
 
 const material = (id: string, materialType: FillingMaterial["materialType"], fromDepth: number, toDepth: number): FillingMaterial =>
   ({ id, materialType, fromDepth, toDepth, nameMn: id, nameEn: id });

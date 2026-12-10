@@ -2,7 +2,7 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
-import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
+import { useCompletionInstruction } from "../../hooks/useCompletionInstruction";
 import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
@@ -25,16 +25,16 @@ import {
   litresPerMetre,
   outsideDiameterForDn,
 } from "#features/well-diagram/utils/casingVolume.ts";
-import { deriveZoneBoundaries } from "../utils/zoneBoundaries";
-import { finalWellProfileMaterials } from "../utils/finalWellProfile";
+import { deriveZoneBoundaries } from "./utils/zoneBoundaries";
+import { finalWellProfileMaterials } from "./utils/finalWellProfile";
 
 import {
   annulusVolumeLitres,
   gravelVolumeLitres,
   weightKg,
-} from "../utils/completionVolumes";
+} from "./utils/completionVolumes";
 import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
-import { useTubingInstruction } from "../hooks/useTubingInstruction";
+import { useTubingInstruction } from "../../hooks/useTubingInstruction";
 
 /** HG_REF_CasingEquipment row 2 is the crossover / reducer. */
 const CROSSOVER_TUBE_TYPE_ID = "2";
@@ -44,10 +44,10 @@ import { useReactToPrint } from "react-to-print";
 import {
   FinalReportSheet,
   type FinalReportSheetData,
-} from "../components/final-report/FinalReportSheet";
+} from "./components/FinalReportSheet";
 import { Button, ButtonLink } from "#shared/ui/Button.tsx";
 import { formatCoordinate } from "#shared/utils/format.ts";
-import { createDepthScale } from "../components/completion-instruction/completionMaterial.utils";
+import { createDepthScale } from "../../components/completion-instruction/completionMaterial.utils";
 import { employeeNameById } from "#shared/utils/employeeName.ts";
 
 /**

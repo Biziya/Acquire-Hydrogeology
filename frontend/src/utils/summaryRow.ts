@@ -40,11 +40,11 @@ import {
   litresPerMetre,
   weightKg,
   type AnnulusGeometry,
-} from "./completionVolumes.ts";
+} from "#features/final-report/utils/completionVolumes.ts";
 
 import { convertInchToMm } from "#shared/utils/diameterConverter.ts";
 
-import { deriveZoneBoundaries } from "./zoneBoundaries.ts";
+import { deriveZoneBoundaries } from "#features/final-report/utils/zoneBoundaries.ts";
 
 import type {
   CompletionPhase,
