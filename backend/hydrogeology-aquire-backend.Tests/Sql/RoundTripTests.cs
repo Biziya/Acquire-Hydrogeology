@@ -134,6 +134,30 @@ public class RoundTripTests
         var repository = new ReferenceTableRepository(db, new DatabaseSchemaReader(db));
         await repository.GetSchemaAsync();
         await repository.GetSchemaAsync();
-        AssertTrips(db, commands: 2, connections: 2);
+        // Cached for the life of the process (was one read per call).
+        AssertTrips(db, commands: 1, connections: 1);
+    }
+
+    [Fact]
+    public async Task A_failed_schema_read_is_not_cached()
+    {
+        var db = Database();
+        var reader = new DatabaseSchemaReader(new FailingOnce(db));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => reader.ReadDboColumnsAsync());
+        await reader.ReadDboColumnsAsync();
+        await reader.ReadDboColumnsAsync();
+        AssertTrips(db, commands: 1, connections: 1);
+    }
+
+    private sealed class FailingOnce(ISqlConnectionFactory inner) : ISqlConnectionFactory
+    {
+        private bool _failed;
+
+        public Task<System.Data.IDbConnection> CreateOpenConnectionAsync(CancellationToken cancellationToken = default)
+        {
+            if (_failed) return inner.CreateOpenConnectionAsync(cancellationToken);
+            _failed = true;
+            throw new InvalidOperationException("database is down (test)");
+        }
     }
 }

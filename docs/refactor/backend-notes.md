@@ -216,3 +216,20 @@ Measured, N = 500 children per set:
   way, and the SqlException number (e.g. 2627) is the same. (3) Triggers on
   these tables (none in Database/*.sql) would fire once per statement instead
   of once per row.
+
+### B3 - cache the INFORMATION_SCHEMA read
+
+- Before: every ReferenceTable request (GetDefinitions, GetRows, SaveRow,
+  DeleteRow) read INFORMATION_SCHEMA.COLUMNS for all of dbo first: 1 extra
+  round trip and connection per request (measured: 2 reads -> 2 commands,
+  2 connections).
+- After: `DatabaseSchemaReader` (singleton) reads once per process and shares
+  the result (measured: 2 reads -> 1 command, 1 connection). Thread-safe: the
+  first caller starts one shared read under a lock; concurrent callers await
+  the same task. A faulted or cancelled read is not cached (tested). The
+  shared read is not tied to the first caller's cancellation token; callers
+  stop waiting on their own token.
+- Risk / behaviour note: a migration applied while the app is running (for
+  example 06_ReferenceTableEditing.sql) is now picked up after an app
+  restart rather than on the next page load. The cached HashSets are shared;
+  the only consumer (`ReferenceTableSchemaAdjuster`) only reads them.
