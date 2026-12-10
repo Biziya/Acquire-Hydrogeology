@@ -1,0 +1,13 @@
+import { get } from "./base";
+import { ENDPOINTS } from "./endpoints";
+import type { CurrentUser } from "../types/currentUser";
+
+/**
+ * Asks the backend who the current user is, and has it re-confirm.
+ *
+ * `cache: "no-store"` because every call is meant to be a fresh check:
+ * a cached answer would carry an old `verifiedAt` and read as stale.
+ */
+export function fetchCurrentUser(): Promise<CurrentUser> {
+  return get<CurrentUser>(ENDPOINTS.user.me, { cache: "no-store" });
+}

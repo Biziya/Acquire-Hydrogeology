@@ -4,6 +4,7 @@ using hydrogeology_aquire_backend.IRepositories;
 using hydrogeology_aquire_backend.Repositories;
 using hydrogeology_aquire_backend.Services;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.Negotiate;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +20,10 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(allowedOrigins)
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            // Windows authentication sends credentials, which a cross-origin
+            // caller may only do when the policy allows it explicitly.
+            .AllowCredentials();
     });
 });
 
@@ -36,6 +40,19 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.DefaultIgnoreCondition =
             JsonIgnoreCondition.Never;
     });
+
+// ------------------------------------------------------- Authentication
+// Windows authentication (Kerberos/NTLM). Only endpoints marked [Authorize]
+// ask for it, at the moment just /api/User/Me; every other endpoint stays
+// open as before, so there is deliberately no fallback policy.
+builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
+    .AddNegotiate();
+builder.Services.AddAuthorization();
+
+// Role and permissions shown by /api/User/Me. See AccessControlOptions.
+builder.Services.Configure<AccessControlOptions>(
+    builder.Configuration.GetSection(AccessControlOptions.SectionName));
+builder.Services.AddSingleton<AccessControlService>();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<SqlProblemDetailsHandler>();
@@ -119,6 +136,7 @@ app.UseStatusCodePages();
 
 app.UseCors("VitePolicy");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
@@ -132,3 +150,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.Run();
+
+// Lets the test project start the app with WebApplicationFactory<Program>.
+public partial class Program;

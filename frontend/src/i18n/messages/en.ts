@@ -57,9 +57,6 @@ export const en = {
   "nav.instructions": "Instructions",
 
   /* The applied drillhole, shown at the head of the rail. */
-  "hole.applied": "Editing borehole",
-  "hole.none": "No borehole applied",
-  "hole.chooseOnGeneralInfo": "Choose one on General Info",
   "nav.generalInfo": "General Info",
   "nav.drilling": "Drilling",
   "nav.reaming": "Reaming",
@@ -75,7 +72,26 @@ export const en = {
   "nav.manualInput": "Manual Input",
   "nav.airlift": "Airlift",
   "nav.referenceTables": "Reference Tables",
-  "nav.applyHoleFirst": "Apply a drillhole on General Info first.",
+  "nav.applyHoleFirst": "Choose a borehole on General Info first",
+  "nav.sectionMain": "Main",
+  "nav.sectionData": "Data",
+  "nav.collapseSidebar": "Collapse sidebar",
+  "nav.expandSidebar": "Expand sidebar",
+  "nav.openMenu": "Open menu",
+  "nav.closeMenu": "Close menu",
+  "topbar.language": "Language",
+  "status.online": "Online",
+  "status.offline": "Offline",
+  "status.reachable": "Server reachable",
+  "status.unreachable": "Server unreachable",
+  "status.noInternet": "No internet connection",
+  "status.connection": "Connection",
+  "user.info": "User information",
+  "user.account": "Account",
+  "user.unavailableHint": "Your identity could not be confirmed by the server.",
+  "user.domain": "Domain",
+  "user.accessLevel": "Access level",
+  "user.lastVerified": "Last verified",
 
   /* ---------------- common actions ---------------- */
 

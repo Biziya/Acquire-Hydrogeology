@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="hydrogeology-aquire-backend/hydrogeology-aquire-backend.csproj" />
+  <Project Path="hydrogeology-aquire-backend.Tests/hydrogeology-aquire-backend.Tests.csproj" />
 </Solution>

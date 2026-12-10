@@ -13,13 +13,13 @@ test("sidebar follows the proposed section order", () => {
 });
 
 test("Overview reuses Summary and the reports are grouped in Well Passport", () => {
-  assert.equal(byKey("nav.overview")?.path, "/summary");
-  assert.deepEqual(byKey("nav.wellPassport")?.children?.map((c) => c.path),
+  assert.equal(byKey("nav.overview")?.to, "/summary");
+  assert.deepEqual(byKey("nav.wellPassport")?.children?.map((c) => c.to),
     ["/well-passport", "/completion-report", "/final-report"]);
 });
 
 test("General Info remains available without an applied hole", () => {
-  assert.deepEqual(byKey("nav.instructions")?.children?.map((c) => c.path ?? c.slug), [
+  assert.deepEqual(byKey("nav.instructions")?.children?.map((c) => c.to ?? c.slug), [
     "/general-info", "drilling-instruction", "reaming-instruction",
     "tubing-instruction", "completion-instruction",
   ]);
@@ -31,17 +31,17 @@ test("Field Data preserves existing routes and enables WellCAD import", () => {
     "nav.caliper", "nav.logCompletion", "nav.airlift", "nav.wellcadImport",
     "nav.additionalData", "nav.inputReport", "nav.import",
   ]);
-  assert.equal(children.find((c) => c.labelKey === "nav.wellcadImport")?.path, "/wellcad-import");
+  assert.equal(children.find((c) => c.labelKey === "nav.wellcadImport")?.to, "/wellcad-import");
   assert.equal(children.find((c) => c.labelKey === "nav.additionalData")?.disabled, true);
   assert.equal(byKey("nav.invoice")?.disabled, true);
 });
 
 test("all active sidebar items lead somewhere; placeholders never have routes", () => {
   for (const item of menuItems) {
-    assert.ok(item.disabled || item.path || item.children?.length);
-    if (item.disabled) assert.equal(item.path, undefined);
+    assert.ok(item.disabled || item.to || item.children?.length);
+    if (item.disabled) assert.equal(item.to, undefined);
     for (const child of item.children ?? []) {
-      assert.equal(Number(!!child.slug) + Number(!!child.path) + Number(!!child.disabled), 1,
+      assert.equal(Number(!!child.slug) + Number(!!child.to) + Number(!!child.disabled), 1,
         `Exactly one route type expected for ${child.labelKey}`);
     }
   }
@@ -56,8 +56,8 @@ test("all sidebar labels are translated", () => {
 
 test("no route occurs twice", () => {
   const routes = menuItems.flatMap((item) => [
-    ...(item.path ? [item.path] : []),
-    ...(item.children ?? []).flatMap((child) => child.path ? [child.path] : child.slug ? [`/${child.slug}`] : []),
+    ...(item.to ? [item.to] : []),
+    ...(item.children ?? []).flatMap((child) => child.to ? [child.to] : child.slug ? [`/${child.slug}`] : []),
   ]);
   assert.equal(new Set(routes).size, routes.length);
 });

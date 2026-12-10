@@ -106,7 +106,9 @@ async function request(url: string, init?: RequestInit): Promise<Response> {
   let response: Response;
 
   try {
-    response = await fetch(`${BASE_URL}${url}`, init);
+    // Sends the Windows-auth credentials when VITE_API_URL points at
+    // another origin; same-origin calls behave exactly as before.
+    response = await fetch(`${BASE_URL}${url}`, { credentials: "include", ...init });
   } catch {
     // fetch only rejects on network-level failures, which read very
     // differently to an API error and deserve their own message. The original

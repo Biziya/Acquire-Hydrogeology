@@ -5,6 +5,17 @@
  * carries the `/api` prefix, so paths here start at the controller name.
  */
 export const ENDPOINTS = {
+  /** Whether the API is up. No sign-in needed. See docs/backend-user-status-contract.md. */
+  health: "/Health",
+
+  /**
+   * The signed-in user, re-verified by the backend on every call.
+   * See docs/backend-user-status-contract.md.
+   */
+  user: {
+    me: "/User/Me",
+  },
+
   project: {
     getAll: "/Project/GetProjects",
   },

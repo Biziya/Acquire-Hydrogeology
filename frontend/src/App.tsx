@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 
 import { AppLayout } from "./components/layout/AppLayout";
+import { useLayoutStore } from "./store/useLayoutStore";
 import {
   NotFoundPage,
   RouteErrorPage,
@@ -119,11 +120,17 @@ const router = createBrowserRouter(
 
 function App() {
   const APP_ENV = import.meta.env.VITE_APP_ENV ?? import.meta.env.MODE;
+  const sidebarCollapsed = useLayoutStore((state) => state.sidebarCollapsed);
 
   return (
     <>
       {APP_ENV !== "production" && (
-        <span className="ml-65 flex justify-center bg-red-400 text-white font-semibold">
+        /* Sits beside the rail like the page does: full width under 992px. */
+        <span
+          className={`flex justify-center bg-red-400 font-semibold text-white transition-[margin] duration-200 ease-out ${
+            sidebarCollapsed ? "min-[992px]:ml-[72px]" : "min-[992px]:ml-[260px]"
+          }`}
+        >
           {APP_ENV.toUpperCase()} ENVIRONMENT
         </span>
       )}
