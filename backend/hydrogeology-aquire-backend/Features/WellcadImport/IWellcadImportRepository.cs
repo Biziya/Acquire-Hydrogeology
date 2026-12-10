@@ -9,12 +9,10 @@ public interface IWellcadImportRepository
     /// <summary>
     /// Checks the hole belongs to exactly one project, then inserts or
     /// updates its WellCAD row and applies the same values to an existing
-    /// Input Report, in one transaction.
+    /// Input Report, in one transaction. <c>columns</c> are column name and
+    /// value pairs, in request order; the names must come from the
+    /// controller's whitelist, because they are interpolated into the SQL.
     /// </summary>
-    /// <param name="columns">
-    /// Column name and value pairs, in request order. Column names must come
-    /// from the controller's whitelist: they are interpolated into the SQL.
-    /// </param>
     Task<WellcadSaveResult> SaveAsync(
         string drillHoleId,
         string sourceWellId,
@@ -30,7 +28,7 @@ public enum WellcadSaveStatus
     HoleInSeveralProjects,
 }
 
-/// <param name="Row">The saved row; set only when <paramref name="Status"/> is Saved.</param>
+/// <summary>Outcome of a save; <c>Row</c> is set only when <c>Status</c> is Saved.</summary>
 public sealed record WellcadSaveResult(WellcadSaveStatus Status, SavedWellcadRow? Row, bool InputReportUpdated);
 
 public sealed class SavedWellcadRow
