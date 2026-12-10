@@ -49,17 +49,8 @@ export function TubingInstructionPage() {
     casingLengths,
     suppliers,
 
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isThreadTypesLoading,
-    isGravelSizesLoading,
-
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    threadTypesError,
-    gravelSizesError,
+    isReferenceLoading,
+    referenceError,
   } = useReference();
 
   const {
@@ -255,22 +246,6 @@ export function TubingInstructionPage() {
       activeTubingInstruction?.drillHoleId ?? hole?.holeId ?? "Report"
     }`,
   });
-
-  const isReferenceLoading = [
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isThreadTypesLoading,
-    isGravelSizesLoading,
-  ].some(Boolean);
-
-  const referenceError = [
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    threadTypesError,
-    gravelSizesError,
-  ].find(Boolean);
 
   if (!project || !hole || !generalInfo) {
     return (

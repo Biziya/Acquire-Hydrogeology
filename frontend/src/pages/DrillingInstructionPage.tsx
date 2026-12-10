@@ -6,7 +6,6 @@ import { useReactToPrint } from "react-to-print";
 import { Link } from "react-router-dom";
 
 import { DrillingInstructionReportView } from "../components/drilling-instruction/DrillingInstructionReportView";
-import { DrillingInstructionPrintView } from "../components/drilling-instruction/DrillingInstructionPrintView";
 import { LithologyLayerEditor } from "../components/helper/LithologyLayerEditor";
 
 import { mapGeneralInfoToDrillingInstruction } from "../mappers/mapGeneralInfoToDrillingInstruction";
@@ -39,15 +38,8 @@ export function DrillingInstructionPage() {
     rigs,
     diameters,
 
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isDiametersLoading,
-
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    diametersError,
+    isReferenceLoading,
+    referenceError,
   } = useReference();
 
   const {
@@ -129,20 +121,6 @@ export function DrillingInstructionPage() {
       ? `Drilling Instruction - ${hole.holeId}`
       : "Drilling Instruction",
   });
-
-  const isReferenceLoading = [
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isDiametersLoading,
-  ].some(Boolean);
-
-  const referenceError = [
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    diametersError,
-  ].find(Boolean);
 
   // This guard is safe here because all hooks have already been called.
   if (!project || !hole || !generalInfo) {
@@ -343,7 +321,7 @@ export function DrillingInstructionPage() {
 
       {/* Hidden print view */}
       <div className="fixed left-[-9999px] top-0">
-        <DrillingInstructionPrintView
+        <DrillingInstructionReportView
           printRef={printRef}
           data={data}
           lithologyLayers={lithologyLayers}
