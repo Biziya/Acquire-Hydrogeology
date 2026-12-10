@@ -8,25 +8,16 @@ import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts
 import { useHoleIdInUrl } from "#shared/hooks/useHoleIdInUrl.ts";
 import { useSaveStatus } from "#shared/hooks/useSaveStatus.ts";
 import { useUnsavedChanges } from "#shared/hooks/useUnsavedChanges.ts";
-import { Button } from "#shared/ui/Button.tsx";
-import { StatusBanner } from "#shared/ui/StatusBanner.tsx";
 import { useReference } from "#shared/hooks/useReference.ts";
-import { deriveScreenDepths } from "./utils/deriveScreenDepths";
-import { requestedDrillingDepth, tubingDepthExceedsInstruction } from "#shared/utils/instructionDepth.ts";
+import { requestedDrillingDepth } from "#shared/utils/instructionDepth.ts";
 
-import { TubingInstructionReportView } from "./components/TubingInstructionReportView";
-import { TubingIntervalEditor } from "./components/TubingIntervalEditor";
 import { mapTubingInstructionToReport } from "./utils/mapTubingInstructionToReport";
-import { isReamingApplicable } from "#shared/utils/reamingVisibility.ts";
-import { TubingSectionTotals } from "./components/TubingSectionTotals";
-import { TubingComponentSummary } from "./components/TubingComponentSummary";
-import { bottomClearance, isBottomClearanceBelowMinimum } from "./utils/tubingWarnings.ts";
-import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import { tubingFeedbackLabels } from "#shared/i18n/tubingFeedbackLabels.ts";
-import { TubingPrintSummaryPages } from "./components/TubingPrintSummaryPages.tsx";
+import { tubingInstructionValidationErrors } from "./utils/tubingInstructionValidation.ts";
+import { TubingInstructionHeader } from "./components/TubingInstructionHeader.tsx";
+import { TubingInstructionPrint } from "./components/TubingInstructionPrint.tsx";
+import { TubingInstructionEditPanel } from "./components/TubingInstructionEditPanel.tsx";
 
 export function TubingInstructionPage() {
-  const { locale } = useTranslation();
   const printRef = useRef<HTMLDivElement>(null);
 
   const project = useSelectedHoleStore((state) => state.project);
@@ -107,88 +98,15 @@ export function TubingInstructionPage() {
     cancelEditing();
   }
 
-  const validationErrors = useMemo(() => {
-    const errors: string[] = [];
-    const instruction = activeTubingInstruction;
-    const allocatedCentralizers = generalInfo?.numberOfCentraliser ?? null;
-
-    if (!instruction) {
-      return errors;
-    }
-
-    // Compare against the instruction depth, never the realised collar depth.
-    if (
-      tubingDepthExceedsInstruction(
-        instruction.tubingBottomDepth,
+  const validationErrors = useMemo(
+    () =>
+      tubingInstructionValidationErrors(
+        activeTubingInstruction,
+        generalInfo,
         instructionDepth,
-      )
-    ) {
-      errors.push(
-        `Tubing bottom depth (${instruction.tubingBottomDepth} m) cannot be ` +
-          `deeper than the requested drilling depth (${instructionDepth} m).`,
-      );
-    }
-
-    // Without this the diagram falls back to the total interval length and
-    // the string always fills the borehole regardless of the real depth.
-    if (
-      instruction.intervals.length > 0 &&
-      (instruction.tubingBottomDepth === null ||
-        instruction.tubingBottomDepth <= 0)
-    ) {
-      errors.push(
-        "Tubing bottom depth is required once intervals have been added.",
-      );
-    }
-
-    // Sequence drives the derived screen depths and the diagram's stacking
-    // order, so a duplicate silently corrupts both.
-    const sequences = instruction.intervals.map((row) => row.sequence);
-
-    if (new Set(sequences).size !== sequences.length) {
-      errors.push("Interval sequence numbers must be unique.");
-    }
-
-    const usedCentralizers = instruction.intervals.filter(
-      (interval) => interval.hasCentralizer,
-    ).length;
-
-    if (
-      allocatedCentralizers !== null &&
-      usedCentralizers > allocatedCentralizers
-    ) {
-      errors.push(
-        `${usedCentralizers} intervals are marked with a centralizer, but ` +
-          `General Info allocates ${allocatedCentralizers}.`,
-      );
-    }
-
-    return errors;
-  }, [activeTubingInstruction, generalInfo, instructionDepth]);
-
-  const requiresTubingBottomDepth = (activeTubingInstruction?.intervals.length ?? 0) > 0;
-  const tubingBottomDepth = activeTubingInstruction?.tubingBottomDepth ?? null;
-  const missingTubingBottomDepth =
-    requiresTubingBottomDepth &&
-    (tubingBottomDepth === null ||
-      !Number.isFinite(tubingBottomDepth) ||
-      tubingBottomDepth <= 0);
-  const tubingBottomExceedsHole = tubingDepthExceedsInstruction(
-    tubingBottomDepth,
-    instructionDepth,
+      ),
+    [activeTubingInstruction, generalInfo, instructionDepth],
   );
-  const tubingBottomIsInvalid =
-    missingTubingBottomDepth || tubingBottomExceedsHole;
-  // The proposed minimum clearance is guidance, NOT a blocker: the
-  // user explicitly needs a 170 m string to meet a 170 m drawing bottom.
-  const clearanceM = bottomClearance(instructionDepth, tubingBottomDepth);
-  const showClearanceWarning = isBottomClearanceBelowMinimum(clearanceM);
-
-  const tubingBottomErrorMessage = missingTubingBottomDepth
-    ? "Required: enter a tubing bottom depth greater than 0 m."
-    : tubingBottomExceedsHole
-      ? `Tubing bottom depth cannot exceed the requested drilling depth (${instructionDepth} m).`
-      : null;
 
   const subContractor =
     subcontractors.find((item) => item.id === generalInfo?.subContractorId) ??
@@ -347,322 +265,51 @@ export function TubingInstructionPage() {
 
   return (
     <div className="min-h-screen bg-slate-100 p-4">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            <LocalizedText messageKey="ui.tubingInstruction" /></h1>
-
-          <p className="text-sm text-slate-500">
-            View tubing instruction and edit tubing intervals for{" "}
-            <span className="font-semibold text-slate-700">{hole.holeId}</span>.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2 print:hidden">
-          <Link
-            to="/general-info"
-            className="
-              rounded-lg bg-slate-200 px-4 py-2 text-sm
-              font-semibold text-slate-700 shadow-sm
-              hover:bg-slate-300
-            "
-          >
-            <LocalizedText messageKey="ui.backToGeneralInfo" /></Link>
-          <Link
-            to={`/drilling-instruction/${hole.holeId}`}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
-          >
-            <LocalizedText messageKey="ui.drillingInstruction" /></Link>
-          {/*
-            Only where the hole is actually reamed. An unreamed hole
-            has no reaming sheet - the page itself now refuses to draw
-            one - so offering the button just leads to a dead end.
-            Same helper as the sidebar and General Info, so all three
-            agree.
-          */}
-          {isReamingApplicable(generalInfo?.isReaming) && (
-            <Link
-              to={`/reaming-instruction/${hole.holeId}`}
-              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-700"
-            >
-              <LocalizedText messageKey="ui.reamingInstruction" /></Link>
-          )}
-
-          <Link
-            to={`/completion-instruction/${hole.holeId}`}
-            className="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-700"
-          >
-            <LocalizedText messageKey="ui.completionInstruction" /></Link>
-          {validationErrors.length > 0 && (
-            <ul className="mb-3 space-y-1 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-              {validationErrors.map((message) => (
-                <li key={message}>
-                  {message.startsWith("Tubing bottom depth") ? (
-                    <a
-                      href="#tubing-bottom-depth"
-                      className="font-medium underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                    >
-                      {message} — Go to field
-                    </a>
-                  ) : (
-                    message
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <button
-            type="button"
-            onClick={handlePrint}
-            disabled={isSaving || validationErrors.length > 0}
-            className="
-              rounded-lg bg-blue-600 px-4 py-2 text-sm
-              font-semibold text-white shadow-sm
-              hover:bg-blue-700
-              disabled:cursor-not-allowed disabled:bg-blue-300
-            "
-          >
-            <LocalizedText messageKey="action.print" /></button>
-        </div>
-      </div>
+      <TubingInstructionHeader
+        holeId={hole.holeId}
+        isReaming={generalInfo?.isReaming}
+        validationErrors={validationErrors}
+        isSaving={isSaving}
+        onPrint={handlePrint}
+      />
 
       <div className="grid grid-cols-[minmax(0,auto)_460px] items-start gap-6 print:block">
-        {/*
-          The printable root. This used to be a second, hidden copy of
-          the sheet parked off-screen; printing the sheet that is
-          actually on screen is what the Completion page does, and it
-          removes a whole duplicate render that could drift out of step
-          with the one the user is looking at.
-        */}
-        <div ref={printRef}>
-          <TubingInstructionReportView
-            data={reportData}
-            casingEquipments={casingEquipments}
-          />
-          <TubingPrintSummaryPages
-            report={reportData}
-            casingEquipments={casingEquipments}
-            generalInfo={generalInfo}
-            suppliers={suppliers}
-            screenMaterials={screenMaterials}
-            subPurpose={hole?.subPurpose ?? null}
-          />
-        </div>
+        <TubingInstructionPrint
+          printRef={printRef}
+          reportData={reportData}
+          casingEquipments={casingEquipments}
+          generalInfo={generalInfo}
+          suppliers={suppliers}
+          screenMaterials={screenMaterials}
+          subPurpose={hole?.subPurpose ?? null}
+        />
 
-        <div className="sticky top-6 max-h-[calc(100vh-48px)] space-y-2 overflow-auto print:hidden">
-          {/*
-            Beside the sheet, not on it. The printed sheet is a fixed
-            A4 box with its footer pinned to the bottom, so there is
-            no room on it for seven more lines - they were clipped and
-            drew over the footer. Here the column scrolls.
-          */}
-          <TubingSectionTotals
-            intervals={
-              (editableTubingInstruction ?? tubingInstruction)?.intervals ?? []
-            }
-            casingEquipments={casingEquipments}
-            tubingBottomDepth={reportData?.diagram?.tubingBottomDepth ?? null}
-            subPurpose={hole?.subPurpose ?? null}
-          />
-
-          <TubingComponentSummary
-            intervals={activeTubingInstruction.intervals}
-            casingEquipments={casingEquipments}
-            generalInfo={generalInfo}
-            suppliers={suppliers}
-            screenMaterials={screenMaterials}
-          />
-
-          <div className="flex flex-wrap items-center gap-2">
-            {isEditing ? (
-              <>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={handleSave}
-                  disabled={
-                    isSaving ||
-                    validationErrors.length > 0 ||
-                    !hasUnsavedChanges
-                  }
-                >
-                  {isSaving ? "Saving…" : "Save"}
-                </Button>
-
-                <Button
-                  variant="quiet"
-                  size="sm"
-                  onClick={handleCancel}
-                  disabled={isSaving}
-                >
-                  <LocalizedText messageKey="action.cancel" /></Button>
-
-                {hasUnsavedChanges && (
-                  <span className="text-[11px] text-[var(--color-amber)]">
-                    <LocalizedText messageKey="ui.unsavedChanges" /></span>
-                )}
-              </>
-            ) : (
-              /*
-               * Once Cancel actually takes effect there has to be a way
-               * back in, or the sheet is stranded read-only until the
-               * page is reloaded.
-               */
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  clearStatus();
-                  startEditing();
-                }}
-                disabled={!activeTubingInstruction}
-              >
-                <LocalizedText messageKey="action.edit" /></Button>
-            )}
-          </div>
-
-          {status.kind === "saved" && (
-            <StatusBanner tone="success">{status.message}</StatusBanner>
-          )}
-
-          {status.kind === "error" && (
-            <StatusBanner
-              tone="error"
-              action={{ label: "Try again", onClick: () => void handleSave() }}
-            >
-              {status.message}
-            </StatusBanner>
-          )}
-          {/* All editing controls are disabled until Edit is clicked. */}
-          <fieldset disabled={!isEditing || isSaving} className="contents">
-          <div
-            className={`rounded-xl border bg-white p-4 shadow-sm ${
-              tubingBottomIsInvalid
-                ? "border-red-500 ring-1 ring-red-200"
-                : "border-slate-200"
-            }`}
-          >
-            <label
-              htmlFor="tubing-bottom-depth"
-              className={`mb-1 block text-sm font-semibold ${
-                tubingBottomIsInvalid ? "text-red-700" : "text-slate-900"
-              }`}
-            >
-              <LocalizedText messageKey="ui.tubingBottomM" />
-              {missingTubingBottomDepth && <span aria-hidden="true"> *</span>}
-            </label>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <input
-                  id="tubing-bottom-depth"
-                  type="number"
-                  step="0.01"
-                  inputMode="decimal"
-                  min="0"
-                  aria-invalid={tubingBottomIsInvalid}
-                  aria-required={requiresTubingBottomDepth}
-                  aria-describedby={
-                    tubingBottomIsInvalid ? "tubing-bottom-depth-error" : undefined
-                  }
-                  value={tubingBottomDepth ?? ""}
-                  onChange={(event) => {
-                    const raw = event.target.value.trim();
-                    const parsed = raw === "" ? null : Number(raw);
-
-                    updateReportField(
-                      "tubingBottomDepth",
-                      raw === "" || !Number.isFinite(parsed) ? null : parsed,
-                    );
-                  }}
-                  className={`mt-1 w-full rounded-lg border px-2 py-1.5 text-sm outline-none focus:ring-2 ${
-                    tubingBottomIsInvalid
-                      ? "border-red-500 bg-red-50 text-red-900 focus:border-red-600 focus:ring-red-200"
-                      : "border-slate-300 focus:border-blue-500 focus:ring-blue-100"
-                  }`}
-                />
-                {tubingBottomErrorMessage && (
-                  <p
-                    id="tubing-bottom-depth-error"
-                    role="alert"
-                    className="mt-1 text-xs font-medium text-red-700"
-                  >
-                    {tubingBottomErrorMessage}
-                  </p>
-                )}
-                {showClearanceWarning && (
-                  <p role="status" className="mt-2 text-xs font-semibold text-red-700">
-                    {tubingFeedbackLabels[locale].bottomClearanceWarning(
-                      clearanceM?.toFixed(2) ?? "—",
-                    )}
-                  </p>
-                )}
-              </div>
-
-              {/* <div className="col-span-2">
-                <label className="text-xs font-medium text-slate-500">
-                  Description
-                </label>
-                <textarea
-                  rows={3}
-                  value={activeTubingInstruction.description ?? ""}
-                  onChange={(event) =>
-                    updateReportField("description", event.target.value)
-                  }
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
-                />
-              </div> */}
-            </div>
-          </div>
-
-          <TubingIntervalEditor
-            rows={activeTubingInstruction.intervals}
-            onChange={(rows) => {
-              setIntervals(rows);
-
-              const { screenTopDepth, screenBottomDepth } = deriveScreenDepths(
-                rows,
-                casingEquipments,
-                activeTubingInstruction.tubingBottomDepth,
-              );
-
-              updateReportField("screenTopDepth", screenTopDepth);
-              updateReportField("screenBottomDepth", screenBottomDepth);
-            }}
-            casingEquipments={casingEquipments}
-            drillHoleId={activeTubingInstruction.drillHoleId}
-            allocatedCentralizers={generalInfo?.numberOfCentraliser ?? null}
-            upperCasingDn={generalInfo?.nominalDiameterUpperCasing ?? null}
-            lowerCasingDn={generalInfo?.nominalDiameterLowerCasing ?? null}
-            hasReducer={generalInfo?.isCrossoverReducer}
-            tubingSizes={tubingSizes}
-            casingLengths={casingLengths}
-            /*
-             * The length table names its supplier in free text while
-             * the hole stores an id, so the name is looked up here and
-             * matched on. A hole with no supplier set gets every
-             * length rather than none.
-             */
-            casingSupplierName={
-              suppliers.find(
-                (item) => item.id === generalInfo?.upperCasingSupplierId,
-              )?.name ?? null
-            }
-            screenSupplierName={
-              suppliers.find(
-                (item) => item.id === generalInfo?.screenSupplierId,
-              )?.name ?? null
-            }
-            bottomCapSupplierName={
-              suppliers.find((item) => item.id === generalInfo?.bottomCapSupplierId)?.name ?? null
-            }
-            headCapSupplierName={
-              suppliers.find((item) => item.id === generalInfo?.headCapSupplierId)?.name ?? null
-            }
-          />
-          </fieldset>
-        </div>
+        <TubingInstructionEditPanel
+          totalsIntervals={
+            (editableTubingInstruction ?? tubingInstruction)?.intervals ?? []
+          }
+          totalsTubingBottomDepth={reportData?.diagram?.tubingBottomDepth ?? null}
+          subPurpose={hole?.subPurpose ?? null}
+          activeTubingInstruction={activeTubingInstruction}
+          generalInfo={generalInfo}
+          casingEquipments={casingEquipments}
+          suppliers={suppliers}
+          screenMaterials={screenMaterials}
+          tubingSizes={tubingSizes}
+          casingLengths={casingLengths}
+          instructionDepth={instructionDepth}
+          isEditing={isEditing}
+          isSaving={isSaving}
+          hasUnsavedChanges={hasUnsavedChanges}
+          validationErrors={validationErrors}
+          status={status}
+          handleSave={handleSave}
+          handleCancel={handleCancel}
+          clearStatus={clearStatus}
+          startEditing={startEditing}
+          updateReportField={updateReportField}
+          setIntervals={setIntervals}
+        />
       </div>
 
     </div>
