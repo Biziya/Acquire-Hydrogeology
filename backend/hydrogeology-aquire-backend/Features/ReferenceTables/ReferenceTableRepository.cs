@@ -19,10 +19,14 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
     public class ReferenceTableRepository : IReferenceTableRepository
     {
         private readonly ISqlConnectionFactory _connectionFactory;
+        private readonly DatabaseSchemaReader _schemaReader;
 
-        public ReferenceTableRepository(ISqlConnectionFactory connectionFactory)
+        public ReferenceTableRepository(
+            ISqlConnectionFactory connectionFactory,
+            DatabaseSchemaReader schemaReader)
         {
             _connectionFactory = connectionFactory;
+            _schemaReader = schemaReader;
         }
 
         /// <summary>
@@ -67,37 +71,9 @@ namespace hydrogeology_aquire_backend.Features.ReferenceTables
         /// shows what it can and names what is absent.
         /// </para>
         /// </summary>
-        public async Task<IReadOnlyDictionary<string, HashSet<string>>>
-            GetSchemaAsync(CancellationToken cancellationToken = default)
-        {
-            const string sql = @"
-SELECT  TABLE_NAME  AS TableName,
-        COLUMN_NAME AS ColumnName
-FROM    INFORMATION_SCHEMA.COLUMNS
-WHERE   TABLE_SCHEMA = 'dbo';";
-
-            using var connection =
-                await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
-
-            var rows = await connection.QueryAsync<(string TableName, string ColumnName)>(
-                new CommandDefinition(sql, cancellationToken: cancellationToken));
-
-            var schema = new Dictionary<string, HashSet<string>>(
-                StringComparer.OrdinalIgnoreCase);
-
-            foreach (var (table, column) in rows)
-            {
-                if (!schema.TryGetValue(table, out var columns))
-                {
-                    columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                    schema[table] = columns;
-                }
-
-                columns.Add(column);
-            }
-
-            return schema;
-        }
+        public Task<IReadOnlyDictionary<string, HashSet<string>>>
+            GetSchemaAsync(CancellationToken cancellationToken = default) =>
+            _schemaReader.ReadDboColumnsAsync(cancellationToken);
 
         public async Task<IReadOnlyList<Dictionary<string, object?>>> GetRowsAsync(
             ReferenceTableDefinition definition,

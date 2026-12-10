@@ -90,6 +90,7 @@ builder.Services.AddOpenApi(options =>
 
 // ------------------------------------------------------------ Data access
 builder.Services.AddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
+builder.Services.AddSingleton<DatabaseSchemaReader>();
 
 // ------------------------------------------------------------ Repositories
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
