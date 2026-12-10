@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 
+import { useDebouncedValue } from "#shared/hooks/useDebouncedValue.ts";
+
 import type { I18nContextValue } from "#shared/i18n/context.ts";
 import type { Project } from "#shared/types/common.types.ts";
 import type { SummaryTarget } from "./useSummary";
@@ -40,6 +42,9 @@ export const ALL_PROJECTS = "\u0000all";
  */
 const DEFAULT_HOLE_TYPE = "Technology";
 
+/** How long the typed filters must stay unchanged before they apply. */
+const TYPING_SETTLE_MS = 250;
+
 /**
  * The Summary page's filters, the wells they leave, the hand-picked
  * selection within those and the page of it being read.
@@ -66,6 +71,18 @@ export function useSummaryFilters(
   const depthBounds = useMemo(
     () => parseDepthBounds(minFinalDepth, maxFinalDepth),
     [minFinalDepth, maxFinalDepth],
+  );
+
+  /*
+   * The typed boxes show (and validate) every keystroke, but the hole
+   * list - and with it the fetch - follows them only once typing pauses.
+   */
+  const settledWellIdSearch = useDebouncedValue(wellIdSearch, TYPING_SETTLE_MS);
+  const settledMinFinalDepth = useDebouncedValue(minFinalDepth, TYPING_SETTLE_MS);
+  const settledMaxFinalDepth = useDebouncedValue(maxFinalDepth, TYPING_SETTLE_MS);
+  const settledDepthBounds = useMemo(
+    () => parseDepthBounds(settledMinFinalDepth, settledMaxFinalDepth),
+    [settledMinFinalDepth, settledMaxFinalDepth],
   );
   const depthError = depthBounds.valid
     ? null
@@ -127,15 +144,15 @@ export function useSummaryFilters(
             }),
             progressFilter,
           ),
-          wellIdSearch,
+          settledWellIdSearch,
         ),
-        depthBounds,
+        settledDepthBounds,
       ).sort(
         (first, second) =>
           first.project.projectId.localeCompare(second.project.projectId) ||
           first.hole.holeId.localeCompare(second.hole.holeId),
       ),
-    [withinCampaign, effectiveTypeFilter, progressFilter, wellIdSearch, depthBounds],
+    [withinCampaign, effectiveTypeFilter, progressFilter, settledWellIdSearch, settledDepthBounds],
   );
 
   /*
@@ -166,7 +183,7 @@ export function useSummaryFilters(
    * Reset while rendering rather than in an effect, so the old page and
    * selection are never committed and never fetched for the new filters.
    */
-  const filterKey = JSON.stringify([scope, effectiveCampaign, effectiveTypeFilter, progressFilter, wellIdSearch, minFinalDepth, maxFinalDepth]);
+  const filterKey = JSON.stringify([scope, effectiveCampaign, effectiveTypeFilter, progressFilter, settledWellIdSearch, settledMinFinalDepth, settledMaxFinalDepth]);
   const [appliedFilterKey, setAppliedFilterKey] = useState(filterKey);
 
   if (filterKey !== appliedFilterKey) {
