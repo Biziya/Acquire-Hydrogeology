@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { sortAirliftSessions } from "./airliftSessions.ts";
-import type { AirliftReportSummary } from "../types/airlift.types.ts";
+import type { AirliftReportSummary } from "../types.ts";
 
 const row = (id: string, headerDate: string, createdDate: string): AirliftReportSummary => ({
   id, drillHoleId: "BH-01", headerDate, createdDate, modifiedDate: null,

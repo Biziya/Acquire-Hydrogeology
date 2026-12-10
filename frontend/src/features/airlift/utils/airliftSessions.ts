@@ -1,4 +1,4 @@
-import type { AirliftReportSummary } from "../types/airlift.types";
+import type { AirliftReportSummary } from "../types";
 
 /** Sessions are identified by Id, never by date; two sessions can share a date. */
 export function sortAirliftSessions(

@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-import type { AirliftStep } from "../types/airlift.types.ts";
+import type { AirliftStep } from "../types.ts";
 
 // airliftCalculations.ts imports its siblings without a file extension (the
 // bundler resolves them). Node's test runner does not, so fall back to ".ts"

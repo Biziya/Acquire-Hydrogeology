@@ -4,7 +4,7 @@ import {
   fetchAirliftReport,
   fetchAirliftReportById,
   updateAirliftReport,
-} from "../api/airlift.api";
+} from "../api";
 import { withCalculatedStepDurations } from "../utils/airliftDuration";
 
 import {
@@ -25,7 +25,7 @@ import type {
   AirliftReception,
   AirliftReportModel,
   AirliftStep,
-} from "../types/airlift.types";
+} from "../types";
 
 /**
  * SQL Server can return a DATE through the legacy string model as

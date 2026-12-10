@@ -1,4 +1,4 @@
-import type { AirliftStep } from "../types/airlift.types";
+import type { AirliftStep } from "../types";
 
 /**
  * Development duration is the time until the next row starts. Rows use local

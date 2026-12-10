@@ -1,7 +1,7 @@
 import { del, get, getOrNull, put } from "#shared/api/base.ts";
 import { ENDPOINTS } from "#shared/api/endpoints.ts";
 
-import type { AirliftReportModel, AirliftReportSummary } from "../types/airlift.types";
+import type { AirliftReportModel, AirliftReportSummary } from "./types";
 
 /** List all saved sessions for a drillhole, including ones on the same date. */
 export async function listAirliftReports(drillHoleId: string): Promise<AirliftReportSummary[]> {

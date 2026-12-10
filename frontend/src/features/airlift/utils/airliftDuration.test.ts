@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateStepDurationMinutes, withCalculatedStepDurations } from './airliftDuration.ts';
-import type { AirliftStep } from '../types/airlift.types.ts';
+import type { AirliftStep } from '../types.ts';
 
 const step = (fromTime: string, timeMinutes: number | null = 999): AirliftStep => ({
   id: fromTime, airliftReportId: 'r', sequence: 1, kind: 'start', label: 'Start',

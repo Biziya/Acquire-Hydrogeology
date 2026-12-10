@@ -1,20 +1,20 @@
 import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
-import { AIRLIFT_FLOW_LABELS } from "../../utils/airliftFlowLabels";
+import { AIRLIFT_FLOW_LABELS } from "../utils/airliftFlowLabels";
 import type { RefObject } from "react";
 
 import {
   calculateStepVolumeL,
   formatAirliftNumber,
   resolveEndTime,
-} from "../../utils/airliftCalculations";
+} from "../utils/airliftCalculations";
 
 import type {
   AirliftHeader,
   AirliftReception,
   AirliftStep,
   AirliftTotals,
-} from "../../types/airlift.types";
+} from "../types";
 
 type Props = {
   printRef: RefObject<HTMLDivElement | null>;

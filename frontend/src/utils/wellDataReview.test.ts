@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { reviewAirlift, reviewCaliper, reviewLogCompletion } from "./wellDataReview.ts";
-import type { AirliftReportModel } from "../types/airlift.types";
+import type { AirliftReportModel } from "#features/airlift/types.ts";
 import type { CaliperLogModel } from "#features/caliper/types.ts";
 import type { LogCompletionModel } from "../types/logCompletion.types";
 

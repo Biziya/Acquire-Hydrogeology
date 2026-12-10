@@ -3,23 +3,23 @@ import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
 
-import { AirliftHeaderCard } from "../components/airlift/AirliftHeaderCard";
-import { AirliftStepTable } from "../components/airlift/AirliftStepTable";
-import { AirliftReceptionCard } from "../components/airlift/AirliftReceptionCard";
-import { AirliftPrintView } from "../components/airlift/AirliftPrintView";
+import { AirliftHeaderCard } from "./components/AirliftHeaderCard";
+import { AirliftStepTable } from "./components/AirliftStepTable";
+import { AirliftReceptionCard } from "./components/AirliftReceptionCard";
+import { AirliftPrintView } from "./components/AirliftPrintView";
 
-import { useAirlift } from "../hooks/useAirlift";
-import { deleteAirliftSession, listAirliftReports } from "../api/airlift.api";
-import { fetchInputReport } from "../api/inputReport.api";
-import { fetchTubingInstruction } from "../api/tubingInstruction.api";
-import type { InputReportModel } from "../types/inputReport.types";
-import type { TubingInstructionModel } from "../types/tubingInstruction.types";
-import { AIRLIFT_SESSION_TEXT } from "../utils/airliftSessionLabels";
-import { sortAirliftSessions } from "../utils/airliftSessions";
+import { useAirlift } from "./hooks/useAirlift";
+import { deleteAirliftSession, listAirliftReports } from "./api";
+import { fetchInputReport } from "../../api/inputReport.api";
+import { fetchTubingInstruction } from "../../api/tubingInstruction.api";
+import type { InputReportModel } from "../../types/inputReport.types";
+import type { TubingInstructionModel } from "../../types/tubingInstruction.types";
+import { AIRLIFT_SESSION_TEXT } from "./utils/airliftSessionLabels";
+import { sortAirliftSessions } from "./utils/airliftSessions";
 import type {
   AirliftHeader,
   AirliftReportSummary,
-} from "../types/airlift.types";
+} from "./types";
 import { useReference } from "#shared/hooks/useReference.ts";
 import { employeeName } from "#shared/utils/employeeName.ts";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";

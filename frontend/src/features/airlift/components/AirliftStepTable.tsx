@@ -2,17 +2,17 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { NumberField, TextField, TimeField } from "./AirliftFields";
 import { WaterQualitySelect } from "#shared/form/WaterQualitySelect.tsx";
-import { AIRLIFT_FLOW_LABELS } from "../../utils/airliftFlowLabels";
+import { AIRLIFT_FLOW_LABELS } from "../utils/airliftFlowLabels";
 
 import {
   calculateStepVolumeL,
   formatAirliftNumber,
   resolveEndTime,
-} from "../../utils/airliftCalculations";
+} from "../utils/airliftCalculations";
 
-import { calculateStepDurationMinutes } from "../../utils/airliftDuration";
+import { calculateStepDurationMinutes } from "../utils/airliftDuration";
 
-import type { AirliftStep, AirliftTotals } from "../../types/airlift.types";
+import type { AirliftStep, AirliftTotals } from "../types";
 
 const GRID =
   "grid grid-cols-[90px_124px_86px_90px_90px_130px_130px_110px_90px_110px_110px_minmax(120px,1fr)_90px_minmax(140px,1.2fr)_40px] items-center gap-2 px-3";

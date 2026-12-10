@@ -12,7 +12,7 @@ import type {
   AirliftHeader,
   AirliftPipe,
   AirliftPipeRole,
-} from "../../types/airlift.types";
+} from "../types";
 
 type Props = {
   header: AirliftHeader;

@@ -29,8 +29,8 @@
 //
 // Kept free of React so it can be unit tested directly.
 
-import type { AirliftStep } from "../types/airlift.types";
-import type { InputReportDevelopment } from "../types/inputReport.types";
+import type { AirliftStep } from "../types";
+import type { InputReportDevelopment } from "../../../types/inputReport.types";
 
 export type DevelopmentDraft = Omit<InputReportDevelopment, "id" | "inputReportId">;
 

@@ -7,7 +7,7 @@ import {
   isWorthCopying,
 } from "./developmentFromAirlift.ts";
 
-import type { AirliftStep } from "../types/airlift.types";
+import type { AirliftStep } from "../types";
 
 function step(
   sequence: number,

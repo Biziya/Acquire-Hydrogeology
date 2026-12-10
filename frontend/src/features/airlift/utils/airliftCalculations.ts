@@ -7,7 +7,7 @@ import type {
   AirliftReportModel,
   AirliftStep,
   AirliftTotals,
-} from "../types/airlift.types";
+} from "../types";
 import { todayLocalDate } from "#shared/utils/format.ts";
 
 /**

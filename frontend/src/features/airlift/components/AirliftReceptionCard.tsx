@@ -6,7 +6,7 @@ import { WaterQualitySelect } from "#shared/form/WaterQualitySelect.tsx";
 import { employeeName } from "#shared/utils/employeeName.ts";
 import type { Employee } from "#shared/types/common.types.ts";
 
-import type { AirliftReception } from "../../types/airlift.types";
+import type { AirliftReception } from "../types";
 
 type Props = {
   reception: AirliftReception;
