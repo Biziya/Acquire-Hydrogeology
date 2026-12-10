@@ -108,8 +108,6 @@ builder.Services.AddScoped<ICaliperRepository, CaliperRepository>();
 builder.Services.AddScoped<IReferenceTableRepository, ReferenceTableRepository>();
 builder.Services.AddScoped<IWellcadImportRepository, WellcadImportRepository>();
 
-builder.Services.AddExceptionHandler<SqlProblemDetailsHandler>();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
