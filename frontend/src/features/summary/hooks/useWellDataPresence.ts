@@ -17,16 +17,16 @@ const LOADING: WellDataChecks = {
 };
 
 /** GET-only read checks; API errors must never be displayed as missing records. */
-async function checkRecord<T>(fetchRecord: (id: string) => Promise<T | null>, review: (value: T | null) => ReviewResult, id: string): Promise<RecordCheck> {
-  try { return review(await fetchRecord(id)); }
+async function checkRecord<T>(fetchRecord: (id: string, signal: AbortSignal) => Promise<T | null>, review: (value: T | null) => ReviewResult, id: string, signal: AbortSignal): Promise<RecordCheck> {
+  try { return review(await fetchRecord(id, signal)); }
   catch { return { state: "error" }; }
 }
 
-async function checkWell(id: string): Promise<WellDataChecks> {
+async function checkWell(id: string, signal: AbortSignal): Promise<WellDataChecks> {
   const [caliper, airlift, logCompletion] = await Promise.all([
-    checkRecord(fetchCaliperLog, reviewCaliper, id),
-    checkRecord(fetchAirliftReport, reviewAirlift, id),
-    checkRecord(fetchLogCompletion, reviewLogCompletion, id),
+    checkRecord(fetchCaliperLog, reviewCaliper, id, signal),
+    checkRecord(fetchAirliftReport, reviewAirlift, id, signal),
+    checkRecord(fetchLogCompletion, reviewLogCompletion, id, signal),
   ]);
   return { caliper, airlift, logCompletion };
 }
@@ -40,11 +40,13 @@ export function useWellDataPresence(holeIds: readonly string[]) {
     const ids = key ? key.split("\u0000") : [];
     let cancelled = false;
     if (!ids.length) return;
+    // Leaving the page (or its wells) cancels the checks still in flight.
+    const controller = new AbortController();
     let cursor = 0;
     async function worker() {
       while (cursor < ids.length && !cancelled) {
         const id = ids[cursor++];
-        const result = await checkWell(id);
+        const result = await checkWell(id, controller.signal);
         if (!cancelled) {
           setSnapshot((previous) => ({
             key,
@@ -54,7 +56,7 @@ export function useWellDataPresence(holeIds: readonly string[]) {
       }
     }
     void Promise.all(Array.from({ length: Math.min(4, ids.length) }, () => worker()));
-    return () => { cancelled = true; };
+    return () => { cancelled = true; controller.abort(); };
   }, [key]);
 
   return (id: string): WellDataChecks =>

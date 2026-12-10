@@ -6,9 +6,11 @@ import type { CaliperLogModel } from "./types";
 /** Null when the hole has no caliper log imported yet. */
 export async function fetchCaliperLog(
   drillHoleId: string,
+  signal?: AbortSignal,
 ): Promise<CaliperLogModel | null> {
   return getOrNull<CaliperLogModel>(
     ENDPOINTS.caliper.get(encodeURIComponent(drillHoleId)),
+    signal,
   );
 }
 

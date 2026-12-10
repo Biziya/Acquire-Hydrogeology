@@ -189,9 +189,12 @@ export async function del(url: string): Promise<void> {
  * Several records (airlift sheets, completion instructions) simply do not
  * exist until someone creates them, and that is not an error.
  */
-export async function getOrNull<T>(url: string): Promise<T | null> {
+export async function getOrNull<T>(
+  url: string,
+  signal?: AbortSignal,
+): Promise<T | null> {
   try {
-    return await get<T>(url);
+    return await get<T>(url, signal ? { signal } : undefined);
   } catch (caughtError) {
     if (caughtError instanceof ApiError && caughtError.status === 404) {
       return null;

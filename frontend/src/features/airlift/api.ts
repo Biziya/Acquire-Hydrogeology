@@ -19,9 +19,11 @@ export async function fetchAirliftReportById(reportId: string): Promise<AirliftR
  */
 export async function fetchAirliftReport(
   drillHoleId: string,
+  signal?: AbortSignal,
 ): Promise<AirliftReportModel | null> {
   return getOrNull<AirliftReportModel>(
     ENDPOINTS.airlift.get(encodeURIComponent(drillHoleId)),
+    signal,
   );
 }
 
