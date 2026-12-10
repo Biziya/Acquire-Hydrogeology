@@ -26,6 +26,12 @@ import { TotalTubingLength } from "./helpers/TotalTubingLength";
 import { TotalScreenLength } from "./helpers/TotalScreenLength";
 import { AboveGroundLength } from "./helpers/AboveGroundLength";
 import { aboveGroundDepth } from "../utils/tubingWarnings.ts";
+import {
+  METER_BOX_HEIGHT,
+  METER_BOX_WIDTH,
+  tubingDiagramLabelLane,
+} from "../utils/tubingDiagramLabelLane.ts";
+import { TubingDiagramLegend } from "./TubingDiagramLegend.tsx";
 
 interface Props {
   diagram: TubingDiagramState;
@@ -109,71 +115,15 @@ export function TubingInstructionDiagram({
     return `${value.toFixed(2)} m`;
   }
 
-  // Screen boundaries and reducers share the SAME right-hand label lane.
-  // Place them together so neither screen boxes nor reducer text can collide.
-  const METER_BOX_HEIGHT = 26;
-  const METER_BOX_WIDTH = 70;
-  const LABEL_GAP = 5;
-  const LABEL_LEFT = tubingX + tubingWidth + 40;
-  const LEADER_ELBOW_X = tubingX + tubingWidth + 25;
-  const MAX_LABEL_BOTTOM = boreholeBottomY + 13;
-  const MIN_LABEL_TOP = boreholeY - 4;
-
-  type LabelItem = {
-    key: string;
-    anchorY: number;
-    height: number;
-    preferredTop: number;
-  };
-
-  const screenItems: LabelItem[] = callouts.map((callout, index) => ({
-    key: `screen-${index}`,
-    anchorY: callout.y,
-    height: METER_BOX_HEIGHT,
-    preferredTop: callout.y - METER_BOX_HEIGHT / 2,
-  }));
-  const reducerSegments = segments.filter((segment) => segment.shape === "wideCasing");
-  const reducerItems: LabelItem[] = reducerSegments.map((segment) => ({
-    key: `reducer-${segment.row.id}`,
-    anchorY: segment.y,
-    height: 17,
-    preferredTop: segment.y - 8.5,
-  }));
-
-  const orderedLabels = [...screenItems, ...reducerItems].sort(
-    (first, second) => first.anchorY - second.anchorY || first.key.localeCompare(second.key),
-  );
-
-  // First fit in depth order, then shift the entire group back inside the
-  // drawable extent. A second reverse pass keeps the last item in range.
-  const positionsOfLabels: number[] = [];
-  for (const label of orderedLabels) {
-    const previous = orderedLabels[positionsOfLabels.length - 1];
-    const bottomOfPrevious = previous
-      ? positionsOfLabels[positionsOfLabels.length - 1] + previous.height + LABEL_GAP
-      : MIN_LABEL_TOP;
-    positionsOfLabels.push(Math.max(label.preferredTop, bottomOfPrevious));
-  }
-  if (orderedLabels.length > 0) {
-    const lastIndex = orderedLabels.length - 1;
-    const excess = positionsOfLabels[lastIndex] + orderedLabels[lastIndex].height - MAX_LABEL_BOTTOM;
-    if (excess > 0) {
-      positionsOfLabels[lastIndex] -= excess;
-      for (let index = lastIndex - 1; index >= 0; index -= 1) {
-        positionsOfLabels[index] = Math.min(
-          positionsOfLabels[index],
-          positionsOfLabels[index + 1] - orderedLabels[index].height - LABEL_GAP,
-        );
-      }
-      if (positionsOfLabels[0] < MIN_LABEL_TOP) {
-        const shift = MIN_LABEL_TOP - positionsOfLabels[0];
-        for (let index = 0; index <= lastIndex; index += 1) {
-          positionsOfLabels[index] += shift;
-        }
-      }
-    }
-  }
-  const labelTops = new Map(orderedLabels.map((label, index) => [label.key, positionsOfLabels[index]]));
+  const { LABEL_LEFT, LEADER_ELBOW_X, reducerSegments, labelTops } =
+    tubingDiagramLabelLane({
+      callouts,
+      segments,
+      tubingX,
+      tubingWidth,
+      boreholeY,
+      boreholeBottomY,
+    });
 
   function labelLeader(anchorY: number, targetY: number, color: string) {
     return (
@@ -357,78 +307,14 @@ export function TubingInstructionDiagram({
           )}
 
           {/* Legend */}
-          {/* PVC хоолой/PVC Casing */}
-          <rect
-            x={boreholeX - 65}
-            y={boreholeHeight + 45}
-            width="14"
-            height="14"
-            fill={`url(#${pvcPatternId})`}
-            stroke="#000"
+          <TubingDiagramLegend
+            boreholeX={boreholeX}
+            boreholeHeight={boreholeHeight}
+            pvcPatternId={pvcPatternId}
+            wellHeadCapPatternId={wellHeadCapPatternId}
+            screenPatternId={screenPatternId}
+            bottomCapPatternId={bottomCapPatternId}
           />
-
-          <text
-            x={boreholeX - 45}
-            y={boreholeHeight + 55}
-            fontSize="9"
-            fill="#000"
-          >
-            {t("sheet.pvcCasing")}
-          </text>
-          {/* Замер / Seba Wellhead Cap */}
-          <rect
-            x={boreholeX + 65}
-            y={boreholeHeight + 45}
-            width="14"
-            height="14"
-            fill={`url(#${wellHeadCapPatternId})`}
-            stroke="#000"
-          />
-
-          <text
-            x={boreholeX + 85}
-            y={boreholeHeight + 55}
-            fontSize="9"
-            fill="#000"
-          >
-            {t("sheet.wellheadCap")}
-          </text>
-          {/* Шүүр / Screen */}
-          <rect
-            x={boreholeX - 65}
-            y={boreholeHeight + 64}
-            width="14"
-            height="14"
-            fill={`url(#${screenPatternId})`}
-            stroke="#000"
-          />
-
-          <text
-            x={boreholeX - 45}
-            y={boreholeHeight + 75}
-            fontSize="9"
-            fill="#000"
-          >
-            {t("sheet.screen")}
-          </text>
-          {/* Ёроолын таг / Bottom Cap */}
-          <rect
-            x={boreholeX + 65}
-            y={boreholeHeight + 64}
-            width="14"
-            height="14"
-            fill={`url(#${bottomCapPatternId})`}
-            stroke="#000"
-          />
-
-          <text
-            x={boreholeX + 85}
-            y={boreholeHeight + 75}
-            fontSize="9"
-            fill="#000"
-          >
-            {t("sheet.bottomCap")}
-          </text>
         </g>
       </svg>
     </div>
