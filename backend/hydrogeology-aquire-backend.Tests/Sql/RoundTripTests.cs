@@ -36,8 +36,15 @@ public class RoundTripTests
         var db = Database();
         var log = CaliperLog();
         log.Readings = Enumerable.Range(0, N).Select(i => new CaliperReading { Id = $"R{i}", Depth = i / 10m, Caliper = 300m }).ToList();
-        await new CaliperRepository(db).SaveCaliperLogAsync(log);
-        AssertTrips(db, commands: N + 4, connections: 2);
+
+        // The readings now go through SqlBulkCopy, which needs a real
+        // SqlConnection, so the scripted save stops there. Recorded: the
+        // MERGE, the id lookup and the delete. On SQL Server the bulk load
+        // adds a fixed couple of round trips (metadata + data, whatever N
+        // is) and the re-read one more: about 6 in total, was N + 4.
+        await Assert.ThrowsAsync<InvalidCastException>(
+            () => new CaliperRepository(db).SaveCaliperLogAsync(log));
+        AssertTrips(db, commands: 3, connections: 1);
     }
 
     [Fact]

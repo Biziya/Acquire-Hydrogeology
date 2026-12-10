@@ -1,5 +1,6 @@
 using Dapper;
 using hydrogeology_aquire_backend.Infrastructure.Data;
+using Microsoft.Data.SqlClient;
 
 namespace hydrogeology_aquire_backend.Features.Caliper
 {
@@ -90,14 +91,6 @@ SELECT Id FROM dbo.HG_CaliperLog WHERE DrillHoleId = @DrillHoleId;";
             const string deleteReadingsSql = @"
 DELETE FROM dbo.HG_CaliperReading WHERE CaliperLogId = @CaliperLogId;";
 
-            const string insertReadingSql = @"
-INSERT INTO dbo.HG_CaliperReading
-    (Id, CaliperLogId, Depth, Caliper, ImportedCaliper,
-     IsFilled, IsEdited, IsSeed)
-VALUES
-    (@Id, @CaliperLogId, @Depth, @Caliper, @ImportedCaliper,
-     @IsFilled, @IsEdited, @IsSeed);";
-
             using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
             using var transaction = connection.BeginTransaction();
 
@@ -138,40 +131,20 @@ VALUES
                     deleteReadingsSql, new { CaliperLogId = logId },
                     transaction, cancellationToken: cancellationToken));
 
-                /*
-                 * A repeated depth is dropped rather than inserted. The
-                 * clustered index is unique on (CaliperLogId, Depth), so a
-                 * malformed LAS with a duplicated depth would otherwise fail
-                 * the whole save; and keeping both would double-count that
-                 * step's volume into every total on the page. First one wins,
-                 * which is the one the page is already showing.
-                 */
-                var seenDepths = new HashSet<decimal>();
+                // Repeated depths are dropped here; see ToDataTable.
+                var readings = CaliperReadingBulkCopy.ToDataTable(
+                    caliperLog.Readings ?? new List<CaliperReading>(), logId);
 
-                var readingRows = (caliperLog.Readings ?? new List<CaliperReading>())
-                    .Where(reading => seenDepths.Add(reading.Depth))
-                    .Select(reading => new
-                    {
-                        Id = string.IsNullOrWhiteSpace(reading.Id)
-                            ? Guid.NewGuid().ToString()
-                            : reading.Id,
-                        CaliperLogId = logId,
-                        reading.Depth,
-                        reading.Caliper,
-                        reading.ImportedCaliper,
-                        reading.IsFilled,
-                        reading.IsEdited,
-                        reading.IsSeed,
-                    })
-                    .ToList();
-
-                if (readingRows.Count > 0)
+                if (readings.Rows.Count > 0)
                 {
-                    // Dapper sends these as one batched round trip, which
-                    // matters here: a LAS can run to several thousand rows.
-                    await connection.ExecuteAsync(new CommandDefinition(
-                        insertReadingSql, readingRows, transaction,
-                        cancellationToken: cancellationToken));
+                    // One bulk load instead of one INSERT per reading: a LAS
+                    // can run to several thousand rows. Same rows, same
+                    // transaction; see CaliperReadingBulkCopy.
+                    await CaliperReadingBulkCopy.WriteAsync(
+                        (SqlConnection)connection,
+                        (SqlTransaction)transaction,
+                        readings,
+                        cancellationToken);
                 }
 
                 transaction.Commit();

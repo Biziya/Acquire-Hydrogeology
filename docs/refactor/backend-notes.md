@@ -156,3 +156,26 @@ Health and User/Me stay covered by the original `EndpointTests`.
 Note: the old comment in CaliperRepository said Dapper sends the readings
 "as one batched round trip". It does not: Dapper executes the command once
 per element, which the harness confirms (504 commands for 500 readings).
+
+### B1 - Caliper readings: SqlBulkCopy
+
+- Before: N + 4 commands for N readings (504 for 500), measured.
+- After: 3 commands before the bulk load (measured: MERGE, id lookup,
+  delete) + one SqlBulkCopy (a fixed ~2 round trips: column metadata, then
+  the data stream; independent of N) + 1 re-read: about 6, constant.
+  The bulk part is analytic: SqlBulkCopy needs a real SqlConnection.
+- Same rows: `CaliperReadingBulkCopy.ToDataTable` is checked against the rows
+  the old per-row INSERTs sent (`Sql.Caliper.Save.json`), after rounding.
+- Semantics kept: same transaction; same columns and row order; duplicate
+  depths dropped first-wins as before; `CheckConstraints | FireTriggers |
+  KeepNulls` so CHECK constraints, triggers and explicit NULLs behave as for
+  INSERT; decimals rounded half away from zero to the DECIMAL(9,3) scale,
+  which is what SQL Server does to an INSERT parameter (bulk copy would
+  truncate instead).
+- Risks: (1) the DECIMAL(9,3) scale is now also written in C#; if the column
+  changes, `CaliperReadingBulkCopy.Scale` must change with it. (2) Bad data
+  fails differently: an over-long Id or an out-of-range value made INSERT
+  raise a SqlException that `SqlProblemDetailsHandler` maps to a message;
+  SqlBulkCopy may raise an InvalidOperationException instead (generic 500).
+  The controller already rejects negative depths. (3) Bulk copy timeout is
+  the default 30 s, like the per-command timeout before.

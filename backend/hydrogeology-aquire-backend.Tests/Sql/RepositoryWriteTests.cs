@@ -97,14 +97,44 @@ public class RepositoryWriteTests
         Verify("CompletionInstruction.Save", db);
     }
 
+    /// <summary>
+    /// Caliper readings now go through SqlBulkCopy, which needs a real
+    /// SqlConnection. So the table handed to it is compared with
+    /// Sql.Caliper.Save.json, recorded from the old one-INSERT-per-reading
+    /// code, with each decimal rounded to DECIMAL(9,3) the way SQL Server
+    /// converted those INSERT parameters.
+    /// </summary>
     [Fact]
-    public async Task Caliper_save_writes_its_readings()
+    public void Caliper_bulk_rows_match_what_the_per_row_inserts_stored()
     {
-        var db = Database();
         var log = CaliperLog();
         log.Readings.Add(new() { Id = "CR-3", Depth = 1.0m, Caliper = 999m });  // duplicate depth: dropped
         log.Readings.Add(new() { Id = "CR-4", Depth = 1.2345m, Caliper = 310.0006m, ImportedCaliper = null });
-        await new CaliperRepository(db).SaveCaliperLogAsync(log);
-        Verify("Caliper.Save", db);
+
+        var table = CaliperReadingBulkCopy.ToDataTable(log.Readings, log.Id);
+
+        var snapshot = JsonNode.Parse(File.ReadAllText(Path.Combine(
+            AppContext.BaseDirectory, "Characterization", "Snapshots", "Sql.Caliper.Save.json")))!;
+        var expected = snapshot["rows"]!["dbo.HG_CaliperReading"]!.AsArray();
+
+        Assert.Equal(expected.Count, table.Rows.Count);
+        for (var i = 0; i < expected.Count; i++)
+        {
+            foreach (var (column, cell) in expected[i]!.AsObject())
+            {
+                var value = cell!["value"];
+                object? stored = cell["dbType"]!.GetValue<string>() switch
+                {
+                    _ when value is null => null,
+                    "Decimal" => Math.Round(value.GetValue<decimal>(), 3, MidpointRounding.AwayFromZero),
+                    "Boolean" => value.GetValue<bool>(),
+                    _ => value.GetValue<string>(),
+                };
+                var actual = table.Rows[i][column];
+                Assert.Equal(stored, actual is DBNull ? null : actual);
+            }
+        }
+        Assert.Equal(310.001m, table.Rows[2]["Caliper"]);
+        Assert.Equal(1.235m, table.Rows[2]["Depth"]);
     }
 }
