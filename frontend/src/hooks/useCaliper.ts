@@ -85,10 +85,32 @@ export function useCaliper(
   const holeDefaultsRef = useRef(holeDefaults);
   holeDefaultsRef.current = holeDefaults;
 
+  /*
+   * The hole whose data is currently in state. When the page moves from
+   * one hole to another, the previous hole's rows, meta and log id must
+   * go: otherwise a hole with no stored log shows them, reads as dirty,
+   * and a save writes them under the new hole. Going from no hole to a
+   * hole keeps state, so a LAS imported before choosing a hole survives.
+   */
+  const loadedHoleIdRef = useRef<string | null>(null);
+
   // Loads whatever is stored for the hole. A 404 is "nothing imported
   // yet", not a failure, so the API helper returns null for it.
   useEffect(() => {
     if (!drillHoleId) return;
+
+    const previousHoleId = loadedHoleIdRef.current;
+    loadedHoleIdRef.current = drillHoleId;
+
+    if (previousHoleId && previousHoleId !== drillHoleId) {
+      setLogId("");
+      setRows([]);
+      setImportedRows([]);
+      setMeta(null);
+      setParameters(EMPTY_PARAMETERS);
+      setImportedDate(null);
+      setSavedSnapshot(null);
+    }
 
     let isCancelled = false;
 

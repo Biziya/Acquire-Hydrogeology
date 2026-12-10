@@ -23,7 +23,7 @@ import {
 
 import { tubingDiagramGeometry } from "../../utils/tubingDiagramGeometry.ts";
 import { TotalTubingLength } from "./helpers/TotalTubingLength";
-import { TotalSCreenLength } from "./helpers/TotalScreenLength";
+import { TotalScreenLength } from "./helpers/TotalScreenLength";
 import { AboveGroundLength } from "./helpers/AboveGroundLength";
 import { aboveGroundDepth } from "../../utils/tubingWarnings.ts";
 
@@ -234,7 +234,7 @@ export function TubingInstructionDiagram({
 
         <g transform={`translate(${startX} ${startY})`}>
           <TotalTubingLength totalIntervalLength={totalIntervalLength} />
-          <TotalSCreenLength totalScreenLength={totalScreenLength} />
+          <TotalScreenLength totalScreenLength={totalScreenLength} />
           <AboveGroundLength aboveGroundDepth={aboveGround} />
 
           {/* Ground line & text */}

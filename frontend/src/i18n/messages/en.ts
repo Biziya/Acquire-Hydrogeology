@@ -83,6 +83,7 @@ export const en = {
   "action.cancel": "Cancel",
   "action.edit": "Edit",
   "action.print": "Print",
+  "action.reload": "Reload",
 
   /* ---------------- general info ---------------- */
 
@@ -380,6 +381,10 @@ export const en = {
   "ui.wellCrossSectionShowingEachFillingZone": "Well cross-section showing each filling zone by depth",
   "ui.ground": "Ground",
   "ui.loading": "Loading...",
+  "ui.pageNotFound": "Page not found",
+  "ui.pageNotFoundHint": "There is no page at this address.",
+  "ui.unexpectedError": "Something went wrong",
+  "ui.unexpectedErrorHint": "This page could not be shown. Reload to try again.",
   "ui.typeToFilter": "Type to filter…",
   "ui.projectID": "Project ID",
   "ui.holeID": "Hole ID",

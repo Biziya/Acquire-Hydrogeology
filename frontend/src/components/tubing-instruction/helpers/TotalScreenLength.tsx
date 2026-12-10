@@ -3,7 +3,7 @@ interface Props {
   totalScreenLength: number;
 }
 
-export const TotalSCreenLength = ({ totalScreenLength }: Props) => {
+export const TotalScreenLength =({ totalScreenLength }: Props) => {
   const startX = 280;
   const startY = 50;
 

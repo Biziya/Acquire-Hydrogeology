@@ -6,7 +6,6 @@ import { useReactToPrint } from "react-to-print";
 import { Link } from "react-router-dom";
 
 import { ReamingInstructionReportView } from "../components/reaming-instruction/ReamingInstructionReportView";
-import { ReamingInstructionPrintView } from "../components/reaming-instruction/ReamingInstructionPrintView";
 import { LithologyLayerEditor } from "../components/helper/LithologyLayerEditor";
 
 import { useSelectedHoleStore } from "../store/useSelectedDrillholeStore";
@@ -38,15 +37,8 @@ export function ReamingInstructionPage() {
     rigs,
     diameters,
 
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isDiametersLoading,
-
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    diametersError,
+    isReferenceLoading,
+    referenceError,
   } = useReference();
 
   const {
@@ -117,20 +109,6 @@ export function ReamingInstructionPage() {
     rig,
     reamingDiameter,
   ]);
-
-  const isReferenceLoading = [
-    isSubcontractorsLoading,
-    isEmployeesLoading,
-    isRigsLoading,
-    isDiametersLoading,
-  ].some(Boolean);
-
-  const referenceError = [
-    subcontractorsError,
-    employeesError,
-    rigsError,
-    diametersError,
-  ].find(Boolean);
 
   const handlePrint = useReactToPrint({
     contentRef: printRef,
@@ -368,7 +346,7 @@ export function ReamingInstructionPage() {
       )}
 
       <div className="fixed left-[-9999px] top-0">
-        <ReamingInstructionPrintView
+        <ReamingInstructionReportView
           printRef={printRef}
           data={data}
           lithologyLayers={lithologyLayers}

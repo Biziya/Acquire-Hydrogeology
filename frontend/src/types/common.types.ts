@@ -6,8 +6,6 @@ export type { CompletionPhaseCategory };
 
 export type Id = string;
 
-export type Unit = "m" | "mm" | "inch" | "kg" | "l" | "%" | string;
-
 /**
  * Where a piece of casing equipment sits in the well.
  *
@@ -64,21 +62,6 @@ export type CasingLength = {
   kind?: string | null;
   sortOrder?: number | null;
 };
-
-export type SelectOption = {
-  label: string;
-  value: string;
-};
-
-export type SectionColor =
-  | "blue"
-  | "peach"
-  | "green"
-  | "yellow"
-  | "gray"
-  | "white";
-
-export type FormMode = "view" | "edit";
 
 /**
  * A project, which is now nothing more than a code.

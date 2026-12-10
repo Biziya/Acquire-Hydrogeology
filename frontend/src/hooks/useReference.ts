@@ -7,9 +7,8 @@ import { useReferenceDataStore } from "../store/useReferenceDataStore";
  *
  * Reference data arrives from the API as one aggregate, so there is a single
  * request behind all of these lists and therefore a single loading flag and a
- * single error. The per-entity aliases (`isClientsLoading`, `clientsError`,
- * ...) are kept because pages read them, but they all resolve to that one
- * state - there is no such thing as clients having loaded while rigs have not.
+ * single error - there is no such thing as clients having loaded while rigs
+ * have not.
  */
 export function useReference() {
   const clients = useReferenceDataStore((state) => state.clients);
@@ -104,49 +103,5 @@ export function useReference() {
 
     reloadReferenceData,
     reloadProjects,
-
-    // ---------------------------------------------------------------------
-    // Per-entity aliases. One request backs all of them; these exist so
-    // pages written against the old twelve-endpoint store keep working.
-    // ---------------------------------------------------------------------
-    isClientsLoading: isReferenceLoading,
-    isSubcontractorsLoading: isReferenceLoading,
-    isSuppliersLoading: isReferenceLoading,
-    isEmployeesLoading: isReferenceLoading,
-    isRigsLoading: isReferenceLoading,
-    isScreenMaterialsLoading: isReferenceLoading,
-    isScreenSlotsLoading: isReferenceLoading,
-    isGravelSizesLoading: isReferenceLoading,
-    isClayPlugTypesLoading: isReferenceLoading,
-    isThreadTypesLoading: isReferenceLoading,
-    isDiametersLoading: isReferenceLoading,
-    isCasingEquipmentsLoading: isReferenceLoading,
-
-    clientsError: referenceError,
-    subcontractorsError: referenceError,
-    suppliersError: referenceError,
-    employeesError: referenceError,
-    rigsError: referenceError,
-    screenMaterialsError: referenceError,
-    screenMaterialError: referenceError,
-    screenSlotsError: referenceError,
-    gravelSizesError: referenceError,
-    clayPlugTypesError: referenceError,
-    threadTypesError: referenceError,
-    diametersError: referenceError,
-    casingEquipmentsError: referenceError,
-
-    reloadClients: reloadReferenceData,
-    reloadSubContractors: reloadReferenceData,
-    reloadSuppliers: reloadReferenceData,
-    reloadEmployees: reloadReferenceData,
-    reloadRigs: reloadReferenceData,
-    reloadScreenMaterials: reloadReferenceData,
-    reloadScreenSlots: reloadReferenceData,
-    reloadGravelSizes: reloadReferenceData,
-    reloadClayPlugTypes: reloadReferenceData,
-    reloadThreadTypes: reloadReferenceData,
-    reloadDiameters: reloadReferenceData,
-    reloadCasingEquipments: reloadReferenceData,
   };
 }

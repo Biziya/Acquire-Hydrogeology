@@ -7,13 +7,6 @@
 export const ENDPOINTS = {
   project: {
     getAll: "/Project/GetProjects",
-    getByHoleId: (holeId: string) => `/Project/GetProjectByHoleId/${holeId}`,
-  },
-
-  drillHole: {
-    getByProject: (projectId: string) =>
-      `/DrillHole/GetDrillHolesByProject/${projectId}`,
-    getById: (holeId: string) => `/DrillHole/GetDrillHoleById/${holeId}`,
   },
 
   /**

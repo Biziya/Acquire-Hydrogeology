@@ -87,8 +87,3 @@ export interface InputReportModel {
   developments: InputReportDevelopment[];
   additionalWork: InputReportAdditionalWork[];
 }
-
-/** A development run with its derived duration in hours. */
-export interface DerivedInputReportDevelopment extends InputReportDevelopment {
-  durationHours: number | null;
-}

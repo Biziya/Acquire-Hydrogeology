@@ -14,7 +14,6 @@ export const FIXED_CHROME_PX = 259;
 
 /** A4 paper size at 96 CSS px per inch, not available content after margins. */
 export const A4_PORTRAIT_PRINTABLE_PX = 1123;
-export const A4_LANDSCAPE_PRINTABLE_PX = 794;
 
 export function fitsOnePage(
   rows: number,

@@ -69,7 +69,7 @@ export function LogCompletionPage() {
   } = useLogCompletion(hole?.holeId);
 
   const phaseById = useMemo(
-    () => new Map(completionPhases.map((phase: any) => [phase.id, phase])),
+    () => new Map(completionPhases.map((phase) => [phase.id, phase])),
     [completionPhases],
   );
 
@@ -88,7 +88,7 @@ export function LogCompletionPage() {
    */
   const phaseOptions = useMemo(
     () =>
-      completionPhases.map((phase: any) => ({
+      completionPhases.map((phase) => ({
         value: phase.id,
         label: phase.name,
         group: phase.category,
@@ -139,13 +139,13 @@ export function LogCompletionPage() {
   const phaseNames = useMemo(
     () =>
       completionPhases
-        .map((phase: any) => String(phase.name ?? ""))
+        .map((phase) => String(phase.name ?? ""))
         .filter((name: string) => name !== ""),
     [completionPhases],
   );
 
   const totalWeightKg = derivedEntries.reduce(
-    (total: number, entry: any) => total + (entry.weightKg ?? 0),
+    (total, entry) => total + (entry.weightKg ?? 0),
     0,
   );
 
@@ -362,7 +362,7 @@ export function LogCompletionPage() {
                       </tr>
                     )}
 
-                    {derivedEntries.map((entry: any, index: number) => {
+                    {derivedEntries.map((entry, index) => {
                       const phase = entry.phaseId
                         ? phaseById.get(entry.phaseId)
                         : undefined;

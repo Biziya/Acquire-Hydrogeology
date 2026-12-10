@@ -25,7 +25,8 @@ export function convertInchToMm(inchValue: string): string {
     decimalInch = Number(trimmed);
   }
 
-  if (Number.isNaN(decimalInch)) return "";
+  // Not a number, or a zero denominator ("1/0" is Infinity): show nothing.
+  if (!Number.isFinite(decimalInch)) return "";
 
   return (decimalInch * 25.4).toFixed(2);
 }
