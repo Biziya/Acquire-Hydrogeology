@@ -13,6 +13,7 @@ using hydrogeology_aquire_backend.Features.LogCompletion;
 using hydrogeology_aquire_backend.Features.Project;
 using hydrogeology_aquire_backend.Features.ReferenceData;
 using hydrogeology_aquire_backend.Features.ReferenceTables;
+using hydrogeology_aquire_backend.Features.WellcadImport;
 using hydrogeology_aquire_backend.Features.TubingInstruction;
 using hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 
@@ -48,6 +49,7 @@ public sealed class CharacterizationApp : IDisposable
                 Replace<IAirliftRepository>(services, new FakeAirliftRepository(Calls));
                 Replace<IReferenceDataRepository>(services, new FakeReferenceDataRepository(Calls));
                 Replace<IReferenceTableRepository>(services, new FakeReferenceTableRepository(Calls));
+                Replace<IWellcadImportRepository>(services, new FakeWellcadImportRepository(Calls));
             }));
     }
 

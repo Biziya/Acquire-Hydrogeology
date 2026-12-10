@@ -1,0 +1,57 @@
+{
+  "request": "POST /api/WellcadImport/SaveSelectedFields",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "drillHoleId": "DH-002",
+    "sourceWellId": "DH-002",
+    "sourceFileName": "",
+    "importedAtUtc": "2024-03-04T05:06:07",
+    "fields": {
+      "topScreenRealisedM": 80,
+      "bottomScreenRealisedM": 110,
+      "finalDepthM": 121,
+      "cementPlugTopM": 1.5,
+      "clayPlugTopM": 70,
+      "gravelTopM": 75
+    },
+    "inputReportUpdated": false
+  },
+  "calls": [
+    {
+      "repository": "WellcadImport",
+      "method": "SaveAsync",
+      "args": [
+        "DH-002",
+        "DH-002",
+        "",
+        [
+          {
+            "key": "FinalDepthM",
+            "value": 121
+          },
+          {
+            "key": "ClayPlugTopM",
+            "value": 70
+          },
+          {
+            "key": "CementPlugTopM",
+            "value": 1.5
+          },
+          {
+            "key": "GravelTopM",
+            "value": 75
+          },
+          {
+            "key": "BottomScreenRealisedM",
+            "value": 110
+          },
+          {
+            "key": "TopScreenRealisedM",
+            "value": 80
+          }
+        ]
+      ]
+    }
+  ]
+}

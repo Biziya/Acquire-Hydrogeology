@@ -1,6 +1,7 @@
 using hydrogeology_aquire_backend.Features.Airlift;
 using hydrogeology_aquire_backend.Features.ReferenceData;
 using hydrogeology_aquire_backend.Features.ReferenceTables;
+using hydrogeology_aquire_backend.Features.WellcadImport;
 
 namespace hydrogeology_aquire_backend.Tests.Characterization.Fakes;
 
@@ -119,5 +120,50 @@ internal sealed class FakeReferenceTableRepository(CallLog log) : FakeRepository
             };
         }
         return row;
+    }
+}
+
+/// <summary>
+/// DH-404 is not in the collar view, DH-DUP is in two projects; any other
+/// hole saves, and only <see cref="Samples.HoleId"/> has an Input Report.
+/// </summary>
+internal sealed class FakeWellcadImportRepository(CallLog log) : FakeRepository(log, "WellcadImport"), IWellcadImportRepository
+{
+    public const string DuplicateHoleId = "DH-DUP";
+
+    public Task<SavedWellcadRow?> GetAsync(string drillHoleId, CancellationToken cancellationToken = default)
+    {
+        Record(nameof(GetAsync), drillHoleId);
+        return Task.FromResult(drillHoleId == Samples.HoleId
+            ? new SavedWellcadRow
+            {
+                DrillHoleId = Samples.HoleId, SourceWellId = "DH-001_", SourceFileName = "dh001.wcl",
+                ImportedAtUtc = Samples.Modified, TopScreenRealisedM = 80.25m, BottomScreenRealisedM = 110.5m,
+                FinalDepthM = null, CementPlugTopM = 1.5m, ClayPlugTopM = null, GravelTopM = 75m,
+            }
+            : null);
+    }
+
+    public Task<WellcadSaveResult> SaveAsync(
+        string drillHoleId, string sourceWellId, string sourceFileName,
+        IReadOnlyList<KeyValuePair<string, decimal>> columns, CancellationToken cancellationToken = default)
+    {
+        Record(nameof(SaveAsync), drillHoleId, sourceWellId, sourceFileName, columns);
+        if (drillHoleId == Samples.MissingHoleId)
+            return Task.FromResult(new WellcadSaveResult(WellcadSaveStatus.HoleNotFound, null, false));
+        if (drillHoleId == DuplicateHoleId)
+            return Task.FromResult(new WellcadSaveResult(WellcadSaveStatus.HoleInSeveralProjects, null, false));
+
+        var values = columns.ToDictionary(pair => pair.Key, pair => (decimal?)pair.Value);
+        decimal? Get(string column) => values.TryGetValue(column, out var value) ? value : null;
+        var row = new SavedWellcadRow
+        {
+            DrillHoleId = drillHoleId, SourceWellId = sourceWellId, SourceFileName = sourceFileName,
+            ImportedAtUtc = Samples.Created,
+            TopScreenRealisedM = Get("TopScreenRealisedM"), BottomScreenRealisedM = Get("BottomScreenRealisedM"),
+            FinalDepthM = Get("FinalDepthM"), CementPlugTopM = Get("CementPlugTopM"),
+            ClayPlugTopM = Get("ClayPlugTopM"), GravelTopM = Get("GravelTopM"),
+        };
+        return Task.FromResult(new WellcadSaveResult(WellcadSaveStatus.Saved, row, drillHoleId == Samples.HoleId));
     }
 }

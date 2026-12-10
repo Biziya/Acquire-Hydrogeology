@@ -1,0 +1,23 @@
+{
+  "request": "POST /api/WellcadImport/SaveSelectedFields",
+  "status": 404,
+  "contentType": "text/plain; charset=utf-8",
+  "body": "Drillhole is not present in the HydroWorkspace project list.",
+  "calls": [
+    {
+      "repository": "WellcadImport",
+      "method": "SaveAsync",
+      "args": [
+        "DH-404",
+        "DH-404",
+        "",
+        [
+          {
+            "key": "FinalDepthM",
+            "value": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

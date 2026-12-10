@@ -1,0 +1,27 @@
+{
+  "request": "GET /api/WellcadImport/GetSavedWellcadFields/DH-001",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "drillHoleId": "DH-001",
+    "sourceWellId": "DH-001_",
+    "sourceFileName": "dh001.wcl",
+    "importedAtUtc": "2024-05-06T07:08:09",
+    "fields": {
+      "topScreenRealisedM": 80.25,
+      "bottomScreenRealisedM": 110.5,
+      "cementPlugTopM": 1.5,
+      "gravelTopM": 75
+    },
+    "inputReportUpdated": false
+  },
+  "calls": [
+    {
+      "repository": "WellcadImport",
+      "method": "GetAsync",
+      "args": [
+        "DH-001"
+      ]
+    }
+  ]
+}
