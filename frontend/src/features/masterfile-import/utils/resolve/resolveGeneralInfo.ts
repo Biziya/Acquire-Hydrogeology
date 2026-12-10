@@ -1,6 +1,6 @@
 // The General_Info sheet, resolved to a GeneralInfo record.
 
-import type { ParsedMasterfile } from "../parseMasterfile.ts";
+import type { ParsedMasterfile } from "../masterfileTypes.ts";
 
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 import type { GeneralInfo } from "#shared/types/generalInfo.types.ts";

@@ -1,7 +1,8 @@
 // Workbook-level checks: the masterfile version, the sheets present,
 // which drillhole the file is for, and whether that hole has a depth.
 
-import { normaliseHoleId, type ParsedMasterfile } from "../parseMasterfile.ts";
+import { normaliseHoleId } from "../parseMasterfile.ts";
+import type { ParsedMasterfile } from "../masterfileTypes.ts";
 
 import type { Drillhole, Project } from "#shared/types/common.types.ts";
 

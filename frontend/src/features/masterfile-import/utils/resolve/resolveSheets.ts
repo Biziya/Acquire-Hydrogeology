@@ -1,7 +1,7 @@
 // The per-hole sheets after General Info: tubing, caliper, completion
 // log and input report, each resolved to the model the API accepts.
 
-import type { ParsedMasterfile } from "../parseMasterfile.ts";
+import type { ParsedMasterfile } from "../masterfileTypes.ts";
 
 import type { Drillhole } from "#shared/types/common.types.ts";
 import type { TubingInstructionModel } from "#features/tubing-instruction/types.ts";

@@ -13,7 +13,7 @@
 // Kept free of imports beyond types and the parser so it can be unit
 // tested directly.
 
-import type { ParsedMasterfile } from "./parseMasterfile.ts";
+import type { ParsedMasterfile } from "./masterfileTypes.ts";
 
 import type { Project } from "#shared/types/common.types.ts";
 

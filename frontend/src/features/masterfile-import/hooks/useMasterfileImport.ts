@@ -26,7 +26,7 @@ import type {
   ResolvedMasterfile,
 } from "../utils/resolve/types";
 
-import type { ParsedMasterfile } from "../utils/parseMasterfile";
+import type { ParsedMasterfile } from "../utils/masterfileTypes";
 
 import type { Project } from "#shared/types/common.types.ts";
 
