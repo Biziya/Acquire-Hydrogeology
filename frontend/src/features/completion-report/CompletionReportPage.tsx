@@ -2,11 +2,11 @@ import { LocalizedText } from "#shared/i18n/LocalizedText.tsx";
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { useMemo } from "react";
 
-import { useCompletionInstruction } from "../hooks/useCompletionInstruction";
+import { useCompletionInstruction } from "../../hooks/useCompletionInstruction";
 import { useInputReport } from "#features/input-report/useInputReport.ts";
 import { useLogCompletion } from "#features/log-completion/hooks/useLogCompletion.ts";
 import { useReference } from "#shared/hooks/useReference.ts";
-import { useTubingInstruction } from "../hooks/useTubingInstruction";
+import { useTubingInstruction } from "../../hooks/useTubingInstruction";
 import { useSelectedHoleStore } from "#shared/store/useSelectedDrillholeStore.ts";
 
 import {
@@ -27,7 +27,7 @@ import { useReactToPrint } from "react-to-print";
 import {
   CompletionReportSheet,
   type CompletionReportSheetData,
-} from "../components/completion-report/CompletionReportSheet";
+} from "./CompletionReportSheet";
 import { Button, ButtonLink } from "#shared/ui/Button.tsx";
 import { formatCoordinate } from "#shared/utils/format.ts";
 import { employeeNameById } from "#shared/utils/employeeName.ts";

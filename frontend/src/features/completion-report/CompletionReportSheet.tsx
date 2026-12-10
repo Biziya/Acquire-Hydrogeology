@@ -12,7 +12,7 @@ import {
   formatNumber,
 } from "#shared/utils/format.ts";
 import { Fragment } from "react";
-import { groupRowsByPrefix } from "../../utils/phaseGrouping.ts";
+import { groupRowsByPrefix } from "./phaseGrouping.ts";
 
 /**
  * The Completion Report as the masterfile prints it: one A4 page.
