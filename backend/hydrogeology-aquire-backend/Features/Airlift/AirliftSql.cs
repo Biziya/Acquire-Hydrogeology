@@ -39,6 +39,19 @@ SELECT Id, AirliftReportId, Sequence, Kind, Label, FromTime,
 FROM dbo.HG_AirliftStep WHERE AirliftReportId = @Id
 ORDER BY Sequence;";
 
+        /// <summary>
+        /// GetById for the newest session of a hole (in ListByDrillHoleId's
+        /// order), in one batch instead of the list query followed by GetById.
+        /// @Id is declared NVARCHAR(4000), the type Dapper gave the @Id parameter
+        /// of that second call, and both SELECTs use the one value, as before.
+        /// </summary>
+        public const string GetLatestByDrillHoleId = @"
+DECLARE @Id NVARCHAR(4000) = (
+    SELECT TOP 1 Id FROM dbo.HG_AirliftReport
+    WHERE DrillHoleId = @DrillHoleId
+    ORDER BY HeaderDate DESC, CreatedDate DESC, Id DESC);
+" + GetById;
+
         public const string LockForDelete = @"
 SELECT Id FROM dbo.HG_AirliftReport WITH (UPDLOCK, HOLDLOCK)
 WHERE Id = @ReportId AND DrillHoleId = @DrillHoleId;";

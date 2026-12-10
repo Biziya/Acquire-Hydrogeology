@@ -62,13 +62,16 @@ public class RoundTripTests
     public async Task Airlift_latest_session_for_a_hole()
     {
         var db = Database();
-        db.Results.Insert(0, ("ORDER BY HeaderDate DESC", _ => new[]
+        db.Results.Insert(0, ("SELECT Id, DrillHoleId, HeaderDate, CreatedDate, ModifiedDate", _ => new[]
         {
             Table("Id, DrillHoleId, HeaderDate, CreatedDate, ModifiedDate",
                 new object?[] { AirliftReportId, HoleId, "2024-04-05", Created, null }),
         }));
         await new AirliftRepository(db).GetAirliftReportByDrillHoleIdAsync(HoleId);
-        AssertTrips(db, commands: 2, connections: 2);
+        // One batch on one connection (was the list query, then GetById on a
+        // second connection).
+        AssertTrips(db, commands: 1, connections: 1);
+        Assert.Equal(new[] { "@DrillHoleId" }, db.Commands[0].Parameters.Select(p => "@" + p.Name.TrimStart('@')));
     }
 
     [Fact]

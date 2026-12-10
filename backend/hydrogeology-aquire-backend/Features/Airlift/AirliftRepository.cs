@@ -28,28 +28,28 @@ namespace hydrogeology_aquire_backend.Features.Airlift
             return rows.ToList();
         }
 
-        public async Task<AirliftReport?> GetAirliftReportByIdAsync(
-            string reportId, CancellationToken cancellationToken = default)
+        public Task<AirliftReport?> GetAirliftReportByIdAsync(
+            string reportId, CancellationToken cancellationToken = default) =>
+            ReadReportAsync(AirliftSql.GetById, new { Id = reportId }, cancellationToken);
+
+        public Task<AirliftReport?> GetAirliftReportByDrillHoleIdAsync(
+            string drillHoleId, CancellationToken cancellationToken = default) =>
+            // Compatibility for other existing pages: the latest session only.
+            ReadReportAsync(AirliftSql.GetLatestByDrillHoleId, new { DrillHoleId = drillHoleId }, cancellationToken);
+
+        /// <summary>One report and its steps, from a GetById-shaped batch.</summary>
+        private async Task<AirliftReport?> ReadReportAsync(
+            string sql, object parameters, CancellationToken cancellationToken)
         {
             using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
             using var multi = await connection.QueryMultipleAsync(
-                new CommandDefinition(AirliftSql.GetById, new { Id = reportId }, cancellationToken: cancellationToken));
+                new CommandDefinition(sql, parameters, cancellationToken: cancellationToken));
             var row = (await multi.ReadAsync<AirliftReportRow>()).FirstOrDefault();
             var steps = (await multi.ReadAsync<AirliftStep>()).ToList();
             if (row is null) return null;
             var report = row.ToModel();
             report.Steps = steps;
             return report;
-        }
-
-        public async Task<AirliftReport?> GetAirliftReportByDrillHoleIdAsync(
-            string drillHoleId, CancellationToken cancellationToken = default)
-        {
-            // Compatibility for other existing pages: the latest session only.
-            var sessions = await ListAirliftReportsByDrillHoleIdAsync(drillHoleId, cancellationToken);
-            return sessions.Count == 0
-                ? null
-                : await GetAirliftReportByIdAsync(sessions[0].Id, cancellationToken);
         }
 
         /// <summary>

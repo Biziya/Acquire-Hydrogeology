@@ -233,3 +233,19 @@ Measured, N = 500 children per set:
   example 06_ReferenceTableEditing.sql) is now picked up after an app
   restart rather than on the next page load. The cached HashSets are shared;
   the only consumer (`ReferenceTableSchemaAdjuster`) only reads them.
+
+### B4 - Airlift latest session for a hole
+
+- Before: `GetAirliftReportByDrillHoleIdAsync` listed every session of the hole
+  (connection 1), then called `GetAirliftReportByIdAsync` for the newest
+  (connection 2): measured 2 commands, 2 connections.
+- After: one batch, `DECLARE @Id NVARCHAR(4000) = (SELECT TOP 1 Id ... ORDER BY
+  HeaderDate DESC, CreatedDate DESC, Id DESC)` followed by the unchanged
+  GetById text: measured 1 command, 1 connection.
+- Same result: same ordering as the list query; NVARCHAR(4000) is the type
+  Dapper gave the string `@Id` parameter of the old second call (no
+  assumption about the column type, which the obsolete Database/*.sql may not
+  match); both SELECTs use the one value, so header and steps always belong
+  to the same session; no session -> NULL -> no row -> null, as before.
+- Risk: low. A session created between the two old calls could have been
+  missed by the old code; the new batch narrows that window.
