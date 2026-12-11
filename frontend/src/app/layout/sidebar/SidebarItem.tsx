@@ -39,7 +39,9 @@ export function SidebarItem({
         active={active}
         blockedReason={blockedReason}
         href={href}
-        ctx={ctx}
+        renderChild={(child) => (
+          <SidebarItem item={child} depth={1} ctx={{ ...ctx, collapsed: false }} />
+        )}
       />
     );
   }

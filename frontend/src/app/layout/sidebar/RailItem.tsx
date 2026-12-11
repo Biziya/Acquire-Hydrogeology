@@ -11,9 +11,7 @@ import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";
 
 import type { NavItem } from "../menuItems.ts";
-import { SidebarItem } from "./SidebarItem.tsx";
 import { NavIcon } from "./NavIcon.tsx";
-import type { SidebarContext } from "./sidebarResolve.ts";
 import { navSectionTitle, navTooltip } from "./styles.ts";
 
 /**
@@ -31,7 +29,7 @@ export function RailItem({
   active,
   blockedReason,
   href,
-  ctx,
+  renderChild,
 }: {
   item: NavItem;
   label: string;
@@ -39,7 +37,8 @@ export function RailItem({
   active: boolean;
   blockedReason: string | undefined;
   href: string | undefined;
-  ctx: SidebarContext;
+  /** Draws one flyout entry; SidebarItem passes itself in, so the two files do not import each other. */
+  renderChild: (child: NavItem) => ReactNode;
 }) {
   const flyoutId = useId();
   const wrap = useRef<HTMLDivElement>(null);
@@ -158,7 +157,7 @@ export function RailItem({
         <ul className="px-2">
           {childItems.map((child) => (
             <li key={child.labelKey}>
-              <SidebarItem item={child} depth={1} ctx={{ ...ctx, collapsed: false }} />
+              {renderChild(child)}
             </li>
           ))}
         </ul>
