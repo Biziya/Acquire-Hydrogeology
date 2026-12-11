@@ -5,12 +5,12 @@
 - [x] a1: path aliases + `shared/` moves
 - [x] a2: `app/` moves
 - [x] a3: one commit per feature into `features/`
-- [ ] a4: backend feature folders
-- [ ] b: split oversized files (frontend + backend)
-- [ ] c: dead and over-wrapped code
-- [ ] d: performance fixes (frontend F1–F14, backend B1–B5)
-- [ ] e: lint rules that protect the structure
-- [ ] Phase 3: verify and write `03-report.md`
+- [x] a4: backend feature folders
+- [x] b: split oversized files (frontend + backend)
+- [x] c: dead and over-wrapped code
+- [x] d: performance fixes (frontend F1–F14, backend B1–B5); F5, F6, F7, F9, F10, F12 skipped, see `03-report.md`
+- [x] e: lint rules that protect the structure
+- [x] Phase 3: verify and write `03-report.md`
 
 The full move map (every file, old → new) is in `01-move-map.md`.
 
