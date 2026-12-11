@@ -70,6 +70,8 @@
   --text-nav-status--line-height: 1.4;
   --text-nav-version: 13px;
   --text-nav-version--line-height: 1.4;
+  --text-nav-badge: 11px;
+  --text-nav-badge--line-height: 1.2;
 }
 
 /* ------------------------------------------------------------------ */

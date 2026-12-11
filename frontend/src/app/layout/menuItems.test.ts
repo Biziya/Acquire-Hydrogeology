@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { menuItems } from "./menuItems.ts";
+import { matchesPath, menuItems } from "./menuItems.ts";
 import { en } from "#shared/i18n/messages/en.ts";
 
 const byKey = (key: string) => menuItems.find((item) => item.labelKey === key);
@@ -8,7 +8,7 @@ const byKey = (key: string) => menuItems.find((item) => item.labelKey === key);
 test("sidebar follows the proposed section order", () => {
   assert.deepEqual(menuItems.map((item) => item.labelKey), [
     "nav.overview", "nav.wellPassport", "nav.instructions",
-    "nav.fieldData", "nav.invoice", "nav.referenceTables",
+    "nav.fieldData", "nav.wellTests", "nav.invoice", "nav.referenceTables",
   ]);
 });
 
@@ -28,7 +28,7 @@ test("General Info remains available without an applied hole", () => {
 test("Field Data preserves existing routes and enables WellCAD import", () => {
   const children = byKey("nav.fieldData")?.children ?? [];
   assert.deepEqual(children.map((c) => c.labelKey), [
-    "nav.caliper", "nav.logCompletion", "nav.airlift", "nav.wellcadImport",
+    "nav.caliper", "nav.logCompletion", "nav.wellcadImport",
     "nav.additionalData", "nav.inputReport", "nav.import",
   ]);
   assert.equal(children.find((c) => c.labelKey === "nav.wellcadImport")?.to, "/wellcad-import");
@@ -36,12 +36,38 @@ test("Field Data preserves existing routes and enables WellCAD import", () => {
   assert.equal(byKey("nav.invoice")?.disabled, true);
 });
 
-test("all active sidebar items lead somewhere; placeholders never have routes", () => {
+test("Well Tests holds Air lift and four placeholder tests", () => {
+  const children = byKey("nav.wellTests")?.children ?? [];
+  assert.deepEqual(children.map((c) => c.labelKey), [
+    "nav.airlift", "nav.stepDrawdownTest", "nav.longTermPumpingTest",
+    "nav.injectionTest", "nav.tracerTest",
+  ]);
+  const [airlift, ...planned] = children;
+  assert.equal(airlift.to, "/well-tests/air-lift");
+  assert.ok(!airlift.disabled);
+  for (const child of planned) {
+    assert.equal(child.disabled, true);
+    assert.equal(child.badge, "nav.soon");
+    assert.ok(child.to?.startsWith("/well-tests/"));
+  }
+});
+
+test("a placeholder's planned route never marks it, or its parent, active", () => {
+  const wellTests = byKey("nav.wellTests")!;
+  const planned = wellTests.children!.find((c) => c.disabled)!;
+  assert.equal(matchesPath(planned, planned.to!), false);
+  assert.equal(matchesPath(wellTests, planned.to!), false);
+  assert.equal(matchesPath(wellTests, "/well-tests/air-lift"), true);
+});
+
+test("all active sidebar items lead somewhere; placeholders are never links", () => {
   for (const item of menuItems) {
     assert.ok(item.disabled || item.to || item.children?.length);
     if (item.disabled) assert.equal(item.to, undefined);
     for (const child of item.children ?? []) {
-      assert.equal(Number(!!child.slug) + Number(!!child.to) + Number(!!child.disabled), 1,
+      // A placeholder may carry its planned `to`, never a slug.
+      if (child.disabled) assert.equal(child.slug, undefined, `Placeholder ${child.labelKey} has a slug`);
+      else assert.equal(Number(!!child.slug) + Number(!!child.to), 1,
         `Exactly one route type expected for ${child.labelKey}`);
     }
   }
@@ -50,7 +76,10 @@ test("all active sidebar items lead somewhere; placeholders never have routes", 
 test("all sidebar labels are translated", () => {
   for (const item of menuItems) {
     assert.ok(item.labelKey in en);
-    for (const child of item.children ?? []) assert.ok(child.labelKey in en);
+    for (const child of item.children ?? []) {
+      assert.ok(child.labelKey in en);
+      if (child.badge) assert.ok(child.badge in en);
+    }
   }
 });
 

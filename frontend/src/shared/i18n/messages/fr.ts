@@ -36,7 +36,7 @@ export const fr: Catalogue = {
   "nav.invoice": "Facturation",
   "nav.wellcadImport": "Import WellCAD",
   "nav.additionalData": "Données complémentaires",
-  "nav.comingSoon": "Pas encore disponible",
+  "nav.comingSoon": "Bientôt disponible",
   "nav.instructions": "Instructions",
 
   /* The applied drillhole */
@@ -54,6 +54,12 @@ export const fr: Catalogue = {
   "nav.finalReport": "Rapport final",
   "nav.manualInput": "Saisie manuelle",
   "nav.airlift": "Développement à l'air",
+  "nav.wellTests": "Essais de puits",
+  "nav.stepDrawdownTest": "Essai par paliers",
+  "nav.longTermPumpingTest": "Essai de pompage longue durée",
+  "nav.injectionTest": "Essai d’injection",
+  "nav.tracerTest": "Essai de traçage",
+  "nav.soon": "Bientôt",
   "nav.referenceTables": "Tables de référence",
 
   /* printed sheets */

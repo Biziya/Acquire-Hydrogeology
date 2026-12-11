@@ -33,7 +33,7 @@ export const mn: Catalogue = {
   "nav.invoice": "Нэхэмжлэх",
   "nav.wellcadImport": "WellCAD импорт",
   "nav.additionalData": "Нэмэлт мэдээлэл",
-  "nav.comingSoon": "Одоогоор боломжгүй",
+  "nav.comingSoon": "Удахгүй нэмэгдэнэ",
   "nav.instructions": "Заавар",
 
   /* The applied drillhole */
@@ -51,6 +51,12 @@ export const mn: Catalogue = {
   "nav.finalReport": "Эцсийн тайлан",
   "nav.manualInput": "Гараар оруулах",
   "nav.airlift": "Эйрлифт",
+  "nav.wellTests": "Цооногийн туршилт",
+  "nav.stepDrawdownTest": "Шаталсан шавхалтын туршилт",
+  "nav.longTermPumpingTest": "Урт хугацааны шавхалтын туршилт",
+  "nav.injectionTest": "Шахалтын туршилт",
+  "nav.tracerTest": "Индикаторын туршилт",
+  "nav.soon": "Удахгүй",
   "nav.referenceTables": "Лавлах хүснэгт",
 
   /* printed sheets - taken from the existing hardcoded pairs */

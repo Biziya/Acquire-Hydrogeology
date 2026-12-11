@@ -8,7 +8,7 @@ import { Hint } from "./Hint.tsx";
 import { RailItem } from "./RailItem.tsx";
 import { NavIcon } from "./NavIcon.tsx";
 import { resolve, type SidebarContext } from "./sidebarResolve.ts";
-import { navDisabled } from "./styles.ts";
+import { navBadge, navDisabled } from "./styles.ts";
 
 /**
  * One entry, and - recursively - the entries under it.
@@ -76,12 +76,13 @@ export function SidebarItem({
         />
       )}
 
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {/* If cut short, the full label shows on hover (blocked rows show it in their Hint). */}
+      <span className="min-w-0 flex-1 truncate" title={blockedReason ? undefined : label}>
+        {label}
+      </span>
 
       {item.badge && (
-        <span className="rounded bg-green-500/15 px-1.5 py-0.5 text-[12px] font-medium leading-none text-green-400">
-          {item.badge}
-        </span>
+        <span className={navBadge}>{t(item.badge)}</span>
       )}
 
       {children && (
@@ -104,7 +105,16 @@ export function SidebarItem({
          * Focusable, so keyboard users reach the reason too; activating
          * it does nothing.
          */
-        <Hint align="middle" content={blockedReason}>
+        <Hint
+          align="middle"
+          content={
+            /* The label too: next to a badge it may be cut short. */
+            <>
+              <div className="font-semibold text-nav-strong">{label}</div>
+              <div className="text-nav-muted">{blockedReason}</div>
+            </>
+          }
+        >
           <span role="link" aria-disabled="true" tabIndex={0} className={row}>
             {contents}
             <span className="sr-only">. {blockedReason}</span>

@@ -41,6 +41,6 @@ export function resolve(item: NavItem, ctx: SidebarContext, t: (key: NavItem["la
       : item.slug && !ctx.holeId
         ? t("nav.applyHoleFirst")
         : undefined,
-    href: item.to ?? (item.slug && ctx.holeId ? `/${item.slug}/${ctx.holeId}` : undefined),
+    href: item.disabled ? undefined : item.to ??(item.slug && ctx.holeId ? `/${item.slug}/${ctx.holeId}` : undefined),
   };
 }

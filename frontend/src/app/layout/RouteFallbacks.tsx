@@ -1,4 +1,4 @@
-import { Link, useRouteError } from "react-router-dom";
+import { Link, Navigate, useLocation, useRouteError } from "react-router-dom";
 
 import { useTranslation } from "#shared/i18n/useTranslation.ts";
 import { EmptyState } from "#shared/ui/StatusBanner.tsx";
@@ -33,6 +33,18 @@ export function NotFoundPage() {
       {t("ui.pageNotFoundHint")}
     </EmptyState>
   );
+}
+
+/**
+ * A page that moved: swaps the old path prefix for the new one and keeps
+ * whatever followed it (e.g. a hole id), the query string and the hash.
+ * Replaces the history entry, so Back does not bounce through the old URL.
+ */
+export function PrefixRedirect({ from, to }: { from: string; to: string }) {
+  const { pathname, search, hash } = useLocation();
+  const rest = pathname.startsWith(from) ? pathname.slice(from.length) : "";
+
+  return <Navigate replace to={{ pathname: `${to}${rest}`, search, hash }} />;
 }
 
 /**

@@ -52,7 +52,7 @@ export const en = {
 
   "nav.additionalData": "Additional Data",
 
-  "nav.comingSoon": "Not available yet",
+  "nav.comingSoon": "Coming soon",
 
   "nav.instructions": "Instructions",
 
@@ -70,7 +70,13 @@ export const en = {
   "nav.completionReport": "Completion Report",
   "nav.finalReport": "Final Report",
   "nav.manualInput": "Manual Input",
-  "nav.airlift": "Airlift",
+  "nav.airlift": "Air lift",
+  "nav.wellTests": "Well Tests",
+  "nav.stepDrawdownTest": "Step drawdown test",
+  "nav.longTermPumpingTest": "Long term pumping test",
+  "nav.injectionTest": "Injection test",
+  "nav.tracerTest": "Tracer test",
+  "nav.soon": "Soon",
   "nav.referenceTables": "Reference Tables",
   "nav.applyHoleFirst": "Choose a borehole on General Info first",
   "nav.sectionMain": "Main",

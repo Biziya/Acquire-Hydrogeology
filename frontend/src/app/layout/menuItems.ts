@@ -9,6 +9,7 @@
 // can be checked.
 
 import type { MessageKey } from "#shared/i18n/messages/en.ts";
+import { WELL_TEST_ROUTES } from "../routes.ts";
 
 export type NavItem = {
   /*
@@ -45,15 +46,23 @@ export type NavItem = {
    * the first place, and were it hole-scoped it would grey itself out
    * until a hole was applied, which could then never happen.
    *
-   * On a child, exactly one of `slug`, `to` and `disabled` is set;
-   * menuItems.test.ts pins that.
+   * On a child, either exactly one of `slug` and `to` is set, or
+   * `disabled` is (optionally with the planned `to`); menuItems.test.ts
+   * pins that.
    */
   slug?: string;
 
-  /** Small pill on the right, e.g. "New". A dot when the rail is collapsed. */
-  badge?: string;
+  /**
+   * Catalogue key for a small pill on the right, e.g. "nav.soon". A dot
+   * when the rail is collapsed.
+   */
+  badge?: MessageKey;
 
-  /** Visible future feature, deliberately not clickable. */
+  /**
+   * Visible future feature, deliberately not clickable. It may already
+   * carry its planned `to`, which is ignored while disabled: enabling the
+   * page is then only registering the route and deleting this flag.
+   */
   disabled?: boolean;
 
   children?: NavItem[];
@@ -98,12 +107,23 @@ export const navSections: NavSection[] = [
         children: [
           { labelKey: "nav.caliper", slug: "caliper" },
           { labelKey: "nav.logCompletion", slug: "log-completion" },
-          { labelKey: "nav.airlift", to: "/airlift" },
           { labelKey: "nav.wellcadImport", to: "/wellcad-import" },
           { labelKey: "nav.additionalData", disabled: true },
           // Existing functionality retained rather than mistaken for WellCAD Import.
           { labelKey: "nav.inputReport", slug: "input-report" },
           { labelKey: "nav.import", to: "/import" },
+        ],
+      },
+      {
+        labelKey: "nav.wellTests",
+        icon: "💧", tile: "bg-teal-500",
+        children: [
+          { labelKey: "nav.airlift", to: WELL_TEST_ROUTES.airLift },
+          // Planned pages: no route registered yet (see routes.ts).
+          { labelKey: "nav.stepDrawdownTest", to: WELL_TEST_ROUTES.stepDrawdown, disabled: true, badge: "nav.soon" },
+          { labelKey: "nav.longTermPumpingTest", to: WELL_TEST_ROUTES.longTermPumping, disabled: true, badge: "nav.soon" },
+          { labelKey: "nav.injectionTest", to: WELL_TEST_ROUTES.injection, disabled: true, badge: "nav.soon" },
+          { labelKey: "nav.tracerTest", to: WELL_TEST_ROUTES.tracer, disabled: true, badge: "nav.soon" },
         ],
       },
     ],
@@ -130,6 +150,8 @@ export function routePrefix(item: NavItem): string | undefined {
 
 /** Whether `pathname` is this entry's page or a page below it. */
 export function matchesPath(item: NavItem, pathname: string): boolean {
+  // A placeholder's planned route has no page yet, so it never matches.
+  if (item.disabled) return false;
   const prefix = routePrefix(item);
   if (prefix && (pathname === prefix || pathname.startsWith(`${prefix}/`))) {
     return true;

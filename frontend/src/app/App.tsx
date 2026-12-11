@@ -11,8 +11,14 @@ import { AppLayout } from "./layout/AppLayout";
 import { useLayoutStore } from "./layout/useLayoutStore";
 import {
   NotFoundPage,
+  PrefixRedirect,
   RouteErrorPage,
 } from "./layout/RouteFallbacks";
+import { LEGACY_AIRLIFT_ROUTE, WELL_TEST_ROUTES } from "./routes";
+
+const airliftRedirect = (
+  <PrefixRedirect from={LEGACY_AIRLIFT_ROUTE} to={WELL_TEST_ROUTES.airLift} />
+);
 
 /*
  * Every page is its own chunk, fetched the first time it is opened, so
@@ -85,8 +91,13 @@ const router = createBrowserRouter(
         element={<CompletionInstructionPage />}
       />
 
-      <Route path="airlift" element={<AirliftPage />} />
-      <Route path="airlift/:holeId" element={<AirliftPage />} />
+      {/* Well Tests: only Air lift is built; the rest are "Soon" in the menu. */}
+      <Route path={WELL_TEST_ROUTES.airLift.slice(1)} element={<AirliftPage />} />
+      <Route path={`${WELL_TEST_ROUTES.airLift.slice(1)}/:holeId`} element={<AirliftPage />} />
+
+      {/* Air lift's old address, kept for bookmarks and open tabs. */}
+      <Route path={LEGACY_AIRLIFT_ROUTE.slice(1)} element={airliftRedirect} />
+      <Route path={`${LEGACY_AIRLIFT_ROUTE.slice(1)}/*`} element={airliftRedirect} />
 
       {/* The sidebar already linked to these four; they had no routes. */}
       <Route path="log-completion" element={<LogCompletionPage />} />
