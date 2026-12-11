@@ -51,14 +51,17 @@ export function HoleCombobox({
       ? `${option.hole.holeId} - ${option.project.projectId}`
       : option.hole.holeId;
 
+  // Built once per hole list, not once per hole on every keystroke.
+  const searchTexts = useMemo(() => options.map(searchTextOf), [options]);
+
   const filteredOptions = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return options;
 
     // The project and the type stay searchable even though neither is
     // shown, so typing a project code still narrows the list.
-    return options.filter((option) => searchTextOf(option).includes(q));
-  }, [options, query]);
+    return options.filter((_, index) => searchTexts[index].includes(q));
+  }, [options, searchTexts, query]);
 
   const close = () => {
     setIsOpen(false);
