@@ -1,10 +1,56 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "import"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/only-export-components": ["warn", { "allowConstantExport": true }],
-    "typescript/no-explicit-any": "error"
-  }
+    "typescript/no-explicit-any": "error",
+    "import/no-cycle": "error",
+    "max-lines": ["warn", { "max": 400 }]
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["#features/**", "#app/**", "**/features/**", "**/app/**"],
+                "message": "shared/ is generic code: it may import only shared/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["#app/**", "**/app/**"],
+                "message": "Features must not import app/ (the shell imports them, not the other way round)."
+              },
+              {
+                "group": ["#features/*/*Page", "#features/*/*Page.tsx"],
+                "message": "Do not import another feature's page; import its hooks, api, types or utils instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "src/shared/i18n/messages/**"],
+      "rules": {
+        "max-lines": "off"
+      }
+    }
+  ]
 }
